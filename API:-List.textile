@@ -22,6 +22,12 @@ config.columns[:created_on].label = "How old"
 config.list.columns[:created_on].label = "How old"
 </code></pre>
 
+Columns with plural associations will be render as a link to nested view.
+
+Columns with singular associations will be render as a link to create when there is no associated record and create is authorized. When the column has an associated record will be linked to the edit view if record is authorized for update, or show view if it's authorized for read and not for update. If the action is excluded in the association's controller, column is not linked to that action too.
+
+If a link is set to a column using [[API: Column]]#set_link, automatic linking will be ignored for it. You can supress automatic linking for a column using [[API: Column]]#clear_link.
+
 h2. empty_field_text <small><em>global local</em></small>
 
 Defines what appears when a field is empty. This can be important for columns with links - without some empty field text the link would have no clickable area. Defaults to a single hyphen.
