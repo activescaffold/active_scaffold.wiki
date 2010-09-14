@@ -1,11 +1,3 @@
-h2. associated_limit <small><em>global local v1.2</em></small>
-
-The number of associated records to show. If there are more associated records, a ellipsis ("...") will be added and the number of associated records will be shown if associated_number is enabled. Set to nil to show all associated records. Defaults to 3.
-
-h2. associated_number <small><em>global local v1.2</em></small>
-
-A boolean for whether shows the number of associated records when all associated records aren't shown. Defaults to true.
-
 h2. actions_for_association_links <small><em>global local v2.2</em></small>
 
 A list of actions enabled for singular association columns, removing an action from it, disable showing links to that action in lists. Defaults to @[:new, :edit, :show]@.
@@ -15,6 +7,18 @@ ActiveScaffold::DataStructures::Column.actions_for_association_links.delete :new
 # Only shows links to show in user column
 config.columns[:user].actions_for_association_links = [:show]
 </code></pre>
+
+h2. allow_add_existing <small><em>local v2.4+</em></small>
+
+Whether to enable add_existing for this column when is used as a subform
+
+h2. associated_limit <small><em>global local v1.2</em></small>
+
+The number of associated records to show. If there are more associated records, a ellipsis ("...") will be added and the number of associated records will be shown if associated_number is enabled. Set to nil to show all associated records. Defaults to 3.
+
+h2. associated_number <small><em>global local v1.2</em></small>
+
+A boolean for whether shows the number of associated records when all associated records aren't shown. Defaults to true.
 
 h2. calculate
 
@@ -76,8 +80,11 @@ Valid options:
 * For other columns:
 ** a hash with:
 *** options array under options key
+@config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}@
 *** html options hash under html_options key
+@config.columns[:name].options = {:html_options => {:onchange => 'some javascript code'}}@
 *** options for the select rails method
+@config.columns[:name].options = {:include_blank => 'some text'}@
 
 @:text_editor@ (this requires the tiny_mce plugin)
 
