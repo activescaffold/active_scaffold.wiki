@@ -69,8 +69,8 @@ You may pick:
 Valid options:
 * For singular associations:
 ** a hash with html options, all keys will be added as tag attributes
-** a hash with options for the select rails method, html options must be added in a hash under html_options key to enable this feature:
-@config.columns[:name].options = {:include_blank => 'some text', :html_options => {}}@
+** a hash with options for the select rails method:
+@config.columns[:name].options = {:include_blank => 'some text'}@
 * For plural associations:
 ** draggable_lists to show two lists with available options and selected options to select them with drag and drop instead of checkboxes.
 * For other columns:
@@ -78,7 +78,6 @@ Valid options:
 *** options array under options key
 *** html options hash under html_options key
 *** options for the select rails method
-** a options array for backward compatibility, html options and options for rails method can't be set in this case
 
 @:text_editor@ (this requires the tiny_mce plugin)
 
