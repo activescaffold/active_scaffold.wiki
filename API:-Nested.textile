@@ -86,7 +86,7 @@ h2. Configuring the Nested Scaffold
 
 ActiveScaffold tries to find the configuration for the nested scaffold by searching for a controller named in a conventional @#{model_name}Controller@ fashion. So for example, if a Company has_many :contacts, then when CompaniesController tries to nest ContactsController it will try to take the configuration from a  ContactsController. Failing that, it will use a default configuration.
 
-If the default behavior for finding configuration from a conventional controller doesn't work for you, you may override the @active_scaffold_controller_for@ method and define your own search rules. See [[ApiCore]] for more information.
+If the default behavior for finding configuration from a conventional controller doesn't work for you, you may override the @active_scaffold_controller_for@ method and define your own search rules. See [[API: Core]] for more information.
 
 h2. Reverse Associations
 
