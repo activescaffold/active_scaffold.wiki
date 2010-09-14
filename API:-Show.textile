@@ -1,0 +1,13 @@
+h3. columns <small>local</small>
+
+The set of columns used in the Show view. The columns themselves are not editable here - only their presence in the Show view.
+
+h3. label <small>local</small>
+
+The heading used for the Show view. Normally this heading is based on the core's label.
+
+TODO: this setting not used!
+
+h3. link <small>global local</small>
+
+The action link used to tie the Show view to the List table. See [[ApiActionLink]] for the options on this setting.
