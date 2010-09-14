@@ -1,23 +1,29 @@
-If you want to add some formats to actions' responses you can add some methods named @#{action_name}_respond_to@. That method will be invoked with type as parameter.
+By default active scaffold responds to the html, json, js, xml, and yaml mime types.  
+If you need to add a custom mime type you can do it in one of two ways.
 
 Example:
-<pre><code>def show_respond_to(type)
-  type.pdf # It will render a template named show.pdf.<template_handler>
+<pre>
+<code>
+# to add a mime type to all actions
+active_scaffold do |config|
+  config.custom_formats << :pdf
+end
+
+# to add it to only one action
+active_scaffold do |config|
+  config.show.custom_formats << :pdf
+end
+</code>
+</pre>
+
+So now your controller or action will respond to that format.  Now you need to hook into the response type for that action.
+Example:
+<pre><code>
+def show_respond_to_pdf
+  #render whatever you want here
+end
+# or if you want to override something that already exists
+def show_respond_to_html
+  render :action => :show, :layout => 'main'
 end
 </code></pre>
-
-You can define the following methods:
-
-* new_respond_to
-* create_respond_to
-* edit_respond_to
-* update_respond_to
-* show_respond_to
-* destroy_respond_to
-* show_search_respond_to
-* update_table_respond_to
-* list_respond_to
-* nested_respond_to
-* new_existing_respond_to
-* add_existing_respond_to
-* destroy_existing_respond_to
