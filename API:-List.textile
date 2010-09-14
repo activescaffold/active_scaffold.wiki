@@ -133,16 +133,13 @@ h2. Modifying how the data outputs
 
 Would you like to format a number as currency?  Or, would you like to format a date a different way?  Would you like to combine two fields from your model in one column?  If you answer yes to any of these, you will want to read [[Field Overrides]].
 
-h2. named_scopes_for_collection <small><em>controller method, v2.3+</em></small>
+h2. beginning_of_chain <small><em>controller method, v2.3+</em></small>
 
-If you want to use named scopes to limit the resultset of find(:all) used by List, then define this method. It may return named_scopes as strings, symbols, arrays or nested arrays. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
+If you want to use named scopes to limit the resultset of find(:all) used by List, then override this method. It may return a scoped model. Defeault is active_scaffold_config.model. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
 
 Examples:
 
-<pre><code>def named_scopes_for_collection
-  return "vegetarian.older_than(20)"
-  return :vegetarian
-  return [:older_than, 20]
-  return [:vegetarian, [:older_than, 20]]
+<pre><code>def beginning_of_chain
+  super.vegetarian.older_than(20)
 end
 </code></pre>
