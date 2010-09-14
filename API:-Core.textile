@@ -3,12 +3,12 @@ h2. actions <small><em>global local</em></small>
 The components of ActiveScaffold (e.g. Create, Update, Delete, Show) are called actions. This setting lets you define which ones are active. Only actions present in this list will be configurable. Only actions present in this list will be mixed into your controllers.
 
 Examples:
-@
+<code>
 config.actions = [:create, :update, :show]
 config.actions.exclude :create
 config.actions.add :delete
 config.actions.swap :search, :live_search
-@
+</code>
 
 h2. action_links <small><em>global local</em></small>
 
