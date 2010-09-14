@@ -39,6 +39,7 @@ h2. Advanced
 * [[Embedded Scaffolds]]
 * [[Localization Reference]]
 * [[Security]]
+* [[Custom respond_to]]
 
 h2. Advanced Experimental
 
