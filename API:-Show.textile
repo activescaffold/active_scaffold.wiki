@@ -10,4 +10,4 @@ TODO: this setting not used!
 
 h2. link <small><em>global local</em></small>
 
-The action link used to tie the Show view to the List table. See [[ApiActionLink]] for the options on this setting.
+The action link used to tie the Show view to the List table. See [[API: Action Link]] for the options on this setting.
