@@ -49,6 +49,12 @@ config.columns[:first_and_last_name].label = 'Full Name'
 config.columns.exclude :sekret_field
 </code></pre>
 
+Note that if excluding and re-adding columns, the order/weight of columns may seem disregarded if class caching is enabled (if config.cache_classes=true in development.rb, test.rb, and/or production.rb). If this is the case, you should first reset columns to their initial state via:  
+<pre><code>
+active_scaffold_config.list.columns = active_scaffold_config.columns._inheritable
+</code></pre>
+This solution of resetting columns prior to additions and exclusions is preferred since it supports class caching being enabled or disabled. For more information, please read <a href="http://code.google.com/p/activescaffold/issues/detail?id=732">issue 732</a> and <a href="http://stufftohelpyouout.blogspot.com/2010/03/activescaffold-and-column-order.html">this post</a>.
+
 h3. config.list.columns, config.create.columns, config.update.columns inherit from config.columns
 
 By default, @config.columns@ contains all of the columns for your model, including primary key, foreign key identifiers, created/updated_on/at, etc.  These other fields
