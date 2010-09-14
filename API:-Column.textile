@@ -1,8 +1,8 @@
-h2. associated_limit
+h2. associated_limit <small><em>v1.2</em></small>
 
 The number of associated records to show. If there are more associated records, a ellipsis ("...") will be added and the number of associated records will be shown if associated_number is enabled. Defaults to 3.
 
-h2. associated_number
+h2. associated_number <small><em>v1.2</em></small>
 
 A boolean for whether shows the number of associated records when all associated records aren't shown. Defaults to true.
 
