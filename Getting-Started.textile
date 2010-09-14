@@ -1,0 +1,85 @@
+h2. Installing
+
+<pre>
+<code>
+./script/plugin install git://github.com/activescaffold/active_scaffold.git
+</code>
+</pre>
+
+h2. Your First ActiveScaffold
+
+Add this inside your layout:
+
+<pre><code>
+<%= javascript_include_tag :defaults %>
+<%= active_scaffold_includes %>
+</code></pre>
+
+Add this inside the controller you want to run the scaffold:
+
+<pre><code>
+active_scaffold :<your_model_name>
+</code></pre>
+
+h3. For Example
+
+Let's say you want to scaffold Companies. You might create a layouts file in app/views/layouts/companies.html.erb that looks like this:
+
+<pre><code>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+  <title>Generic ActiveScaffold Layout</title>
+  <%= javascript_include_tag :defaults %>
+  <%= active_scaffold_includes %>
+</head>
+<body>
+
+<%= yield  %>
+
+</body>
+</html>
+</code></pre>
+
+And then you might create a UsersController that looks like this:
+
+<pre><code>
+class UsersController < ApplicationController
+  active_scaffold :user
+end
+</code></pre>
+
+h2. Starting to Configure
+
+Your scaffold should be up and running with default everything right now. Not quite how you want it?
+
+First let's introduce the *global* config block. You probably noticed that the active_scaffolding includes everything in the table. Let's remove a few of these columns with one easy config block. Put this one in your ApplicationController.
+
+<pre><code>
+class ApplicationController < ActionController::Base
+  ActiveScaffold.set_defaults do |config| 
+    config.ignore_columns.add [:created_at, :updated_at, :lock_version]
+  end
+end
+</code></pre>
+
+Let's have a look at the *local* config block. This block goes in the model's corresponding controller. The config block for the Company model goes in the CompaniesController. ActiveScaffold restricts one model per controller. Now for an example:
+
+<pre><code>
+class CompaniesController < ApplicationController
+
+  active_scaffold :company do |config|
+    config.label = "Customers"
+    config.columns = [:name, :phone, :company_type, :comments]
+    list.columns.exclude :comments
+    list.sorting = {:name => 'ASC'}
+    columns[:phone].label = "Phone #"
+    columns[:phone].description = "(Format: ###-###-####)"
+  end
+
+end
+</code></pre>
+
+ActiveScaffold tries to be flexible: change the labels, decide which columns to include, control the columns included per-action, define a default sort order, specify a column label and a column description. Check the [[API]] docs to see what's possible!
