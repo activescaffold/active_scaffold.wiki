@@ -104,4 +104,4 @@ h3. I need to customize the CSS (or JavaScript). What’s the best way?
 
 Don’t edit the ActiveScaffold files in public/! These files are automatically copied from vendor/plugins/active_scaffold every time the server starts, to make sure you’re using the latest code. Instead, treat them the same way you’d treat the rest of the ActiveScaffold code – override them somewhere else, or use "http://piston.rubyforge.org/":Piston and edit the original file in vendor/plugins/active_scaffold.
 
-For example, if you want to customize the CSS, create public/stylesheets/active_scaffold_overrides.css and include that file in your layout by placing @<%= stylesheet_link_tag 'active_scaffold_overrides' >@ *after* the @<%= active_scaffold_includes >@.
+For example, if you want to customize the CSS, create public/stylesheets/active_scaffold_overrides.css and include that file in your layout by placing .
