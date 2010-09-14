@@ -1,8 +1,12 @@
 h2. Installing
-
+For edge rails use the first command, rails version 2.2 use the second command and rails 2.1 use the 3rd command.
+anything prior use the fourth command
 <pre>
 <code>
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git
+./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.2
+./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.1
+./script/plugin install git://github.com/activescaffold/active_scaffold.git -r 1-1-stable
 </code>
 </pre>
 
