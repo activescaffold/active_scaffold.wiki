@@ -43,11 +43,11 @@ Let's say you want to scaffold Companies. You might create a layouts file in app
 </html>
 </code></pre>
 
-And then you might create a UsersController that looks like this:
+And then you might create a CompaniesController that looks like this:
 
 <pre><code>
-class UsersController < ApplicationController
-  active_scaffold :user
+class CompaniesController < ApplicationController
+  active_scaffold :company
 end
 </code></pre>
 
