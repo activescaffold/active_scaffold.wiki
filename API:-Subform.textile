@@ -10,3 +10,7 @@ Example:
 <pre><code>
 config.subform.columns.exclude :company_type
 </code></pre>
+
+h2. layout <small><em>local</em></small>
+
+Lets you define the layout used by _other_ controllers on their Create and Update forms. When the other controllers need to display a summary sub-form for the record scaffolded on this model, they will attempt to render the partial @_#{layout}_subform.html.erb@. Possible values are @:horizontal@ and @:vertical@. 
