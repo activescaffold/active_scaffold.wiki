@@ -76,7 +76,8 @@ config.columns[:created_at].label = "How Old"
 </code></pre>
 
 h2. options
-Html options for text input fields, and options for some form interfaces (see [[#form_ui]]).
+
+Html options for text input fields, and options for some form interfaces (see [[API: Column]]#form_ui).
 
 h2. set_link
 
