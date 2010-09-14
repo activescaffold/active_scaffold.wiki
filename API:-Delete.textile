@@ -1,3 +1,15 @@
 h2. link <small><em>global local</em></small>
 
 The action link used to tie the Delete action to the List table. See [[API: Action Link]] for the options on this setting.
+
+h2. custom_formats 
+
+Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the delete action you can do it here.  The format is then added to the default formats.
+
+Examples:
+<pre><code>
+# Add a column (virtual, probably)
+config.delete.custom_formats << :pdf
+or
+config.delete.custom_formats = [:pdf]
+</code></pre>
