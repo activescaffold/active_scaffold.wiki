@@ -38,7 +38,7 @@ end
 
 h2. Controller Method: Restricting an Action
 
-You may restrict an entire action (in the ActiveScaffold plugin sense) by defining a method on your controller in the format @#{action_name}_authorized?@. All of the actions are set up with before_filters that check these controller methods. The default behavior of each controller method is to query the scaffold's ActiveRecord model (see Model Methods below).
+You may restrict an entire action (in the ActiveScaffold plugin sense) by defining a method on your controller in the format @#{action_name}_authorized?@. All of the actions are set up with before_filters that check these controller methods. The default behavior of each controller method is to query the scaffold's ActiveRecord model (see Model Methods below). The model is usually the best place to put a security method, but only methods defined in the controller have access to both session data and the params-hash.
 
 Example:
 
@@ -50,14 +50,17 @@ class PostController
 
   # only authenticated users are authorized to create records
   def create_authorized?
+    # you can also check e.g. :params[:nested] or active_scaffold_constraints[:parent]
     self.logged_in?
   end
 end
 </pre>
 
+
+
 h2. Model Methods: Restricting Anything Else
 
-On your model object you may define methods in any of three formats, depending on your need for granularity. All methods are defined on the instance level (e.g. @def authorized_for_update?@, _not_ @def self.authorized_for_update?@). The methods accept no arguments.
+On your model object you may define methods (none of which accept any arguments) in any of three formats, depending on your need for granularity. 
 
 The formats are:
 
@@ -69,7 +72,20 @@ Hopefully these methods are for the most part intuitive. Crud_action is one of @
 
 You may combine methods, and ActiveScaffold will use them intelligently. That is, @#{column_name}_authorized_for_#{crud_action}?@ has priority, so when authorized_for? is called with both action and column, it checks only @#{column_name}_authorized_for_#{crud_action}?@. If @#{column_name}_authorized_for_#{crud_action}?@ isn't defined, ActiveScaffold will check both @#{column_name}_authorized?@ and @authorized_for_#{crud_action}?@.
 
-For example, if you define @:authorized_for_update?@ and @:username_authorized_for_update?@ methods, to check permissions for a inplace edit in username column, authorized_for?(:action => :update, :column => :username) is called and ActiveScaffold checks only @:username_authorized_for_update?@. But to check permissions for other column, ActiveScaffold will use @:authorized_for_update?@ because we haven't defined @:#{column}_authorized_for_update?@ neither @:#{column}_authorized_for?@. 
+For example, if you define @authorized_for_update?@ and @username_authorized_for_update?@ methods, to check permissions for a inplace edit in username column, authorized_for?(:action => :update, :column => :username) is called and ActiveScaffold checks only @username_authorized_for_update?@. But to check permissions for other column, ActiveScaffold will use @authorized_for_update?@ because we haven't defined @#{column}_authorized_for_update?@ neither @#{column}_authorized_for?@.
+
+Most methods are defined on the instance level (e.g. @def authorized_for_update?@), but e.g. @def self.authorized_for_create?@ is defined as a class method, because there is no record against which the create-permissions can be checked. Thus, @authorized_for_create?@ is never called on a record.
+
+@authorized_for_read@ and @authorized_for_delete@ are called as class and instance methods:
+Displaying action links:
+   - if class method disallows, the action link is not displayed for any record.
+   - if class method allows, the action link is displayed for all records, but disabled for records which disallow it.
+
+Security checks in the controller:
+   - if class method disallows, a before_filter avoids executing the action without a database query.
+   - after loading the record, the instance method is called.
+
+@self.authorized_for_create?@ is used for both the create action and action links with create crud type, so it must be used to disallow creating a record, because it will disallow access to new and create actions.
 
 h3. Tips for Defining Model Security Methods
 
