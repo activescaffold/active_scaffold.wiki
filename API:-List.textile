@@ -87,4 +87,4 @@ end
 
 h2. Modifying how the data outputs
 
-Would you like to format a number as currency?  Or, would you like to format a date a different way?  Would you like to combine two fields from your model in one column?  If you answer yes to any of these, you will want to read [[FieldOverrides]].
+Would you like to format a number as currency?  Or, would you like to format a date a different way?  Would you like to combine two fields from your model in one column?  If you answer yes to any of these, you will want to read [[Field Overrides]].
