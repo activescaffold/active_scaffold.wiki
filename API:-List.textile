@@ -17,7 +17,7 @@ Examples:
 <pre><code>config.list.always_show_search = true
 </code></pre>
 
-h2. association_join_text <small><em>global local</em></small>
+h2. association_join_text <small><em>global local v2.4+</em></small>
 
 Defines what string to use to join records from plural associations. Defaults to @", "@.
 
