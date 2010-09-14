@@ -121,10 +121,10 @@ end
 <h1>Comps</h1>
 <div>
   <%= render  :active_scaffold => "admin/comps",
-            :constraints => { :listing_id => @listing.id } %>
+              :constraints => { :listing_id => @listing.id } %>
 
   <%= render  :active_scaffold => "admin/rental_comps",
-            :constraints => { :listing_id => @listing.id } %>
+              :constraints => { :listing_id => @listing.id } %>
 </div>
 </code></pre>
 
