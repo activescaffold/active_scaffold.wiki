@@ -52,8 +52,7 @@ Use a [[form override|Form Overrides]] to insert all the javascript necessary. H
 <pre><code><div style="{height: 100px;}">
   <label for="@record[:identity_type]">Identity Type</label>
   <%= text_field_tag 'record[identity_type]', @record[:identity_type]%>
-  <div class="auto_complete" id="identity_type_autocomplete_<%=@record
-[:id]%>" style="{height: 80px;}"></div>
+  <div class="auto_complete" id="identity_type_autocomplete_<%=@record[:id]%>" style="{height: 80px;}"></div>
   <%= javascript_tag("new Autocompleter.Local('record[identity_type]',
     'identity_type_autocomplete_#{@record[:id]}',
     ['User', 'Group', 'AdminUser'],
@@ -67,12 +66,9 @@ If you are noticing this when trying to open a nested scaffold, the first thing 
 
 <pre><code>class Project < ActiveRecord::Base
   has_many :projects_users
-  has_many :administrators, :through => :projects_users, :source =>
-:user, :conditions => "projects_users.role_type = 3"
-  has_many :managers, :through => :projects_users, :source => :user,
-:conditions => "projects_users.role_type = 2"
-  has_many :workers, :through => :projects_users, :source => :user,
-:conditions => "projects_users.role_type = 1"
+  has_many :administrators, :through => :projects_users, :source => :user, :conditions => "projects_users.role_type = 3"
+  has_many :managers, :through => :projects_users, :source => :user, :conditions => "projects_users.role_type = 2"
+  has_many :workers, :through => :projects_users, :source => :user, :conditions => "projects_users.role_type = 1"
 end
 
 class User < ActiveRecord::Base
