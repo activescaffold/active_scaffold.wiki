@@ -36,12 +36,12 @@ end
 
 h3(#faq_4). Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
 
-The @ui_type = :select@ option lets you switch the form interface from the standard subform setup to a simple select setup. This configuration can be set per-column.
+The @form_ui = :select@ option lets you switch the form interface from the standard subform setup to a simple select setup. This configuration can be set per-column.
 
 <pre><code>class UsersController < ApplicationController
   active_scaffold :users do |config|
     # users will no longer be able to create/edit Roles from the Users forms
-    config.columns[:roles].ui_type = :select
+    config.columns[:roles].form_ui = :select
   end
 end
 </code></pre>
