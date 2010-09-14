@@ -8,7 +8,7 @@ config.actions = [:create, :update, :show]
 config.actions.exclude :create
 config.actions.add :delete
 config.actions.swap :search, :live_search
-</ code></pre>
+</code></pre>
 
 h2. action_links <small><em>global local</em></small>
 
