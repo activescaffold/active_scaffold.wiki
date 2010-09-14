@@ -26,3 +26,8 @@ h2. Customization (Overrides)
 * [[Field Overrides]]
 * [[Form Overrides]]
 * [[Template Overrides]]
+
+h2. Advanced
+
+* [[Localization Reference]]
+* [[Security]]
