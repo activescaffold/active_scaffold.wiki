@@ -40,6 +40,7 @@ h2. Advanced
 * [[Localization Reference]]
 * [[Security]]
 * [[Custom respond_to]]
+* [[Chaining Form Fields]]
 
 h2. Advanced Experimental
 
