@@ -24,8 +24,7 @@ h3. My associated models look like @#<User:0xb7c88a2c>@. How can I change that?
 
 You want to define a [[to_label|Describing Records: to_label]] method for your model.
 
-<pre><code>
-class User < ActiveRecord::Base
+<pre><code>class User < ActiveRecord::Base
   def to_label
     "User: #{username}"
   end
