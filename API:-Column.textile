@@ -70,7 +70,7 @@ Valid options:
 * For singular associations:
 ** a hash with html options, all keys will be added as tag attributes
 ** a hash with options for the select rails method, html options must be added in a hash under html_options key to enable this feature:
-@column.columns[:name].options = {:include_blank => 'some text', :html_options => {}}@
+@config.columns[:name].options = {:include_blank => 'some text', :html_options => {}}@
 * For plural associations:
 ** draggable_lists to show two lists with available options and selected options to select them with drag and drop instead of checkboxes.
 * For other columns:
