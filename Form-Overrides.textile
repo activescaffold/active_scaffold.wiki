@@ -6,7 +6,7 @@ These overrides are currently used by Create and Update.
 
 h2. Helper Override
 
-The helper override is only responsible for display the input element (or whatever else you want). It should be named @#{column_name}_form_column@. If you want the post to be handled by ActiveScaffold, you need to use the params[:record] namespace. With the helper override this is taken care of if you use the second argument: the input name. See the example below for more details.
+The helper override is only responsible for display the input element (or whatever else you want). It should be named @#{column_name}_form_column@. If you want the post to be handled by ActiveScaffold, you need to use the params[:record] namespace. With the helper override this is taken care of if you use the second argument: the options hash. See the example below for more details.
 
 Note that with even with subforms, helper overrides only apply to the _current_ controller.
 
