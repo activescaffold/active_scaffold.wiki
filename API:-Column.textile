@@ -191,7 +191,7 @@ For all other columns, you may pick:
 
 @:datetime@ @:date@ @:time@ (to search by date and time range)
 
-@:range@ (for range comparisons, allows to search for strings with contains some text or begins or ends with some text too, default for string type columns <em>v2.4+</em>)
+@:range@ (for range comparisons, allows to search for strings with contains some text or begins or ends with some text too, default for string type columns <em>v2.4+</em>, to enable that comparators for other columns, such as associations, set options[:string_comparators])
 
 @:text@ (for simple text field. It's useful when it has a form_ui but you want a simple text field for search view)
 
