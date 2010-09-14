@@ -31,5 +31,6 @@ h2. Customization (Overrides)
 
 h2. Advanced
 
+* [[Embedded Scaffolds]]
 * [[Localization Reference]]
 * [[Security]]
