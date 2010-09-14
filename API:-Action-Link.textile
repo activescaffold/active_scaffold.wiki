@@ -69,8 +69,8 @@ h2. position
 For inline links, determines where the result goes. When set to false, then ActiveScaffold will not try to automatically place the result (good for RJS responses).
 
 Values:
-* for @:type => :table@: :top, false.
-* for @:type => :record@: :replace, :after, :before, and false.
+* for @:type => :collection@: :top, false.
+* for @:type => :member@: :replace, :after, :before, and false.
 
 h2. association.reverse
 
