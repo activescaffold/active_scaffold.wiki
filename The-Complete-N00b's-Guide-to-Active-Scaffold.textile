@@ -1,0 +1,58 @@
+If you’re new to both Rails and Active Scaffold, some things which may seem obvious to more experienced hands, can be frustratingly perplexing. 
+
+Rails is neat, but it can also be confusing for a C or Java programmer, Rails just takes care of some things that you’d otherwise be doing by hand; this can be perplexing.  because you’re looking for where things are __happening__ in the code to get practical examples, and none exist. 
+
+__So what do you do?__ 
+
+You just try stuff and hope it works and when it doesn’t you pull your hair out.
+ This guide helps to overcome some of those issues. We’ll be adding to this guide as we discover little solutions to mind-blowing (for n00bs) anyway problems.
+
+*How to Make Active Scaffold work with  __Acts as [whatever]__*
+
+The “Acts As” plug ins are awesome. Getting them to work with Active Scaffold, __less awesome__.  You can view your scaffolds but when you try to create, you get the dreaded __500 error__ -- that had me stumped for a week.  Here’s the long and short of it, you need to tell Active Scaffold what fields you’re bringing in from the Acts_As Polymorphic association. You do that like this:
+
+<pre>
+# I have Acts_as_Taggable_on installed in my story module, I have created scopes
+# for :destinations and :interests, if I don’t tell Active Scaffold that,
+# it has a friggin stroke when we try to create records. 
+active_scaffold :story do |config|
+    config.columns = [:title, :by_line, :one_liner, :lede,
+      :body, :custom_layout, :layout,
+      :editorial_workflow_status, :content_type, :publish_date, :destinations,
+      :interests]
+end
+</pre>
+
+Now, *poof* it works!
+
+
+
+
+*How to make a look up field without using a table*
+
+The API documentation says that the following should work: 
+
+<pre>
+active_scaffold :story do |config|
+    #do stuff like specify what fields we want so that Acts_on_[whatever] doesn’t die
+      config.columns[:content_type].form_ui = :select
+      config.columns[:content_type].options = {"story" => 1, 
+                             "review" => 2, "story page" => 3}
+end 
+</pre>
+
+Of course that doesn’t work, I don’t know why. At this point I don’t really care, **this does* 
+
+<pre>
+active_scaffold :story do |config|
+     #do stuff like specify what fields we want so that 
+     #Acts_on_[whatever] doesn’t
+     config.columns[:content_type].ui_type = :select
+     config.columns[:content_type].options = {:update_column => :content_type, 
+                               :options => [["story",  1], ["story", 2]]}
+end
+
+</pre>
+
+And don’t ask me why. 
+
