@@ -1,0 +1,4 @@
+Embedding scaffolds allow you to reuse your scaffold and insert it into other views as a widget.  You can specify constraints for your scaffold to limit the records it works with.
+
+Rendering
+To embed a scaffold in another controller, or on a page somewhere, use render :active_scaffold => "controller_id" (it’s a special call that will turn around and call render_component). You may pass ANY combination of parameters you would like: label, sort, sort_direction, search, and even constraints (covered later).
