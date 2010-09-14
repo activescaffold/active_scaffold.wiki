@@ -25,10 +25,18 @@ end
 
 Now, *poof* it works!
 
-
+---
 
 
 *How to make a look up field without using a table*
+So this has been killing me for a week. The scenario is simple. I have a table “Stories”, which has a field “Content Type”.  You know for ‘Reviews’, ‘Blogs’, or whatever. Now the easy thing to do would be to create a look up table, and active scaffold would do it’s magic behind the scenes, and we’d be good to go. 
+
+__except__
+
+Look up tables whose sole purpose is to look up a single string would create a choke point at the database layer for a high performance application.  So I use integers, and symbols, and all is good, __right__?
+
+__yeah, not to much__.
+
 
 The API documentation says that the following should work: 
 
