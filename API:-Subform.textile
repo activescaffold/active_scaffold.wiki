@@ -6,10 +6,11 @@ h2. columns <small><em>local</em></small>
 
 Lets you define the set of columns used by _other_ controllers on their Create and Update forms. When the other controllers need to display a summary sub-form for the record scaffolded on this model, they will attempt to use this set of columns.
 
-Example: 
-<pre><code>
+Example:
+
+<pre>
 config.subform.columns.exclude :company_type
-</code></pre>
+</pre>
 
 h2. layout <small><em>local v2.3</em></small>
 
