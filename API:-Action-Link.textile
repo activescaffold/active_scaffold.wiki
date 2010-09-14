@@ -94,10 +94,7 @@ Create an authorized_for? method in your model and return false for disabling ac
 
 class MyModel < ActiveRecord::Base
   def authorized_for?(*args)
-      ret_val = true
-      block_these=[:destroy, :update]
-      ret_val = false if block_these.include?(args[0][:action])
-      return ret_val 
+     not [:destroy, :update].include?(args[0][:action]) 
   end
 end
 </code></pre>
