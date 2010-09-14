@@ -10,7 +10,6 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 <pre><code>
-# Add a column (virtual, probably)
 config.field_search.formats << :pdf
 or
 config.field_search.formats = [:pdf]
