@@ -124,7 +124,7 @@ config.columns[:name].search_sql = 'first_name OR last_name = ?'
 
 # good. this will get turned into "WHERE CONCAT(first_name, ' ', last_name) = ?"
 config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
-#good in PostgreSQL for multiple columns
+#good.  in PostgreSQL for multiple columns
 config.columns[:name].search_sql = "first_name||last_name"
 </code></pre>
 
