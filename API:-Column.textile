@@ -1,30 +1,34 @@
-h3. calculate
+h2. calculate
 
 Defines a calculation on the column. Anything that ActiveRecord::Calculations::ClassMethods#calculate accepts will do. Only works on real columns. 
 
 Examples: 
-  config.columns[:price].calculate = :sum
-  config.columns[:price].calculate = :avg
+<pre><code>
+config.columns[:price].calculate = :sum
+config.columns[:price].calculate = :avg
+</code></pre>
 
-h3. clear_link <small>v1.1</small>
+h2. clear_link <small><em>v1.1</em></small>
 
 Clears out any existing link, and prevents ActiveScaffold from automatically adding a nesting link.
 
-h3. collapsed
+h2. collapsed
 
 Defines whether the column initializes in a collapsed state. Currently collapsing is only supported for association columns on the Create/Update forms.
 
-h3. css_class
+h2. css_class
 
 An extra css class to apply to this column. Currently used in List.
 
-h3. description
+h2. description
 
 A short description or example text. Currently used in Update/Create. 
 
-  config.columns[:name].description = "Enter the users first and last name"
+<pre><code>
+config.columns[:name].description = "Enter the users first and last name"
+</code></pre>
 
-h3. form_ui <small>v1.1</small>
+h2. form_ui <small><em>v1.1</em></small>
 
 If a column has multiple supported form interfaces, you may pick an option here. The options depend on the column type.
 
@@ -44,74 +48,82 @@ For all other columns, you may pick:
 
 @:usa_state@ (accepts @:priority@ in the Column#options hash)
 
-h3. includes
+h2. includes
 
 An array of associations for eager loading that are relevant for this column. For association columns, defaults to the association itself.  This is especially useful with virtual columns.  Consider the following example:
 
-  # last_transaction_date is a virtual column that references a joined field 
+<pre><code>
+# last_transaction_date is a virtual column that references a joined field 
 
-  active_scaffold :users do | config |
-    config.columns = [:name, :last_transaction_date, :status]  
-    config.columns[:last_transaction_date] = "Last transaction date"
-    config.columns[:last_transaction_date].includes = [:user_transactions]
-    config.columns[:last_transaction_date].sort_by :sql => "user_transactions.created_at"
-  end
+active_scaffold :users do | config |
+  config.columns = [:name, :last_transaction_date, :status]  
+  config.columns[:last_transaction_date] = "Last transaction date"
+  config.columns[:last_transaction_date].includes = [:user_transactions]
+  config.columns[:last_transaction_date].sort_by :sql => "user_transactions.created_at"
+end
+</code></pre>
 
-h3. inplace_edit <small>v1.1</small>
+h2. inplace_edit <small><em>v1.1</em></small>
 
 Enable in_place_editor for this column (true or false). Defaults to false. Validation errors are reported via page.alert.
 
-h3. label
+h2. label
 
 The displayable name.
 
-  config.columns[:created_at].label = "How Old"
+<pre><code>
+config.columns[:created_at].label = "How Old"
+</code></pre>
 
-h3. set_link
+h2. set_link
 
 Sets the action link for this column. Currently used only in List. See [[ApiCore]]#action_link for options. This link will automatically get the id of the current row, but if you want to put any other dynamic values in the link you're better off just using a [[FieldOverrides]].
 
-h3. required
+h2. required
 
 A boolean for whether the column is required through already-existing validation. Currently used in Update/Create.
 
-h3. search_sql
+h2. search_sql
 
 The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function.
 
-  # good. this will get turned into "WHERE name = ?"
-  config.columns[:name].search_sql = 'name'
+<pre><code>
+# good. this will get turned into "WHERE name = ?"
+config.columns[:name].search_sql = 'name'
 
-  # bad. this will get turned into "WHERE first_name OR last_name = ?", which is invalid syntax
-  config.columns[:name].search_sql = 'first_name OR last_name = ?'
+# bad. this will get turned into "WHERE first_name OR last_name = ?", which is invalid syntax
+config.columns[:name].search_sql = 'first_name OR last_name = ?'
 
-  # good. this will get turned into "WHERE CONCAT(first_name, ' ', last_name) = ?"
-  config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
+# good. this will get turned into "WHERE CONCAT(first_name, ' ', last_name) = ?"
+config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
+</code></pre>
 
 Note: After you define the search_sql you may need to add the column to the [[ApiSearch]].
 
-h3. sort
+h2. sort
 
 A boolean for whether this column is sortable or not. Defaults to false for virtual columns.
 
-h3. sort_by
+h2. sort_by
 
 Lets you define either the SQL used for sorting (defaults to the field name) or a string for method based sorting. 
 
-  # To sort by an SQL expression
-  columns[:name].sort_by :sql => 'concat(first_name, last_name)'
+<pre><code>
+# To sort by an SQL expression
+columns[:name].sort_by :sql => 'concat(first_name, last_name)'
 
-  # to sort by a Ruby method (notice this is a method on the model you are scaffolding against):
-  columns[:name].sort_by :method => 'full_name'
+# to sort by a Ruby method (notice this is a method on the model you are scaffolding against):
+columns[:name].sort_by :method => 'full_name'
 
-  # If your method sorting can return nil, then you may need to typecast:
-  columns[:name].sort_by :method => :method => 'full_name or String.new'
+# If your method sorting can return nil, then you may need to typecast:
+columns[:name].sort_by :method => :method => 'full_name or String.new'
+</code></pre>
 
 Association columns default to using method-based sorting.
 
 p{color: brown}. Warning: method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
 
-h3. ui_type <small>v1.0 only</small>
+h2. ui_type <small><em>v1.0 only</em></small>
 
 p{color: brown}. Deprecated: in version 1.1 this is an alias for form_ui. In version 1.2 it will be removed entirely.
 
