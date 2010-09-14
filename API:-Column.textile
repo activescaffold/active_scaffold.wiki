@@ -174,6 +174,17 @@ For all other columns, you may pick:
 
 Association columns can use search ui from above to search in some field (setting search_sql)
 
+h2. select_columns <small><em>local v2.3</em></small>
+
+What columns load from association table when eager loading is disabled. It's only used when includes is nil.
+
+<pre>
+# Turn off eager loading
+config.columns[:association_column].includes = nil
+# Select only the name
+config.columns[:association_column].select_columns = [:name]
+</code></pre>
+
 h2. show_blank_record <small><em>global local v2.2</em></small>
 
 Whether to show a blank record in subform or not. When is disabled, you must click in add new to get a blank row. Defaults to true.
