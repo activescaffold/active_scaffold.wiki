@@ -4,3 +4,4 @@ For now, please continue to:
 
 * [[Getting Started]] with ActiveScaffold
 * Contributing code to ActiveScaffold with [[Pull Requests]]
+* ActiveScaffold [[API]]
