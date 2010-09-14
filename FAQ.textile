@@ -45,8 +45,10 @@ class UsersController < ApplicationController
 end
 </code></pre>
  
-How can I add autocompletion to the form?
+h3. How can I add autocompletion to the form?
+
 Use a form override to insert all the javascript necessary. Here’s an example from a user in the Google Group, using a partial:
+
 <div style="{height: 100px;}">
   <label for="@record[:identity_type]">Identity Type</label>
   <%= text_field_tag 'record[identity_type]', @record[:identity_type]%>
@@ -58,8 +60,10 @@ Use a form override to insert all the javascript necessary. Here’s an example 
     {fullSearch: true, frequency: 0, minChars: 1});") -%>
 </div>
  
-ActiveScaffold is complaining about a Malformed Constraint. What should I check?
+h3. ActiveScaffold is complaining about a Malformed Constraint. What should I check?
+
 If you are noticing this when trying to open a nested scaffold, the first thing to check is that you have your associations set up in both directions. For instance, if a UserGroup has_many Users, then make sure that a User belongs_to a UserGroup. If that doesn’t fix your problem then take another look at your associations – is there a clear “reverse” association? For example, consider the following setup:
+
 class Project < ActiveRecord::Base
   has_many :projects_users
   has_many :administrators, :through => :projects_users, :source =>
@@ -75,21 +79,29 @@ class User < ActiveRecord::Base
   has_many :projects_users
   has_many :projects, :through => :projects_users, :source => :project
 end
+
 This setup may not work as well when ActiveScaffold is trying to nest Projects for a given User. In order to nest successfully, ActiveScaffold needs to know what the reverse association is. In this case the Project doesn’t have a clear single link to the User model – it has three specialized associations. To remedy the situation, you should add:
+
 class Project < ActiveRecord::Base
   has_many :users, :through => :projects_users, :source => :user
   ...
 end
  
-I’ve got a table with lots of associations, and my database is choking. Why? What can I do?
+h3. I’ve got a table with lots of associations, and my database is choking. Why? What can I do?
+
 ActiveScaffold attempts to utilize eager loading when displaying the list, under the assumption that every association column will need to display something about the associated records. If this is too much, you have two options:
-1. Remove some association columns from the list (e.g. config.list.columns.exclude :association_column)
-2. Disable the eager loading for some association columns by setting config.columns[:association_column].includes = nil
+
+# Remove some association columns from the list (e.g. @config.list.columns.exclude :association_column@)
+# Disable the eager loading for some association columns by setting @config.columns[:association_column].includes = nil@
  
-I’m adding stuff to params[:record] but ActiveScaffold doesn’t use it. Why?
-ActiveScaffold doesn’t just apply the whole params[:record] hash. Instead, it whitelists fields it expects from the form. Which is to say, if ActiveScaffold didn’t know that role_id was supposed to be on the form, it will ignore the params[:record][:role_id] entry. If it didn’t work this way, then URL hackers could submit extra data and do all kinds of fun things including privilege escalation.
-If you need to apply your own data to the record before its gets saved, what you should do instead is define before_create_save(record) or before_update_save(record) on your controller. ActiveScaffold will check for these methods and pass them the record object so you can do common things like attach the current user as the record’s owner.
+h3. I’m adding stuff to params[:record] but ActiveScaffold doesn’t use it. Why?
+
+ActiveScaffold doesn’t just apply the whole params[:record] hash. Instead, *it whitelists fields it expects from the form*. Which is to say, if ActiveScaffold didn’t know that role_id was supposed to be on the form, it will ignore the params[:record][:role_id] entry. If it didn’t work this way, then URL hackers could submit extra data and do all kinds of fun things including privilege escalation.
+
+If you need to apply your own data to the record before its gets saved, what you should do instead is define @before_create_save(record)@ or @before_update_save(record)@ on your controller. ActiveScaffold will check for these methods and pass them the record object so you can do common things like attach the current user as the record’s owner.
  
-I need to customize the CSS (or JavaScript). What’s the best way?
-Don’t edit the ActiveScaffold files in public/! These files are automatically copied from vendor/plugins/active_scaffold every time the server starts, to make sure you’re using the latest code. Instead, treat them the same way you’d treat the rest of the ActiveScaffold code – override them somewhere else, or use Piston and edit the original file in vendor/plugins/active_scaffold.
-For example, if you want to customize the CSS, create public/stylesheets/active_scaffold_overrides.css and include that file in your layout by placing <%= stylesheet_link_tag 'active_scaffold_overrides' > after the <%= active_scaffold_includes >.
+h3. I need to customize the CSS (or JavaScript). What’s the best way?
+
+Don’t edit the ActiveScaffold files in public/! These files are automatically copied from vendor/plugins/active_scaffold every time the server starts, to make sure you’re using the latest code. Instead, treat them the same way you’d treat the rest of the ActiveScaffold code – override them somewhere else, or use "http://piston.rubyforge.org/":Piston and edit the original file in vendor/plugins/active_scaffold.
+
+For example, if you want to customize the CSS, create public/stylesheets/active_scaffold_overrides.css and include that file in your layout by placing @<%= stylesheet_link_tag 'active_scaffold_overrides' >@ *after* the @<%= active_scaffold_includes >@.
