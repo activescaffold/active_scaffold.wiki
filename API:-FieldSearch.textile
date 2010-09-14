@@ -9,20 +9,22 @@ h2. search_ui <small><em>local</em></small>
 To customize the search form columns use search_ui similar to form_ui. Note that we can't use a :checkbox search_ui becouse it's not posible to determine wheater to search for that field or not (:checkbox will silently render a :select)
 
 Examples:
-<pre><code>
+
+<pre>
 config.columns[:user].search_ui = :select
-</code></pre>
+</pre>
 
 h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for field search you can do it here.  The format is then added to the default formats.
 
 Examples:
-<pre><code>
+
+<pre>
 config.field_search.formats << :pdf
 or
 config.field_search.formats = [:pdf]
-</code></pre>
+</pre>
 
 h2. full_text_search <small><em>global local</em></small>
 
