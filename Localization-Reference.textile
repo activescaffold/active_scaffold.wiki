@@ -36,3 +36,28 @@ At one time ActiveScaffold did more than just facilitate localization. When it w
 h2. Bonus Localization
 
 ActiveScaffold will also use the DATE_FORMATS[:default] string for dates and times, if present. More information can be found .rubyonrails.org/rails/pages/HowToDefineYourOwnDateFormat.
+
+h2. Rails 2.2 Localization
+
+Rails 2.2 now localizes natively the as_() method.  Therefore, your project will need to have a localization file in config/locales/en.yml (This would be the english one.) if locales does not exist, simply create it along with the language yml file.
+The yml file could start something like this:
+
+<pre><code>
+# Sample localization file for English. Add more files in this directory for other locales.
+# See http://github.com/svenfuchs/rails-i18n/tree/master/rails%2Flocale for starting points.
+
+en:
+  active_scaffold:
+    cancel_button_label: "Return to List"
+ </code></pre>
+
+The cancel_button_label can be defined at your discrection and used wherever you wish.  It it is important to note you will need to localize your column label overrides in the controller.  Make sure that the yml file contains an entry matching your column label.
+
+Example:
+<pre><code>
+Conroller:
+config.column[:company].label = "company_label"
+
+en.yml:
+company_label: "Company Name"
+</code></pre>
