@@ -17,17 +17,27 @@ Example:
 <pre>
 module UsersHelper
   # display the "is_admin" field as a checkbox instead of a dropdown
+  def is_admin_form_column(record, options)
+    check_box :record, :is_admin, options
+  end
+
+  def date_received_form_column(record, options)
+    # with date_select we can use :name
+    date_select :record, :date_received, options
+    # but if we used select_date we would have to use :prefix
+    #select_date record[:date_received], options.merge(:prefix => options[:name])
+  end
+end
+</pre>
+
+p{color: brown}. Warning: Until v2.3 the second argument was only the input name instead of a full options hash, so you would use @check_box :record, :is_admin, :name => input_name@. See example below:
+
+<pre>
+module UsersHelper
+  # display the "is_admin" field as a checkbox instead of a dropdown
   def is_admin_form_column(record, input_name)
     check_box :record, :is_admin, :name => input_name
   end
-
-  def date_received_form_column(record, input_name)
-    # with date_select we can use :name
-    date_select :record, :date_received, :name => input_name
-    # but if we used select_date we would have to use :prefix
-    #select_date record[:date_received], :prefix => input_name
-  end
-end
 </pre>
 
 h2. Partial Override (overriding the form element and the label)
