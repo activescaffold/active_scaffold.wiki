@@ -122,7 +122,7 @@ h2. search_ui <small><em>v1.1</em></small>
 
 If a column has multiple supported form interfaces, you may pick an option here for the field search view. The options depend on the column type. Form_ui is used if search_ui is not specified and it exists such search_ui. 
 
-For association columns, you may pick @:select@ or @:multi_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects.
+For association columns, you may pick @:select@ or @:multi_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects. Search_sql must be set as @#{table_name}.id@.
 
 For all other columns, you may pick:
 
@@ -130,9 +130,15 @@ For all other columns, you may pick:
 
 @:country@ (accepts @:priority@ in the Column#options hash)
 
+@:numeric@ (for numeric comparisons)
+
+@:datetime@ @:date@ @:time@ (to search by date and time range)
+
 @:text@ (for simple text field. It's useful when it has a form_ui but you want a simple text field for search view)
 
 @:usa_state@ (accepts @:priority@ in the Column#options hash)
+
+Association columns can use search ui from above to search in some field (setting search_sql)
 
 h2. sort
 
