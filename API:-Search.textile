@@ -50,6 +50,10 @@ h2. live <small><em>global local v2.3+</em></small>
 
 Automatically submits the search conditions to the server as you type. This has an upside and a downside: it provides more feedback to the user (they can see the search working), but it can be inefficient with server resources.
 
+h2. split_terms <small><em>global local v2.4+</em></small>
+
+A string used to split the search string in terms. Default is @' '@. Setting to nil disable splitting the search string.
+
 h2. text_search <small><em>global local v2.3+</em></small>
 
 A flag for how the search should do full-text searching in the database:
