@@ -17,6 +17,7 @@ end
 </pre>
 
 So now your controller or action will respond to that format.  Now you need to hook into the response type for that action.
+
 Example:
 <pre><code>
 def show_respond_to_pdf
