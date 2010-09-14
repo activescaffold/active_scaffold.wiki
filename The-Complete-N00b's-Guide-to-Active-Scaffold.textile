@@ -9,7 +9,7 @@ You just try stuff and hope it works and when it doesn’t you pull your hair ou
 
 *How to Make Active Scaffold work with  __Acts as [whatever]__*
 
-The “Acts As” plug ins are awesome, ActiveScaffold is awesome. Getting them to work together, __not so awesome__.  You can view your scaffolds but when you try to create, you get the dreaded __500 error__ -- that had me stumped for a week.  Here’s the long and short of it, you need to tell Active Scaffold what fields you’re bringing in from the Acts_As Polymorphic association. You do that like this:
+The “Acts As” plug ins are awesome, ActiveScaffold is awesome. Getting them to work together, __not so awesome__.  You can view your scaffolds but when you try to create, you get the dreaded __500 error__ -- that had me stumped for a week.  Here’s the long and short of it, you need to tell Active Scaffold what fields you’re bringing in from the Acts_As polymorphic association (because it doesn't know otherwise). You do that like this:
 
 <pre>
 # I have Acts_as_Taggable_on installed in my story module, I have created scopes
