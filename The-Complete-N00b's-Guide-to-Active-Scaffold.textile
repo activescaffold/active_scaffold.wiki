@@ -36,7 +36,7 @@ __except__
 
 Look up tables whose sole purpose is to look up a single string would create a choke point at the database layer for a high performance application.  So I use integers, and symbols, and all is good, __right__?
 
-__yeah, not to much__.
+__yeah, not so much__.
 
 
 The API documentation says that the following should work: 
