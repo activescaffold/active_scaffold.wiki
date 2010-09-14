@@ -1,1 +1,3 @@
-Welcome to the active_scaffold wiki!
+The online ActiveScaffold documentation is moving to Github! Please help clean up anything that didn't survive the initial migration, and after a period of transition we'll reroute some of the activescaffold.com doc pages to this wiki.
+
+Until there's a better menu system, here's a better starting page: [[API]]
