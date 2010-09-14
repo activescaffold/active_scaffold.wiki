@@ -19,7 +19,7 @@ Examples:
 
 h2. association_join_text <small><em>global local</em></small>
 
-Defines what string to use to join records from plural associations. Defaults to @, @.
+Defines what string to use to join records from plural associations. Defaults to @", "@.
 
 h2. columns <small><em>local</em></small>
 
