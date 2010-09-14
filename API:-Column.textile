@@ -87,8 +87,21 @@ Valid options:
 ** draggable_lists to show two lists with available options and selected options to select them with drag and drop instead of checkboxes.
 * For other columns:
 ** a hash with:
-*** options array under options key
+*** options hash or nested array under options key
 @config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}@
+*** options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
+<pre><code>config.columns[:name].options = {:options => [:some_value, :another value]}
+#translation
+en:
+  activerecord:
+    attributes:
+      model_name:
+        some_value: "Some translated value"
+        another_value: "Another translated value"
+#HTML
+<option value="some_value">Some translated value</option>
+<option value="another_value">Another translated value</option>
+</code></pre>
 *** html options hash under html_options key
 @config.columns[:name].options = {:html_options => {:onchange => 'some javascript code'}}@
 *** options for the select rails method
