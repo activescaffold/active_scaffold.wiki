@@ -1,6 +1,6 @@
 h2. associated_limit <small><em>global local v1.2</em></small>
 
-The number of associated records to show. If there are more associated records, a ellipsis ("...") will be added and the number of associated records will be shown if associated_number is enabled. Defaults to 3.
+The number of associated records to show. If there are more associated records, a ellipsis ("...") will be added and the number of associated records will be shown if associated_number is enabled. Set to nil to show all associated records. Defaults to 3.
 
 h2. associated_number <small><em>global local v1.2</em></small>
 
