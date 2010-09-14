@@ -88,7 +88,7 @@ config.update.link.inline = false     #This sets the update link to open in its 
 
 h2. To enable or disable action links on a per record basis:
 
-Create an @authorized_for_#{action}?@ (e.g. authorized_for_destroy?) in your model and return false for disabling the action link based on your conditions. You can create too methods for column level security checks for every CRUD action, such as @#{column}_authorized_for?@ or @#{column}_authorized_for_#{action}?@.
+Create an @authorized_for_#{action}?@ (e.g. authorized_for_destroy?) in your model and return false for disabling the action link based on your conditions. You can create two methods for column level security checks for every CRUD action, such as @#{column}_authorized_for?@ or @#{column}_authorized_for_#{action}?@.
 
 <pre><code>class MyModel < ActiveRecord::Base
   def authorized_for_destroy?
