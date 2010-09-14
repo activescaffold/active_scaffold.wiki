@@ -58,6 +58,18 @@ By default, @config.columns@ contains all of the columns for your model, includi
 
 (this section removable for v1.1)
 
+h2. custom_formats 
+
+Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for your controller you can do it here.  The format is then added to the default formats.
+
+Examples:
+<pre><code>
+# Add a column (virtual, probably)
+config.custom_formats << :pdf
+or
+config.custom_formats = [:pdf]
+</code></pre>
+
 h3. Real, Association, and Virtual Columns
 
 The minimum requirement for an ActiveScaffold column is an accessor on the model. If the accessor is named the same as a database attribute, then it's a "real" column. If the accessor is named the same as an association, then it's an "association" column (these accessors are a special type of virtual column created and managed by ActiveRecord, e.g. @@user.user_group@). Otherwise it's a "virtual" column.
