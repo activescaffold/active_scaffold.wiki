@@ -14,7 +14,7 @@ p{color: brown}. Warning: We were able to patch date_select, time_select, and da
 
 Example:
 <pre><code>
-module UserHelper
+module UsersHelper
   # display the "is_admin" field as a checkbox instead of a dropdown
   def is_admin_form_column(record, input_name)
     check_box :record, :is_admin, :name => input_name
