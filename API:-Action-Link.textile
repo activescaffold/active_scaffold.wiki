@@ -73,3 +73,7 @@ Values:
 h2. association.reverse
 
 For association columns, lets you specify the reverse association name in case ActiveScaffold is unable to guess itself. For more information see the [[API: Nested]].
+
+h2. html_options
+
+Html options to render this action link
