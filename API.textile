@@ -21,6 +21,8 @@ h2. Configuration (Settings)
 * [[API: Subform]]
 * [[API: Action Link]]
 * [[API: Column]]
+* [[Describing Records: to_label]]
+* [[RESTful Scaffolding]]
 
 h2. Customization (Overrides)
 
@@ -38,4 +40,4 @@ h2. Advanced
 
 h2. Advanced Experimental
 
-*[[Per-Request Configuration]]
+* [[Per-Request Configuration]]
