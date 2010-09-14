@@ -80,7 +80,7 @@ Displaying action links:
    - if class method allows, the action link is displayed for all records, but disabled for records which disallow it.
 Security checks in the controller:
    - if class method of the model disallows, a before_filter avoids executing the action without a database query.
-   - after loading the record, the model's instance method is called.
+   - after loading the record, its model's instance method is called.
 
 @self.authorized_for_create?@ is used for both the create action and action links with create crud type, so it must be used to disallow creating a record, because it will disallow access to new and create actions.
 
