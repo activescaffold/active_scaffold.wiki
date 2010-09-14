@@ -61,13 +61,17 @@ Association columns, by default renders the whole subform that lets you actually
 
 You may pick:
 
-@:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash )
-
 @:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns)
+
+@:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
 
 @:checkbox@ renders a checkbox (default for boolean type columns which can't be null since v2.4+)
 
 @:country@ (accepts @:priority@ in the Column#options hash)
+
+@:datepicker@ (this requires the "unobtrusive date picker":http://github.com/scambra/unobtrusive_date_picker plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
+
+@:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem, when gem is installed is used for paperclip columns by default)
 
 @:password@ 
 
