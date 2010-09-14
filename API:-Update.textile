@@ -51,6 +51,10 @@ h2. nested_links <small><em>global local</em></small>
 
 A flag for whether nested links should be shown at page top or not. Only they will be shown when it's update form is loaded in page, not in list over AJAX.
 
+h2. persistent <small><em>global local</em></small>
+
+A flag for whether the update form should be persistent or not. If persistent, then after a successful update it will stay open. Default is false.
+
 h2. before_update_save [controller method]
 
 If you want to add or tweak some data before the record gets saved, define this method on your controller. But first, be sure you don't want to define a "callback":http://api.rubyonrails.org/classes/ActiveRecord/Callbacks.html on your ActiveRecord model instead! This controller method is most useful for adding session-specific data to your model, like the current user.
