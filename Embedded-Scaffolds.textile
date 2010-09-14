@@ -5,13 +5,13 @@ h3. Rendering
 To embed a scaffold in another controller, or on a page somewhere, use @render :active_scaffold => "controller_id"@ (it’s a special call that will turn around and call render_component). You may pass ANY combination of parameters you would like: label, sort, sort_direction, search, and even constraints (covered later).
 <pre><code>
 #render UsersController 
-@render :active_scaffold => 'users'@
+render :active_scaffold => 'users'
 
 #the same, but this time change the heading to "Active Users"
-@render :active_scaffold => 'users', :label => 'Active Users'@
+render :active_scaffold => 'users', :label => 'Active Users'
 
 #sorting by `name`, ascending
-@render :active_scaffold => 'users', :sort => "name", :sort_direction => "ASC"@
+render :active_scaffold => 'users', :sort => "name", :sort_direction => "ASC"
 </code></pre>
 
 h3. Constraints
@@ -20,15 +20,15 @@ Constraints are simple field/value pairs used as search conditions for the scaff
 
 <pre><code>
 #render all entries for a user
-@render :active_scaffold => 'entries', :constraints => { :user_id => @user.id }@
+render :active_scaffold => 'entries', :constraints => { :user_id => @user.id }
 
 #render all active users
-@render :active_scaffold => 'users', :constraints => { :status => "active" }@
+render :active_scaffold => 'users', :constraints => { :status => "active" }
 
-@Important@: Constraints are stored in the session. You should therefore only use simple
-values, e.g. @record.id@ instead of @record@.
-@render :active_scaffold => 'users', :constraints => {:active => 1, :user_group => 15},
-                :params => {:hello => 'world'}, :label => 'Active Editors'@
+Important: Constraints are stored in the session. You should therefore only use simple
+values, e.g. @record.id instead of @record.
+render :active_scaffold => 'users', :constraints => {:active => 1, :user_group => 15},
+                :params => {:hello => 'world'}, :label => 'Active Editors'
 </code></pre>
 
 Advanced: Accessing constraint data in your controller
@@ -41,6 +41,6 @@ Constraints are powerful, but only because they’re limited to equality-based c
 
 <pre><code>
 #note: example hasn't been tested for typos or other obvious problems
-@render :active_scaffold => 'users', :conditions => ['created_at > ?', Time.now - 5.days],
-               :label => 'New Users'@
+render :active_scaffold => 'users', :conditions => ['created_at > ?', Time.now - 5.days],
+               :label => 'New Users'
 </code></pre>
