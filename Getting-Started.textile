@@ -11,6 +11,11 @@ anything prior use the fourth command
 </code>
 </pre>
 
+Edge rails needs the plugin render_component for nested scaffolds
+<pre><code>./script/plugin install git://github.com/ewildgoose/render_component.git
+</code>
+</pre>
+
 h2. Your First ActiveScaffold
 
 Use @script/generate resource@ and create the layout by yourself, or use @script/generate scaffold@ and remove generated controller code and the views.
@@ -27,6 +32,12 @@ Add this inside the controller you want to run the scaffold:
 <pre><code>
 active_scaffold :<your_model_name>
 </code></pre>
+
+If you are using REST routes, add :active_scaffold => true to your routes.rb file:
+<pre><code>
+map.resources :<your_model_name>, :active_scaffold => true
+</code></pre>
+
 
 h3. For Example
 
