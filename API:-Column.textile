@@ -77,7 +77,7 @@ config.columns[:created_at].label = "How Old"
 
 h2. set_link
 
-Sets the action link for this column. Currently used only in List. See [[ApiCore]]#action_link for options. This link will automatically get the id of the current row, but if you want to put any other dynamic values in the link you're better off just using a [[FieldOverrides]].
+Sets the action link for this column. Currently used only in List. See [[API: Core]]#action_link for options. This link will automatically get the id of the current row, but if you want to put any other dynamic values in the link you're better off just using a [[Field Overrides]].
 
 h2. required
 
@@ -98,7 +98,7 @@ config.columns[:name].search_sql = 'first_name OR last_name = ?'
 config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
 </code></pre>
 
-Note: After you define the search_sql you may need to add the column to the [[ApiSearch]].
+Note: After you define the search_sql you may need to add the column to the [[API: Search]].
 
 h2. sort
 
