@@ -8,3 +8,18 @@ Example:
   end
 end
 </code></pre>
+
+Also you can customize conditions for a seach_ui or type column, adding a class method to the controller named @condition_for_#{search_ui}_column@. That method should return a conditions array.
+
+Example:
+<pre><code>class UsersController < ApplicationController
+  def self.condition_for_status_column(column, value, like_pattern)
+    case value
+      when 'open'
+        ["open IS NOT NULL"]
+      when 'closed'
+        ["open IS NULL"]
+    end
+  end
+end
+</code></pre>
