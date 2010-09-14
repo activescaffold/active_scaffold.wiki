@@ -60,6 +60,11 @@ config.nested.add_link("Show contacts/projects", [:contacts, :projects])
 # Also, assuming that ProjectsController exists and is an active_scaffold for :projects
 </code></pre>
 
+You can also set options for link as last parameter. Type, security_method, position and parameters are fixed and can't be overriden.
+<pre><code>
+config.nested.add_link("Company's contacts", [:contacts], :page => true)
+</code></pre>
+
 h2. shallow_delete <small><em>v1.1 global local</em></small>
 
 Default value is false. If set to true, the delete action in a habtm association is replaced with delete existing.
