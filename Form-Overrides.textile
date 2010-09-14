@@ -47,7 +47,7 @@ Example:
 
 </code></pre>
 
-Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the variable [[ApiColumn]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access other configuration columns by using @active_scaffold_config.columns [:column_name]@.
+Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the variable [[API: Column]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access other configuration columns by using @active_scaffold_config.columns [:column_name]@.
 
 <pre><code>
 # in app/views/roles/_city_form_column.rhtml
