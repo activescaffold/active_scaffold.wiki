@@ -1,3 +1,7 @@
+h2. action_after_create <small><em>global local v2.3+</em></small>
+
+An action which should be displayed after create a record. If nil, then after a successful create update form will be closed or redirected to index. Default is nil.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the Create action. The columns themselves are not editable here - only their presence in the Create form. Note that the form automatically excludes @:created_on@, @:created_at@, @:updated_on@, and @:updated_at@.
@@ -15,9 +19,11 @@ config.create.columns.add_subgroup "Name" do |name_group|
 end
 </pre>
 
-h2. edit_after_create <small><em>global local</em></small>
+h2. edit_after_create <small><em>global local v2.2-</em></small>
 
 A flag for whether the update form should be shown after create a record or not. If true, then after a successful create update form will be open. Default is false.
+
+p{color:brown} Since v2.3 is replaced with action_after_create
 
 h2. formats 
 
