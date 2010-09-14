@@ -35,8 +35,7 @@ h3. Those subforms are slick, but I want to turn them off. How can I simplify as
 
 The @ui_type = :select@ option lets you switch the form interface from the standard subform setup to a simple select setup. This configuration can be set per-column.
 
-<pre><code>
-class UsersController < ApplicationController
+<pre><code>class UsersController < ApplicationController
   active_scaffold :users do |config|
     # users will no longer be able to create/edit Roles from the Users forms
     config.columns[:roles].ui_type = :select
@@ -48,8 +47,7 @@ h3. How can I add autocompletion to the form?
 
 Use a form override to insert all the javascript necessary. Here’s an example from a user in the Google Group, using a partial:
 
-<pre><code>
-<div style="{height: 100px;}">
+<pre><code><div style="{height: 100px;}">
   <label for="@record[:identity_type]">Identity Type</label>
   <%= text_field_tag 'record[identity_type]', @record[:identity_type]%>
   <div class="auto_complete" id="identity_type_autocomplete_<%=@record
@@ -65,8 +63,7 @@ h3. ActiveScaffold is complaining about a Malformed Constraint. What should I ch
 
 If you are noticing this when trying to open a nested scaffold, the first thing to check is that you have your associations set up in both directions. For instance, if a UserGroup has_many Users, then make sure that a User belongs_to a UserGroup. If that doesn’t fix your problem then take another look at your associations – is there a clear “reverse” association? For example, consider the following setup:
 
-<pre><code>
-class Project < ActiveRecord::Base
+<pre><code>class Project < ActiveRecord::Base
   has_many :projects_users
   has_many :administrators, :through => :projects_users, :source =>
 :user, :conditions => "projects_users.role_type = 3"
@@ -85,8 +82,7 @@ end
 
 This setup may not work as well when ActiveScaffold is trying to nest Projects for a given User. In order to nest successfully, ActiveScaffold needs to know what the reverse association is. In this case the Project doesn’t have a clear single link to the User model – it has three specialized associations. To remedy the situation, you should add:
 
-<pre><code>
-class Project < ActiveRecord::Base
+<pre><code>class Project < ActiveRecord::Base
   has_many :users, :through => :projects_users, :source => :user
   ...
 end
