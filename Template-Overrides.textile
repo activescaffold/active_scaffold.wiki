@@ -2,7 +2,7 @@ Every template in ActiveScaffold can be overridden with your own. Just find the 
 
 h2. Wrapping Templates
 
-If want to wrap a template, you can create a file in one of the same two places with the same name, but somewhere in the template make a call to @render :super@. 
+If you want to wrap a template, you can create a file in one of the same two places with the same name, but somewhere in the template make a call to @render :super@. 
 
 *Global Wrapping Example:* Copy from @vendor/plugins/active_scaffold/frontends/default/views/list.html.erb@  to @app/views/active_scaffold_overrides/list.html.erb@, then wrap the call to @render :super@ in whatever content you want.
 
