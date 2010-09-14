@@ -6,6 +6,16 @@ h2. associated_number <small><em>global local v1.2</em></small>
 
 A boolean for whether shows the number of associated records when all associated records aren't shown. Defaults to true.
 
+h2. actions_for_association_links <small><em>global local v2.2</em></small>
+
+A list of actions enabled for singular association columns, removing an action from it, disable showing links to that action in lists. Defaults to @[:new, :edit, :show]@.
+
+<pre><code># Disable :new globally
+ActiveScaffold::DataStructures::Column.actions_for_association_links.delete :new
+# Only shows links to show in user column
+config.columns[:user].actions_for_association_links = [:show]
+</code></pre>
+
 h2. calculate
 
 Defines a calculation on the column. Anything that ActiveRecord::Calculations::ClassMethods#calculate accepts will do. Only works on real columns. 
