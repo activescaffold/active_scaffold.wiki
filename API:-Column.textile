@@ -98,10 +98,11 @@ h2. list_ui <small><em>v1.1</em></small>
 If a column has a special presentation you may pick an option here. Form_ui is used if list_ui is not specified and it exists such list_ui. You may pick:
 
 @:checkbox@ (useful for boolean type columns)
+@:text@ (used automatically in text type columns, accepts @:truncate@ in the Column#options hash to set truncate length)
 
 h2. options
 
-Html options for text input fields, and options for some form interfaces (see Column#form_ui method).
+Html options for text input fields, and options for some form interfaces (see Column#form_ui and Column#list_ui methods).
 
 h2. set_link
 
