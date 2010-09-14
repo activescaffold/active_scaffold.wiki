@@ -110,7 +110,7 @@ config.columns[:name].search_sql = 'first_name OR last_name = ?'
 config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
 </code></pre>
 
-Note: After you define the search_sql you may need to add the column to the [[API: Search]].
+Note: After you define the search_sql you may need to add the column to the [[API: Search]] .
 
 h2. sort
 
