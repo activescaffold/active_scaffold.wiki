@@ -58,3 +58,8 @@ class TaskController < ApplicationController
   end
 end
 </code></pre>
+
+
+h2. after_create_save [controller method]
+
+Similar to the above, but after your record is created/saved.
