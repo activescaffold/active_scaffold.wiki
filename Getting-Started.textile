@@ -1,17 +1,18 @@
 h2. Installing
 
-For rails 2.3.x and edge rails use the first command, rails version 2.2 use the second command and rails 2.1 use the 3rd command.
+For rails 2.3.x rails use the first command (or second one if you need backwards compatibility), rails version 2.2 use the third command and rails 2.1 use the 4th command.
 anything prior use the fourth command
 <pre>
 <code>
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git
+./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.3
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.2
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.1
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git -r 1-1-stable
 </code>
 </pre>
 
-Rails 2.3.x and edge rails needs the plugin render_component for nested scaffolds
+Rails 2.3.x needs the plugin render_component for nested scaffolds
 <pre><code>./script/plugin install git://github.com/ewildgoose/render_component.git -r rails-2.3
 </code>
 </pre>
