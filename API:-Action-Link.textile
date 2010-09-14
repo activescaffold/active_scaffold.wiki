@@ -18,6 +18,13 @@ Specifies that the (eventual) CRUD action initiated by this link will be one of 
 
 Values: @:create@, @:read@, @:update@, @:destroy@
 
+h2. dhtml_confirm
+
+Set to a class instance implementing the dhtml confirmation. It must be a subclass of DHTMLConfirm class, overriding onclick_handler method with javascript code which triggers the DHTML confirmation logic.
+
+<pre><code>config.delete.link.dhtml_confirm = ModalboxConfirm.new
+</code></pre>
+
 h2. html_options
 
 Html attributes to render this action link
