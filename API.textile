@@ -27,7 +27,7 @@ h3. Deprecated
 
 * [[API: LiveSearch]]
 
-h2. Customization (Overrides)
+h2. View Customization (Overrides)
 
 * [[Field Overrides]]
 * [[Form Overrides]]
@@ -36,13 +36,3 @@ h2. Customization (Overrides)
 * [[Subform Layout Overrides]]
 * [[Subform Overrides]]
 * [[Search Overrides]]
-
-h2. Advanced
-
-* [[Custom Association Options]]
-* [[Embedded Scaffolds]]
-* [[Localization Reference]]
-* [[Security]]
-* [[Custom respond_to]]
-* [[Chaining Form Fields]]
-* [[Per-Request Configuration]]
