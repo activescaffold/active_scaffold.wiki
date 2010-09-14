@@ -54,13 +54,15 @@ For association columns, you may pick @:crud@ (default), or @:select@. @:crud@ r
 
 For all other columns, you may pick:
 
-@:calendar@ (this requires a calendar plugin, again plugin specifics can be passed via the Column#options hash )
+@:calendar_date_select@ (this requires a calendar plugin, again plugin specifics can be passed via the Column#options hash )
 
 @:checkbox@ (useful for boolean type columns)
 
 @:country@ (accepts @:priority@ in the Column#options hash)
 
 @:password@ 
+
+@:text_editor@ (this requires the tiny_mce plugin)
 
 @:textarea@ (accepts @:cols@ and @:rows@ in the Column#options hash)
 
