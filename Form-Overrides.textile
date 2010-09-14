@@ -13,8 +13,7 @@ Note that with even with subforms, helper overrides only apply to the _current_ 
 p{color: brown}. Warning: We were able to patch date_select, time_select, and datetime_select to support a :name parameter. With the other set of methods (select_date, select_time, select_datetime) you must use the :prefix parameter instead. See the example below.
 
 Example:
-<pre><code>
-module UsersHelper
+<pre><code>module UsersHelper
   # display the "is_admin" field as a checkbox instead of a dropdown
   def is_admin_form_column(record, input_name)
     check_box :record, :is_admin, :name => input_name
@@ -34,8 +33,7 @@ h2. Partial Override (overriding the form element and the label)
 The partial override is responsible for displaying the field label, element, description, etc.. It should be named @_#{column_name}_form_column.rhtml@ and be placed in your controller's views folder.
 
 Example:
-<pre><code>
-# in app/views/roles/_description_form_column.rhtml
+<pre><code># in app/views/roles/_description_form_column.rhtml
 
 <label>Description</label>
 <%= text_area :record, :description, :cols => 25, :rows => 10 %>
@@ -44,13 +42,11 @@ Example:
 
 <label>Description</label>
 <%= text_area_tag('record[description]', @record.description, :size => '25x10')
-
 </code></pre>
 
 Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the variable [[API: Column]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access other configuration columns by using @active_scaffold_config.columns [:column_name]@.
 
-<pre><code>
-# in app/views/roles/_city_form_column.rhtml
+<pre><code># in app/views/roles/_city_form_column.rhtml
 <% scope ||= nil %>
 <dl>
   <dt>
