@@ -23,7 +23,7 @@ h2. edit_after_create <small><em>global local v2.2-</em></small>
 
 A flag for whether the update form should be shown after create a record or not. If true, then after a successful create update form will be open. Default is false.
 
-p{color: brown} Since v2.3 is replaced with action_after_create
+p{color: brown}. Since v2.3 is replaced with action_after_create
 
 h2. formats 
 
