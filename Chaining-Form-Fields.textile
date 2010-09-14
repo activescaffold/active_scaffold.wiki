@@ -4,11 +4,12 @@ Sometimes you want update a form field after set a value in other field, for exa
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
     config.columns[:author].update_column = :book # enables the "magic"
+#    config.columns[:author].options[:update_column] = :book # works only this way with latest AS (ROR 2.3.8)?! aehrlich 17.06.2010
     config.columns[:book].form_ui = :select
   end
 end
 
-class UsersHelper
+module UsersHelper
   def options_for_association_conditions(association)
     if association.name == :book
       {'books.author_id' => @record.author_id}
