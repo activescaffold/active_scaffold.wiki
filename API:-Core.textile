@@ -1,6 +1,6 @@
 h2. actions <small><em>global local</em></small>
 
-The components of ActiveScaffold (e.g. Create, Update, Delete, Show) are called actions. This setting lets you define which ones are active. Only actions present in this list will be configurable. Only actions present in this list will be mixed into your controllers.
+The components of ActiveScaffold (e.g. Create, Update, Delete, Show) are called actions. This setting lets you define which ones are active. Only actions present in this list will be configurable. Only actions present in this list will be mixed into your controllers. See [[API: Action Link]] for the options on this setting.
 
 Examples:
 <pre><code>
