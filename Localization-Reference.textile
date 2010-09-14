@@ -2,17 +2,17 @@ h2. How it Works
 
 ActiveScaffold facilitates localization by using the Object#as_() method:
 
-<pre><code>
+<pre>
 <h4><%= as_('Are you sure?') -%></h4>
-</code></pre>
+</pre>
 
 In the config block ActiveScaffold delays localization until after the session is known, so that you have the chance to know what the target locale should be. Assign the value to the config element:
 
-<pre><code>
+<pre>
 active_scaffold :event do |config|
   config.columns[:address].label = 'Mailing Address'
 end
-</code></pre>
+</pre>
 
 and ActiveScaffold will call the Object#as_() method later.
 
@@ -22,12 +22,12 @@ Choose a localization plugin or gem. The Ruby on Rails website maintains a nice 
 
 Then override Object#as_() and redirect control to the plugin or gem:
 
-<pre><code>
+<pre>
 def as_(*args)
   # place custom localization handling here like
   _(*args)
 end
-</code></pre>
+</pre>
 
 h2. Another Option
 
@@ -42,22 +42,23 @@ h2. Rails 2.2 Localization
 Rails 2.2 now localizes natively the as_() method.  Therefore, your project will need to have a localization file in config/locales/en.yml (This would be the english one.) if locales does not exist, simply create it along with the language yml file.
 The yml file could start something like this:
 
-<pre><code>
+<pre>
 # Sample localization file for English. Add more files in this directory for other locales.
 # See http://github.com/svenfuchs/rails-i18n/tree/master/rails%2Flocale for starting points.
 
 en:
   active_scaffold:
     cancel_button_label: "Return to List"
- </code></pre>
+ </pre>
 
 The cancel_button_label can be defined at your discrection and used wherever you wish.  It it is important to note you will need to localize your column label overrides in the controller.  Make sure that the yml file contains an entry matching your column label.
 
 Example:
-<pre><code>
+
+<pre>
 Conroller:
 config.column[:company].label = "company_label"
 
 en.yml:
 company_label: "Company Name"
-</code></pre>
+</pre>
