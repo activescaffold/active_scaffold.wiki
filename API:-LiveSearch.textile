@@ -4,16 +4,15 @@ h2. columns <small><em>local</em></small>
 
 The set of searchable columns. This list defaults to the textual database fields.
 
-h2. custom_formats 
+h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for live search you can do it here.  The format is then added to the default formats.
 
 Examples:
 <pre><code>
-# Add a column (virtual, probably)
-config.live_search.custom_formats << :pdf
+config.live_search.formats << :pdf
 or
-config.live_search.custom_formats = [:pdf]
+config.live_search.formats = [:pdf]
 </code></pre>
 
 h2. full_text_search <small><em>global local</em></small>
