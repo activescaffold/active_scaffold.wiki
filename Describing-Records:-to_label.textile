@@ -7,7 +7,7 @@ class User < ActiveRecord::Base
   # ActiveScaffold will automatically use this name method to describe a 
   # record of this type
   def name
-    "#{self[:first_name]} #{self[:last_name]}"
+    "#{first_name} #{last_name}"
   end
 end
 
