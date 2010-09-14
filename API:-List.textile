@@ -3,6 +3,7 @@ h2. always_show_create <small><em>local</em></small>
 Always show create is an option that will always show the create form while on the list view.  If the create action is disabled this option has no affect.  It also has no affect on nested views.  This option does not display the Create new action link, or the cancel/close option on the create view because the create section is always showing.
 
 Examples:
+
 <pre><code>config.list.always_show_create = true
 </code></pre>
 
@@ -12,6 +13,7 @@ h2. always_show_search <small><em>local</em></small>
 The always show search option always show the search form while on the list view.  This option has no affect if the search action is excluded.  It will in turn display the corresponding search view, regular search, field search, or live search.  This option does not display the search action link, and removes the close option from the search container because the search is always showing.
 
 Examples:
+
 <pre><code>config.list.always_show_search = true
 </code></pre>
 
@@ -48,6 +50,7 @@ h2. conditions_for_collection <small><em>controller method</em></small>
 If you want to add custom conditions to the find(:all) used by List, then define this method. It may return conditions in string or array syntax. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
 
 Example:
+
 <pre><code>def conditions_for_collection
   ['user_type IN (?)', ['admin', 'sysop']]
 end
@@ -66,6 +69,7 @@ h2. formats
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the list action you can do it here.  The format is then added to the default formats.
 
 Examples:
+
 <pre><code>config.list.formats << :pdf
 or
 config.list.formats = [:pdf]
@@ -80,6 +84,7 @@ h2. list_row_class <small><em>helper method, v1.1+</em></small>
 If you need to customize the CSS class of a &lt;tr> or a &lt;td> tag based on some attribute of the record, then you should define a method in your helper file named @list_row_class@. This method should return a CSS class. You can then use the custom CSS class, combined with the built-in classes of the columns, to add styles as desired.
 
 Example:
+
 <pre><code># the Helper for the LedgerController
 module LedgerHelper
   def list_row_class(record)
@@ -87,7 +92,7 @@ module LedgerHelper
   end
 end
 
-%#% in your main.css (or other)
+# in your main.css (or other)
 .active-scaffold tr.negative td.amount-column {
   background-color: red;
 }
@@ -106,13 +111,14 @@ The sorting names here refer to columns in config.columns, and when ActiveScaffo
 p{color: brown}. Warning: columns that depend on method sorting must load and sort the entire table, and will not scale for large data sets. Try to sort on columns that use *sort_by :sql*.
 
 Examples:
+
 <pre><code># default sorting: descending on the title column
 config.list.sorting = { :title => :desc }
 
-%#% default sorting: descending on title, then ascending on subtitle
+# default sorting: descending on title, then ascending on subtitle
 config.list.sorting = [{ :title => :desc}, {:subtitle => :asc}]
 
-%#% same thing, but without as much punctuation
+# same thing, but without as much punctuation
 config.list.sorting = { :title => :desc }
 config.list.sorting.add :subtitle, :asc
 </code></pre>
