@@ -12,7 +12,7 @@ config.actions.swap :search, :live_search
 
 h2. action_links <small><em>global local</em></small>
 
-If you want to tie ActiveScaffold to a custom action, or to some other page or controller or site or whatever, you can create your own action link. This setting is just for your _custom_ action link: the action links used by various action components are editable within the configuration for that action component (e.g. @config.create.link@). See [[ApiActionLink]] for details on the per-link options.
+If you want to tie ActiveScaffold to a custom action, or to some other page or controller or site or whatever, you can create your own action link. This setting is just for your _custom_ action link: the action links used by various action components are editable within the configuration for that action component (e.g. @config.create.link@). See [[API: Action Link]] for details on the per-link options.
 
 Examples:
 <pre><code>
@@ -31,7 +31,7 @@ config.show.link.label = 'Display Record'
 
 h2. columns <small><em>local</em></small>
 
-The columns setting is a collection of metadata about attributes of your model. Columns in here may be simple attributes, virtual fields (fields with just an accessor on the model), or associations. See [[ApiColumn]] for details on per-column configuration.
+The columns setting is a collection of metadata about attributes of your model. Columns in here may be simple attributes, virtual fields (fields with just an accessor on the model), or associations. See [[API: Column]] for details on per-column configuration.
 
 p{color: brown}. WARNING FOR VERSION 1.0: redefining this collection via @config.columns = [...]@ may have unexpected consequences! Any column used by ActiveScaffold on this controller for anything should exist in this collection. If you want to remove a particular column from use in a particular action, then use the appropriate config.#{action}.columns collection (e.g. config.list.columns).
 
@@ -144,7 +144,7 @@ config.theme = :blue # AjaxScaffold look with a blue header
 
 h2. active_scaffold_controller_for <small><em>override method</em></small>
 
-This _class_ method accepts an ActiveRecord::Base klass and returns an ActionController::base klass (a constant, not a string). We use the method to link controllers together (like for [[ApiNested]]), and to find configuration of associated models (like for [[ApiSubforms]]). The default behavior is to try and search for a singular or plural version of #{model}Controller within the namespace of the current controller. If this doesn't work for you, maybe because you have your own convention or because you have one controller that doesn't match up, you can override active_scaffold_controller_for to define your own search pattern.
+This _class_ method accepts an ActiveRecord::Base klass and returns an ActionController::base klass (a constant, not a string). We use the method to link controllers together (like for [[API: Nested]]), and to find configuration of associated models (like for [[API: Subforms]]). The default behavior is to try and search for a singular or plural version of #{model}Controller within the namespace of the current controller. If this doesn't work for you, maybe because you have your own convention or because you have one controller that doesn't match up, you can override active_scaffold_controller_for to define your own search pattern.
 
 Example:
 <pre><code>
