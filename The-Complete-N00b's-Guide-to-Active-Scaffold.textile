@@ -15,6 +15,7 @@ The “Acts As” plug ins are awesome, ActiveScaffold is awesome. Getting them 
 # I have Acts_as_Taggable_on installed in my story module, I have created scopes
 # for :destinations and :interests, if I don’t tell Active Scaffold that,
 # it has a friggin stroke when we try to create records. 
+
 active_scaffold :story do |config|
     config.columns = [:title, :by_line, :one_liner, :lede,
       :body, :custom_layout, :layout,
@@ -55,6 +56,7 @@ Of course that doesn’t work, I don’t know why. At this point I don’t reall
 active_scaffold :story do |config|
      #do stuff like specify what fields we want so that 
      #Acts_on_[whatever] doesn’t break on create
+
      config.columns[:content_type].ui_type = :select
                     # The ":update_column" symbol is to identify foregin fields  
                     # in a polymorphic association. This isn't but it could be
