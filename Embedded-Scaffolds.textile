@@ -3,7 +3,7 @@ Embedding scaffolds allow you to reuse your scaffold and insert it into other vi
 Rendering
 To embed a scaffold in another controller, or on a page somewhere, use @render :active_scaffold => "controller_id"@ (it’s a special call that will turn around and call render_component). You may pass ANY combination of parameters you would like: label, sort, sort_direction, search, and even constraints (covered later).
 
-@
+@"
 # render UsersController 
 render :active_scaffold => 'users'
 
@@ -12,4 +12,4 @@ render :active_scaffold => 'users', :label => 'Active Users'
 
 # sorting by `name`, ascending
 render :active_scaffold => 'users', :sort => "name", :sort_direction => "ASC"
-@
+"@
