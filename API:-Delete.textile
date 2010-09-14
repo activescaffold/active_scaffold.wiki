@@ -7,12 +7,13 @@ h2. formats
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the delete action you can do it here.  The format is then added to the default formats.
 
 Examples:
-<pre><code>
+
+<pre>
 # Add a column (virtual, probably)
 config.delete.formats << :pdf
 or
 config.delete.formats = [:pdf]
-</code></pre>
+</pre>
 
 h2. Before Delete
 
@@ -20,8 +21,9 @@ If you need to perform some operation before deleting a record, you can override
 
 
 Example:
+
 In this example we want to log the destroy to a log table.
-<pre><code>
+<pre>
 class ProspectsController < ApplicationController
   def do_destroy
     record = Prospect.find_by_id(params[:id])
@@ -30,4 +32,4 @@ class ProspectsController < ApplicationController
     super
   end
 end
-</code></pre>
+</pre>
