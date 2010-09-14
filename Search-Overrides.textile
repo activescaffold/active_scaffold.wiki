@@ -16,10 +16,20 @@ Example:
   def self.condition_for_status_column(column, value, like_pattern)
     case value
       when 'open'
-        ["open IS NOT NULL"]
+        ["#{column.search_sql} IS NOT NULL"]
       when 'closed'
-        ["open IS NULL"]
+        ["#{column.search_sql} IS NULL"]
     end
+  end
+
+  active_scaffold :user do |config|
+    config.columns[:open].search_ui = :status
+  end
+end
+
+module UsersHelper
+  def active_scaffold_search_status(record, input_name)
+    select :record, :status, options_for_select(['open', 'closed']), {:include_blank => as_('- select -')}, :name => input_name
   end
 end
 </code></pre>
