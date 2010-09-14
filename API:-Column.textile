@@ -83,6 +83,12 @@ The displayable name.
 config.columns[:created_at].label = "How Old"
 </code></pre>
 
+h2. list_ui <small><em>v1.1</em></small>
+
+If a column has a special presentation you may pick an option here. Form_ui is used if list_ui is not specified and it exists such list_ui. You may pick:
+
+@:checkbox@ (useful for boolean type columns)
+
 h2. options
 
 Html options for text input fields, and options for some form interfaces (see Column#form_ui method).
@@ -111,6 +117,22 @@ config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
 </code></pre>
 
 Note: After you define the search_sql you may need to add the column to the [[API: Search]] .
+
+h2. search_ui <small><em>v1.1</em></small>
+
+If a column has multiple supported form interfaces, you may pick an option here for the field search view. The options depend on the column type. Form_ui is used if search_ui is not specified and it exists such search_ui. 
+
+For association columns, you may pick @:select@ or @:multi_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects.
+
+For all other columns, you may pick:
+
+@:calendar@ (this requires a calendar plugin, again plugin specifics can be passed via the Column#options hash)
+
+@:country@ (accepts @:priority@ in the Column#options hash)
+
+@:text@ (for simple text field. It's useful when it has a form_ui but you want a simple text field for search view)
+
+@:usa_state@ (accepts @:priority@ in the Column#options hash)
 
 h2. sort
 
