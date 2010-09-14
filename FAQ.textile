@@ -16,11 +16,11 @@ If you’ve got that, then check the views directory for your controller. If you
 
 Still not working? Come ask in the forums, and mention that you’ve already checked this FAQ.
  
-h3. 500 Internal Error? That’s not helpful!
+h3(#faq_2). 500 Internal Error? That’s not helpful!
 
 Yeah, you’re right, it’s not really. This error message is designed to walk a fine line between being useful for developers and for end-users, kind of like Gmail’s error messages. The trick here is to know, as a developer, that a 500 response means that an exception happened in your code. Check out the last bit of logs/development.log right after you see a 500 response, and you’ll get to see the actual error.
  
-h3. My associated models look like @#<User:0xb7c88a2c>@. How can I change that?
+h3(#faq_3). My associated models look like @#<User:0xb7c88a2c>@. How can I change that?
 
 You want to define a [[to_label|Describing Records: to_label]] method for your model.
 
@@ -31,7 +31,7 @@ You want to define a [[to_label|Describing Records: to_label]] method for your m
 end
 </code></pre>
 
-h3. Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
+h3(#faq_4). Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
 
 The @ui_type = :select@ option lets you switch the form interface from the standard subform setup to a simple select setup. This configuration can be set per-column.
 
@@ -43,7 +43,7 @@ The @ui_type = :select@ option lets you switch the form interface from the stand
 end
 </code></pre>
  
-h3. How can I add autocompletion to the form?
+h3(#faq_5). How can I add autocompletion to the form?
 
 Use a [[form override|Form Overrides]] to insert all the javascript necessary. Here’s an example from a user in the Google Group, using a partial:
 
@@ -59,7 +59,7 @@ Use a [[form override|Form Overrides]] to insert all the javascript necessary. H
 </div>
 </code></pre>
  
-h3. ActiveScaffold is complaining about a Malformed Constraint. What should I check?
+h3(#faq_6). ActiveScaffold is complaining about a Malformed Constraint. What should I check?
 
 If you are noticing this when trying to open a nested scaffold, the first thing to check is that you have your associations set up in both directions. For instance, if a UserGroup has_many Users, then make sure that a User belongs_to a UserGroup. If that doesn’t fix your problem then take another look at your associations – is there a clear “reverse” association? For example, consider the following setup:
 
@@ -88,20 +88,20 @@ This setup may not work as well when ActiveScaffold is trying to nest Projects f
 end
 </code></pre>
  
-h3. I’ve got a table with lots of associations, and my database is choking. Why? What can I do?
+h3(#faq_7). I’ve got a table with lots of associations, and my database is choking. Why? What can I do?
 
 ActiveScaffold attempts to utilize eager loading when displaying the list, under the assumption that every association column will need to display something about the associated records. If this is too much, you have two options:
 
 # Remove some association columns from the list (e.g. @config.list.columns.exclude :association_column@)
 # Disable the eager loading for some association columns by setting @config.columns[:association_column].includes = nil@
  
-h3. I’m adding stuff to params[:record] but ActiveScaffold doesn’t use it. Why?
+h3(#faq_8). I’m adding stuff to params[:record] but ActiveScaffold doesn’t use it. Why?
 
 ActiveScaffold doesn’t just apply the whole @params[:record]@ hash. Instead, *it whitelists fields it expects from the form*. Which is to say, if ActiveScaffold didn’t know that role_id was supposed to be on the form, it will ignore the params[:record][:role_id] entry. If it didn’t work this way, then URL hackers could submit extra data and do all kinds of fun things including privilege escalation.
 
 If you need to apply your own data to the record before its gets saved, what you should do instead is define @before_create_save(record)@ or @before_update_save(record)@ on your controller. ActiveScaffold will check for these methods and pass them the record object so you can do common things like attach the current user as the record’s owner.
  
-h3. I need to customize the CSS (or JavaScript). What’s the best way?
+h3(#faq_9). I need to customize the CSS (or JavaScript). What’s the best way?
 
 Don’t edit the ActiveScaffold files in public/! These files are automatically copied from vendor/plugins/active_scaffold every time the server starts, to make sure you’re using the latest code. Instead, treat them the same way you’d treat the rest of the ActiveScaffold code – override them somewhere else, or use "Piston":http://piston.rubyforge.org/ and edit the original file in vendor/plugins/active_scaffold.
 
