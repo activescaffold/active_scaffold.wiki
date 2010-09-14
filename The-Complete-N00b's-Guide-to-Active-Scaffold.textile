@@ -54,11 +54,15 @@ Of course that doesn’t work, I don’t know why. At this point I don’t reall
 <pre>
 active_scaffold :story do |config|
      #do stuff like specify what fields we want so that 
-     #Acts_on_[whatever] doesn’t
+     #Acts_on_[whatever] doesn’t break on create
      config.columns[:content_type].ui_type = :select
+                    # The ":update_column" symbol is to identify foregin fields  
+                    # in a polymorphic association. This isn't but it could be
+                    # so I figured I'd  illustrate it 
      config.columns[:content_type].options = {:update_column => :content_type, 
                                :options => [["story",  1], ["story", 2]]}
 end
+
 
 </pre>
 
