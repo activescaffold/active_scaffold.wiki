@@ -132,3 +132,7 @@ h2. ui_type <small><em>v1.0 only</em></small>
 p{color: brown}. Deprecated: in version 1.1 this is an alias for form_ui. In version 1.2 it will be removed entirely.
 
 If a column has multiple supported form interfaces, you may pick an option here. Currently used for association columns. The default interface lets you not only (dis)associate records, but also edit the associated records. If you just want a simple interface to (dis)associate records, then set @ui_type = :select@.
+
+h2. weight <small><em>v1.2</em></small>
+
+Add a weight to the column to override alphabetical sorting. Columns are sorted from lowest weight to highest one, and columns with same weight are sorted alphabetically.
