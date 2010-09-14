@@ -30,10 +30,10 @@ end
 
 h2. Partial Override (overriding the form element and the label)
 
-The partial override is responsible for displaying the field label, element, description, etc.. It should be named @_#{column_name}_form_column.rhtml@ and be placed in your controller's views folder.
+The partial override is responsible for displaying the field label, element, description, etc.. It should be named @_#{column_name}_form_column.html.erb@ and be placed in your controller's views folder.
 
 Example:
-<pre><code># in app/views/roles/_description_form_column.rhtml
+<pre><code># in app/views/roles/_description_form_column.html.erb
 
 <label>Description</label>
 <%= text_area :record, :description, :cols => 25, :rows => 10 %>
@@ -46,7 +46,7 @@ Example:
 
 Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the variable [[API: Column]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access other configuration columns by using @active_scaffold_config.columns [:column_name]@.
 
-<pre><code># in app/views/roles/_city_form_column.rhtml
+<pre><code># in app/views/roles/_city_form_column.html.erb
 <% scope ||= nil %>
 <dl>
   <dt>
