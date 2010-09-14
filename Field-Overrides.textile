@@ -1,6 +1,6 @@
 If you want to customize the presentation of a column, you can define a specially named method in your helper file. The format is @#{column_name}_column@. So, for example, to customize the @:username@ column displayed on your @UsersController@, you would add a @:username_column@ method to your @UsersHelper@ file.
 
-This override method accepts one argument: the entire record object. It is your responsibility to retrieve the interesting value from the record and to clean the value with @h()@.
+This override method accepts two arguments: the column object and the entire record object. It is your responsibility to retrieve the interesting value from the record and to clean the value with @h()@.
 
 This override method is used by List and Show.
 
