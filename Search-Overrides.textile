@@ -9,7 +9,7 @@ Example:
 end
 </code></pre>
 
-Also you can customize conditions for a seach_ui or type column, adding a class method to the controller named @condition_for_#{search_ui}_column@. That method should return a conditions array.
+Also you can customize conditions for a seach_ui or type column, adding a class method to the controller named @condition_for_#{search_ui}_type@, or conditions for a specific column adding a class method to the controller named @condition_for_#{column_name}_column@. That method should return a conditions array.
 
 Example:
 <pre><code>class UsersController < ApplicationController
@@ -21,15 +21,4 @@ Example:
         ["#{column.search_sql} IS NULL"]
     end
   end
-
-  active_scaffold :user do |config|
-    config.columns[:open].search_ui = :status
-  end
-end
-
-module UsersHelper
-  def active_scaffold_search_status(record, input_name)
-    select :record, :status, options_for_select(['open', 'closed']), {:include_blank => as_('- select -')}, :name => input_name
-  end
-end
 </code></pre>
