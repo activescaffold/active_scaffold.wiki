@@ -21,10 +21,11 @@ h2. calculate
 Defines a calculation on the column. Anything that ActiveRecord::Calculations::ClassMethods#calculate accepts will do. Only works on real columns. 
 
 Examples: 
-<pre><code>
+
+<pre>
 config.columns[:price].calculate = :sum
 config.columns[:price].calculate = :avg
-</code></pre>
+</pre>
 
 h2. clear_link <small><em>v1.1</em></small>
 
@@ -42,9 +43,9 @@ h2. description
 
 A short description or example text. Currently used in Update/Create. 
 
-<pre><code>
+<pre>
 config.columns[:name].description = "Enter the users first and last name"
-</code></pre>
+</pre>
 
 If you don't set a text, it will use the key activerecord.description.model_name.column_name to search a description translation.
 
@@ -89,7 +90,7 @@ h2. includes
 
 An array of associations for eager loading that are relevant for this column. For association columns, defaults to the association itself.  This is especially useful with virtual columns.  Consider the following example:
 
-<pre><code>
+<pre>
 # last_transaction_date is a virtual column that references a joined field 
 
 active_scaffold :users do | config |
@@ -98,7 +99,7 @@ active_scaffold :users do | config |
   config.columns[:last_transaction_date].includes = [:user_transactions]
   config.columns[:last_transaction_date].sort_by :sql => "user_transactions.created_at"
 end
-</code></pre>
+</pre>
 
 h2. inplace_edit <small><em>v1.1</em></small>
 
@@ -108,9 +109,9 @@ h2. label
 
 The displayable name.
 
-<pre><code>
+<pre>
 config.columns[:created_at].label = "How Old"
-</code></pre>
+</pre>
 
 h2. list_ui <small><em>v1.1</em></small>
 
@@ -136,7 +137,7 @@ h2. search_sql
 
 The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function.
 
-<pre><code>
+<pre>
 # good. this will get turned into "WHERE name = ?"
 config.columns[:name].search_sql = 'name'
 
@@ -147,7 +148,7 @@ config.columns[:name].search_sql = 'first_name OR last_name = ?'
 config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
 #good.  in PostgreSQL for multiple columns
 config.columns[:name].search_sql = "first_name||last_name"
-</code></pre>
+</pre>
 
 Note: After you define the search_sql you may need to add the column to the [[API: Search]] .
 
@@ -191,7 +192,7 @@ h2. sort_by
 
 Lets you define either the SQL used for sorting (defaults to the field name) or a string for method based sorting. 
 
-<pre><code>
+<pre>
 # To sort by an SQL expression
 columns[:name].sort_by :sql => 'concat(first_name, last_name)'
 
@@ -200,7 +201,7 @@ columns[:name].sort_by :method => 'full_name'
 
 # If your method sorting can return nil, then you may need to typecast:
 columns[:name].sort_by :method => 'full_name or String.new'
-</code></pre>
+</pre>
 
 Association columns default to using method-based sorting.
 
