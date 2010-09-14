@@ -20,6 +20,10 @@ h2. associated_number <small><em>global local v1.2</em></small>
 
 A boolean for whether shows the number of associated records when all associated records aren't shown. Defaults to true.
 
+h2. association.reverse
+
+For association columns, lets you specify the reverse association name in case ActiveScaffold is unable to guess itself. For more information see the [[API: Nested]].
+
 h2. calculate
 
 Defines a calculation on the column. Anything that ActiveRecord::Calculations::ClassMethods#calculate accepts will do. Only works on real columns. 
