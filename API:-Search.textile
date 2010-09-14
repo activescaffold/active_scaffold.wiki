@@ -46,7 +46,7 @@ The action link used to tie the Search box to the List table. See [[API: Action 
 
 For further configurations, see API: Column for search_ui settings.
 
-h2. live <small><em>global local v2.4+</em></small>
+h2. live <small><em>global local v2.3+</em></small>
 
 Automatically submits the search conditions to the server as you type. This has an upside and a downside: it provides more feedback to the user (they can see the search working), but it can be inefficient with server resources.
 
