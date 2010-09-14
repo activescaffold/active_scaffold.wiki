@@ -34,7 +34,6 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 <pre><code>
-# Add a column (virtual, probably)
 config.list.formats << :pdf
 or
 config.list.formats = [:pdf]
