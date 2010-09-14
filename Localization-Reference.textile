@@ -56,9 +56,9 @@ The cancel_button_label can be defined at your discrection and used wherever you
 Example:
 
 <pre>
-Conroller:
+# Controller:
 config.column[:company].label = "company_label"
 
-en.yml:
+# en.yml:
 company_label: "Company Name"
 </pre>
