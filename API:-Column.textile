@@ -69,6 +69,8 @@ You may pick:
 
 @:password@ 
 
+@:record_select@ for associations only, renders a text box to search.
+
 @:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
 Valid options:
 * For singular associations:
@@ -171,7 +173,11 @@ h2. search_ui <small><em>v1.1</em></small>
 
 If a column has multiple supported form interfaces, you may pick an option here for the field search view. The options depend on the column type. Form_ui is used if search_ui is not specified and it exists such search_ui. 
 
-For association columns, you may pick @:select@ or @:multi_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects. Search_sql must be set as @#{table_name}.id@.
+For association columns, you may pick @:select@, @:multi_select@ or @:record_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects. Search_sql must be set as @#{table_name}.id@. 
+
+@:select@ accepts @:html_options => {:multiple => true}@ in the Column#options and renders a list box to search with multiple options
+
+@:record_select@ accepts @:multiple => true@ in the Column#options and allows to search with multiple options
 
 For all other columns, you may pick:
 
