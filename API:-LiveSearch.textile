@@ -16,6 +16,10 @@ or
 config.live_search.formats = [:pdf]
 </pre>
 
+h2. link <small><em>global local</em></small>
+
+The action link used to tie the Search box to the List table. See [[API: Action Link]] for the options on this setting.
+
 h2. text_search <small><em>global local</em></small>
 
 A flag for how the search should do full-text searching in the database:
@@ -26,7 +30,3 @@ A flag for how the search should do full-text searching in the database:
 * false (LIKE ?)
 
 Default is @:full@.
-
-h2. link <small><em>global</em></small>
-
-The action link used to tie the Search box to the List table. See [[API: Action Link]] for the options on this setting.
