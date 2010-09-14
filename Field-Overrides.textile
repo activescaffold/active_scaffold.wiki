@@ -5,8 +5,7 @@ This override method accepts one argument: the entire record object. It is your 
 This override method is used by List and Show.
 
 Example:
-<pre><code>
-class User < ActiveRecord::Base
+<pre><code>class User < ActiveRecord::Base
   has_many :roles
 end
 
