@@ -1,4 +1,4 @@
-If you want to add some formats to actions' responses you can add some methods named "#{action_name}_respond_to". That method will be invoked with type as parameter.
+If you want to add some formats to actions' responses you can add some methods named @#{action_name}_respond_to@. That method will be invoked with type as parameter.
 
 Example:
 <pre><code>def show_respond_to(type)
