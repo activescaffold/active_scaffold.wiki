@@ -97,7 +97,8 @@ class Admin::CompsController < ApplicationController
 
   active_scaffold :comp do |config|
     config.columns = [ :listing, :mls, :price, :sqft, :year_built, :basement,
-                                   :basement_percent, :beds, :baths, :layout, :zip, :status, :rank ]
+                                   :basement_percent, :beds, :baths, :layout, :zip,
+                                   :status, :rank ]
     columns[:basement].label = "B"
     columns[:year_built].label ="Year"
     columns[:basement_percent].label = "FIN"
