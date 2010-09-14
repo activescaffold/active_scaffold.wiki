@@ -1,0 +1,3 @@
+h3. link <small>global local</small>
+
+The action link used to tie the Delete action to the List table. See [[ApiActionLink]] for the options on this setting.
