@@ -2,53 +2,59 @@ If you want to deploy ActiveScaffold in production and expose it to possibly unt
 
 p{color: red;}. Disclaimer: The security layer in ActiveScaffold is _new_. Please, please, please test your security setup! If your data is critical and you want complete peace of mind, you must test it yourself. Make sure you have been as specific as possible, and that you have tested to make sure your security methods are being used.
 
-h3. Settings
+h2. Settings
 
-h4. security.current_user_method <small>global</small>
+h3. security.current_user_method <small><em>global</em></small>
 
 Names a method on the controller that should return the current_user object, when available. The default is @:current_user@, which fits nicely with acts_as_authenticated, etc.
 
-  class ApplicationController < ActionController::Base
+<pre><code>
+class ApplicationController < ActionController::Base
 
-    ActiveScaffold.set_defaults do |config|
-      config.security.current_user_method = :current_login
-    end
-
-    protected
-
-    def current_login
-      @session[:user_id] ? User.find(@session[:user_id]) : nil
-    end
+  ActiveScaffold.set_defaults do |config|
+    config.security.current_user_method = :current_login
   end
 
-h4. security.default_permission <small>global</small>
+  protected
+
+  def current_login
+    @session[:user_id] ? User.find(@session[:user_id]) : nil
+  end
+end
+</code></pre>
+
+h3. security.default_permission <small><em>global</em></small>
 
 A boolean value for what a security check should return in the absence of a relevant method. The default is @true@, which lets ActiveScaffold work out of the box. If you need to be security conscious in your application, you should consider setting this to @false@ so that nothing works until you permit it.
 
-  class ApplicationController < ActionController::Base
+<pre><code>
+class ApplicationController < ActionController::Base
 
-    ActiveScaffold.set_defaults do |config|
-      config.security.default_permission = false
-    end
+  ActiveScaffold.set_defaults do |config|
+    config.security.default_permission = false
   end
+end
+</code></pre>
 
-h3. Controller Method: Restricting an Action
+h2. Controller Method: Restricting an Action
 
 You may restrict an entire action (in the ActiveScaffold plugin sense) by defining a method on your controller in the format @#{action_name}_authorized?@. All of the actions are set up with before_filters that check these controller methods. The default behavior of each controller method is to query the scaffold's ActiveRecord model (see Model Methods below).
 
 Example:
-  class PostController
-    active_scaffold :posts
+<pre><code>
+class PostController
+  active_scaffold :posts
 
-    protected
+  protected
 
-    # only authenticated users are authorized to create records
-    def create_authorized?
-      self.logged_in?
-    end
+  # only authenticated users are authorized to create records
+  def create_authorized?
+    self.logged_in?
   end
+end
+</code></pre>
 
-h3. Model Methods: Restricting Anything Else
+h2. Model Methods: Restricting Anything Else
 
 On your model object you may define methods in any of three formats, depending on your need for granularity. All methods are defined on the instance level (e.g. @def authorized_for_update?@, _not_ @def self.authorized_for_update?@). The methods accept no arguments.
 
@@ -62,21 +68,23 @@ Hopefully these methods are for the most part intuitive. Crud_action is one of @
 
 You may combine methods, and ActiveScaffold will use them intelligently. That is, if you define @:authorized_for_update?@ and @:username_authorized_for_update?@ methods, ActiveScaffold will check both and decide which result to use. It does this by simply giving immediate priority to any false response.
 
-h4. Tips for Defining Model Security Methods
+h3. Tips for Defining Model Security Methods
 
 ActiveScaffold's permissions system actually makes the current user available to your records via the @:current_user@ method. This lets you actually pay attention to who's logged in and what their roles/permissions are. You should still be prepared to handle the current_user.nil? scenario, though. The current_user may not exist for anonymous users, during cron scripts, or if the model is accessed outside of a request/response cycle.
 
 The second tip is that even though the methods are always at the instance level, the current record isn't always meaningful. To distinguish whether the specific record matters for the security check, use the @:existing_record_check?@ method.
 
-  def authorized_for_destroy?
-    # anonymous users may never destroy these/this records
-    return false unless current_user
-    # and logged-in users are usually authorized to destroy records
-    return true unless existing_record_check?
-    # unless it's an existing record and a 'permanent' flag has been thrown
-    return (self.permanent == false)
-  end  
+<pre><code>
+def authorized_for_destroy?
+  # anonymous users may never destroy these/this records
+  return false unless current_user
+  # and logged-in users are usually authorized to destroy records
+  return true unless existing_record_check?
+  # unless it's an existing record and a 'permanent' flag has been thrown
+  return (self.permanent == false)
+end  
+</code></pre>
 
-h3. What Does NOT Happen
+h2. What Does NOT Happen
 
 We have tried to design these security methods in a way that lets us spin them off into a new plugin at some future date. The reason they are not a separate plugin yet is because they function passively. That is, they only function when ActiveScaffold is polite enough to care! So please be aware: you can still mess up your data with these security methods in place if you bypass ActiveScaffold (with script/console, for example).
