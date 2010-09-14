@@ -85,3 +85,19 @@ config.show.link = false     #This removes the show link from the list view,
                               but still allows the show function to be used.
 config.update.link.inline = false     #This sets the update link to open in its own page.
 </pre></code>
+
+h2. To enable or disable action links on a per record basis:
+
+Create an authorized_for? method in your model and return false for disabling action_links based on your conditions.   authorized_for? is also used for column level security checks for every CRUD action.     For action_links do something like this:
+
+<pre><code>
+
+class myModel < ActiveRecord::Base
+  def authorized_for?(*args)
+      ret_val = true
+      block_these=[:destroy, :update]
+      ret_val = false if block_these.include?(args[0][:action])
+      return ret_val 
+  end
+end
+</code></pre>
