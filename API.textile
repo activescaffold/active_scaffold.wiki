@@ -15,7 +15,6 @@ h2. Configuration (Settings)
 * [[API: Delete]]
 * [[API: Show]]
 * [[API: Search]]
-* [[API: LiveSearch]]
 * [[API: FieldSearch]]
 * [[API: Nested]]
 * [[API: Subform]]
@@ -24,12 +23,17 @@ h2. Configuration (Settings)
 * [[Describing Records: to_label]]
 * [[RESTful Scaffolding]]
 
+h3. Deprecated
+
+* [[API: LiveSearch]]
+
 h2. Customization (Overrides)
 
 * [[Field Overrides]]
 * [[Form Overrides]]
 * [[Template Overrides]]
 * [[Show Overrides]]
+* [[Subform Layout Overrides]]
 * [[Subform Overrides]]
 * [[Search Overrides]]
 
@@ -41,7 +45,4 @@ h2. Advanced
 * [[Security]]
 * [[Custom respond_to]]
 * [[Chaining Form Fields]]
-
-h2. Advanced Experimental
-
 * [[Per-Request Configuration]]
