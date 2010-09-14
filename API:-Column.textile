@@ -63,7 +63,9 @@ You may pick:
 
 @:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash )
 
-@:checkbox@ (useful for boolean type columns)
+@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null)
+
+@:checkbox@ renders a checkbox (default for boolean type columns which can't be null)
 
 @:country@ (accepts @:priority@ in the Column#options hash)
 
