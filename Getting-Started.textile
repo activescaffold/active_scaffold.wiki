@@ -13,6 +13,8 @@ anything prior use the fourth command
 
 h2. Your First ActiveScaffold
 
+Use @script/generate resource@ and create the layout by yourself, or use @script/generate scaffold@ and remove generated controller code and the views.
+
 Add this inside your layout:
 
 <pre><code>
