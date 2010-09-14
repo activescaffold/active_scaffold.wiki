@@ -65,7 +65,7 @@ The formats are:
   * #{column_name}_authorized?
   * authorized_for_#{crud_action}?
 
-Hopefully these methods are for the most part intuitive. Crud_action is one of @:create@, @:read@, @:update@, and @:destroy@. Column_name is not necessarily the name of a database field. It's the name of whatever column ActiveScaffold is working with, which means it may be a virtual column or it may be an association column.
+Hopefully these methods are for the most part intuitive. Crud_action is one of @:create@, @:read@, @:update@, and @:delete@. Column_name is not necessarily the name of a database field. It's the name of whatever column ActiveScaffold is working with, which means it may be a virtual column or it may be an association column.
 
 You may combine methods, and ActiveScaffold will use them intelligently. That is, @#{column_name}_authorized_for_#{crud_action}?@ has priority, so when authorized_for? is called with both action and column, it checks only @#{column_name}_authorized_for_#{crud_action}?@. If @#{column_name}_authorized_for_#{crud_action}?@ it isn't defined, ActiveScaffold will check both @#{column_name}_authorized?@ and @authorized_for_#{crud_action}?@.
 
@@ -78,7 +78,7 @@ ActiveScaffold's permissions system actually makes the current user available to
 The second tip is that even though the methods are always at the instance level, the current record isn't always meaningful. To distinguish whether the specific record matters for the security check, use the @:existing_record_check?@ method.
 
 <pre>
-def authorized_for_destroy?
+def authorized_for_delete?
   # anonymous users may never destroy these/this records
   return false unless current_user
   # and logged-in users are usually authorized to destroy records
