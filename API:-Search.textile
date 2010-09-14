@@ -1,6 +1,6 @@
 h2. columns <small><em>local</em></small>
 
-The set of searchable columns. This list defaults to the textual database fields. Note that this does *not* include your associations. If you want to search on your associations you need to define the [[ApiColumn]] and add them to this set.
+The set of searchable columns. This list defaults to the textual database fields. Note that this does *not* include your associations. If you want to search on your associations you need to define the [[API: Column]] and add them to this set.
 
 Example:
 <pre><code>
@@ -18,4 +18,4 @@ A flag for whether the search should do full-text searching in the database (LIK
 
 h2. link <small><em>global</em></small>
 
-The action link used to tie the Search box to the List table. See [[ApiActionLink]] for the options on this setting.
+The action link used to tie the Search box to the List table. See [[API: Action Link]] for the options on this setting.
