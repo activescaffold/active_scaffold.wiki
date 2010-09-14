@@ -4,41 +4,13 @@ h2. action
 
 The :action value of the URL
 
-h2. controller <small><em>v1.1</em></small>
-
-Lets you specify a different controller for the action link. In version 1.0 you had to sneak this in through the @:parameters@ option.
-
-h2. parameters
-
-Miscellaneous parameters for the URL. In version 1.0, if you want to link to another controller you need to specify a :controller parameter here.
-
-h2. method
-
-Specifies a method for RESTful links. Default is @:get@.
-
-Values: :get, :post, :put, :delete
-
-h2. type
-
-Determines whether the link appears on each record, or just once for the entire scaffold.
-
-Values: :collection, :member
-
-Before v2.3, values: :table, :record
-
-h2. label
-
-The visible text for the link.
-
 h2. confirm
 
 The confirmation message for the link, if any.
 
-h2. security_method
+h2. controller <small><em>v1.1</em></small>
 
-Specifies a method on the controller that determines whether to show this link or not. Note that this does NOT prevent someone from URL hacking.
-
-Values: a symbol naming the method (e.g. @:logged_in?@)
+Lets you specify a different controller for the action link. In version 1.0 you had to sneak this in through the @:parameters@ option.
 
 h2. crud_type
 
@@ -46,17 +18,35 @@ Specifies that the (eventual) CRUD action initiated by this link will be one of 
 
 Values: @:create@, @:read@, @:update@, @:destroy@
 
+h2. html_options
+
+Html attributes to render this action link
+
 h2. inline
 
 When true, the link will open with an AJAX call, using the @:position@ option.
 
 Values: true, false
 
+h2. label
+
+The visible text for the link.
+
+h2. method
+
+Specifies a method for RESTful links. Default is @:get@.
+
+Values: :get, :post, :put, :delete
+
 h2. page
 
 When true, the link will open with standard HTML behavior.
 
 Values: true, false
+
+h2. parameters
+
+Miscellaneous parameters for the URL. In version 1.0, if you want to link to another controller you need to specify a :controller parameter here.
 
 h2. popup
 
@@ -72,13 +62,19 @@ Values:
 * for @:type => :collection@: :top, false.
 * for @:type => :member@: :replace, :after, :before, and false.
 
-h2. association.reverse
+h2. security_method
 
-For association columns, lets you specify the reverse association name in case ActiveScaffold is unable to guess itself. For more information see the [[API: Nested]].
+Specifies a method on the controller that determines whether to show this link or not. Note that this does NOT prevent someone from URL hacking.
 
-h2. html_options
+Values: a symbol naming the method (e.g. @:logged_in?@)
 
-Html attributes to render this action link
+h2. type
+
+Determines whether the link appears on each record, or just once for the entire scaffold.
+
+Values: :collection, :member
+
+Before v2.3, values: :table, :record
 
 h2. Examples:
 
