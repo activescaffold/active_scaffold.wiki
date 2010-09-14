@@ -165,4 +165,4 @@ If a column has multiple supported form interfaces, you may pick an option here.
 
 h2. weight <small><em>v1.2</em></small>
 
-Add a weight to the column to override alphabetical sorting. Columns are sorted from lowest weight to highest one, and columns with same weight are sorted alphabetically.
+Add a weight to the column to override alphabetical sorting. Columns are sorted from lowest weight to highest one, and columns with same weight are sorted alphabetically. You must assign weights before use @config.#{action}.columns, whenever you call @config.#{action}.columns, columns are sorted and copied from global config to action.
