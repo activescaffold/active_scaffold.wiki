@@ -6,12 +6,12 @@ Example:
 <code>
 # to add a mime type to all actions
 active_scaffold do |config|
-  config.custom_formats << :pdf
+  config.formats << :pdf
 end
 
 # to add it to only one action
 active_scaffold do |config|
-  config.show.custom_formats << :pdf
+  config.show.formats << :pdf
 end
 </code>
 </pre>
