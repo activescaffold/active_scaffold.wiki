@@ -5,20 +5,22 @@ This override method accepts one argument: the entire record object. It is your 
 This override method is used by Show.
 
 Example:
-<pre><code>class User < ActiveRecord::Base
-  has_many :roles
-end
 
-module UsersHelper
-  # joins the first three roles with a hyphen instead of the normal comma.
-  # ok, so this one isn't very original.
-  def roles_show_column(record)
-    record.roles.first(3).collect{|role| h(role)}.join(' - ')
-  end
+<pre>
+ class User < ActiveRecord::Base
+   has_many :roles
+ end
 
-  # creates a popup link to the associated division (belongs_to association)
-  def division_show_column(record)
-    link_to(h(record.division.name), :action => :show, :controller => 'divisions', :id => record.division.id)
-  end
-end
-</code></pre>
+ module UsersHelper
+   # joins the first three roles with a hyphen instead of the normal comma.
+   # ok, so this one isn't very original.
+   def roles_show_column(record)
+     record.roles.first(3).collect{|role| h(role)}.join(' - ')
+   end
+
+   # creates a popup link to the associated division (belongs_to association)
+   def division_show_column(record)
+     link_to(h(record.division.name), :action => :show, :controller => 'divisions', :id => record.division.id)
+   end
+ end
+</pre>
