@@ -39,7 +39,7 @@ Look up tables whose sole purpose is to look up a single string would create a c
 __yeah, not so much__.
 
 
-The API documentation says that the following should work: 
+You read in the net that the following should work: 
 
 <pre>
 active_scaffold :story do |config|
@@ -50,23 +50,17 @@ active_scaffold :story do |config|
 end 
 </pre>
 
-Of course that doesn’t work, I don’t know why. At this point I don’t really care, **this does* 
+Of course that doesn’t work, becuase it's an old way which was deprecated and removed support later. This works:
 
 <pre>
 active_scaffold :story do |config|
      #do stuff like specify what fields we want so that 
      #Acts_on_[whatever] doesn’t break on create
 
-     config.columns[:content_type].ui_type = :select
-                    # The ":update_column" symbol is to identify foregin fields  
-                    # in a polymorphic association. This isn't but it could be
-                    # so I figured I'd  illustrate it 
-     config.columns[:content_type].options = {:update_column => :content_type, 
-                               :options => [["story",  1], ["story", 2]]}
+     config.columns[:content_type].form_ui = :select
+     config.columns[:content_type].options[:options] = [["story",  1], ["story", 2]]
 end
-
-
 </pre>
 
-And don’t ask me why. 
+To combine it with localization and validation in a DRY way look at [[Enum columns]]
 
