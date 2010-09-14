@@ -26,7 +26,7 @@ The action link used to tie the Create action to the List table.  Most likely, y
 config.create.link.label = "Add a new user"
 </code></pre>
 
-See [[ApiActionLink]] for additional parameters for this link.
+See [[API: Action Link]] for additional parameters for this link.
 
 h2. multipart <small><em>local</em></small>
 
