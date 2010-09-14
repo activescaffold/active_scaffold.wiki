@@ -153,3 +153,26 @@ You can not put the same scaffold more than once on a page, even if the constrai
 h3. Conclusion
 
 Embedding scaffolds is a great way to re-use interfaces! Be creative, have fun!
+
+h2. Rails 2.2 Polymorphic relationships
+
+With Rails 2.2 Polymorphic relationships require a type field.  You should take advantage of this in your embedded scaffolds for these polymorphic relationships by adding the _type field to the constraints of the scaffold.
+
+Example:
+<pre><code>
+Models would look like this:
+class Notes < ActiveRecord::Base
+  belongs_to :notable, :polymorphic => true
+end
+class Order < ActiveRecord::Base
+  has_many :notes, :as => :notable
+end
+
+The Notes table in your database would contain among others, the two following fields:
+notable_id
+notable_type
+
+The embeded scaffold in the view:
+<%= render :active_scaffold => 'order_notes', :constraints => { :notable_id => @record.id, :notable_type => "Order"}, :label => as_('order_notes_controller_label') %>
+</code></pre>
+
