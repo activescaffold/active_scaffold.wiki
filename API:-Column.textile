@@ -63,9 +63,9 @@ You may pick:
 
 @:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash )
 
-@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null)
+@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns)
 
-@:checkbox@ renders a checkbox (default for boolean type columns which can't be null)
+@:checkbox@ renders a checkbox (default for boolean type columns which can't be null since v2.4+)
 
 @:country@ (accepts @:priority@ in the Column#options hash)
 
@@ -177,9 +177,9 @@ If a column has multiple supported form interfaces, you may pick an option here 
 
 For association columns, you may pick @:select@, @:multi_select@ or @:record_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects. Search_sql must be set as @#{table_name}.id@. 
 
-@:select@ accepts @:html_options => {:multiple => true}@ in the Column#options and renders a list box to search with multiple options
+@:select@ Since v2.4+, accepts @:html_options => {:multiple => true}@ in the Column#options and renders a list box to search with multiple options
 
-@:record_select@ accepts @:multiple => true@ in the Column#options and allows to search with multiple options
+@:record_select@ Since v2.4+, accepts @:multiple => true@ in the Column#options and allows to search with multiple options
 
 For all other columns, you may pick:
 
@@ -190,6 +190,8 @@ For all other columns, you may pick:
 @:numeric@ (for numeric comparisons)
 
 @:datetime@ @:date@ @:time@ (to search by date and time range)
+
+@:range@ (for range comparisons, allows to search for strings with contains some text or begins or ends with some text too, default for string type columns <em>v2.4+</em>)
 
 @:text@ (for simple text field. It's useful when it has a form_ui but you want a simple text field for search view)
 
