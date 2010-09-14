@@ -3,6 +3,13 @@ The LiveSearch action is the same as Search except that it automatically submits
 h2. columns <small><em>local</em></small>
 
 The set of searchable columns. This list defaults to the textual database fields.
+See the section under Search for the specifics of how to include associated fields.
+For LiveSearch the columns must be added to config.live_search
+
+Example:
+<pre>
+config.live_search.columns << :user
+</pre>
 
 h2. formats 
 
