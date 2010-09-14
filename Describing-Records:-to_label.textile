@@ -19,7 +19,7 @@ end
 class Car < ActiveRecord::Base
   # But you can always just define your own to_label method
   def to_label
-    "#{self[:year]} #{self[:model]}"
+    "#{first_name} #{last_name}"
   end
 end
 </pre>
