@@ -46,6 +46,8 @@ A short description or example text. Currently used in Update/Create.
 config.columns[:name].description = "Enter the users first and last name"
 </code></pre>
 
+If you don't set a text, it will use the key activerecord.description.model_name.column_name to search a description translation.
+
 h2. form_ui <small><em>v1.1</em></small>
 
 If a column has multiple supported form interfaces, you may pick an option here. The options depend on the column type.
