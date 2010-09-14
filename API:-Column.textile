@@ -52,9 +52,9 @@ h2. form_ui <small><em>v1.1</em></small>
 
 If a column has multiple supported form interfaces, you may pick an option here. The options depend on the column type.
 
-For association columns, you may pick @:crud@ (default), or @:select@. @:crud@ renders the whole subform that lets you actually create/update associated records. @:select@ is a simplification that renders a select box or a collection of checkboxes.
+Association columns, by default renders the whole subform that lets you actually create/update associated records. 
 
-For all other columns, you may pick:
+You may pick:
 
 @:calendar_date_select@ (this requires a calendar plugin, again plugin specifics can be passed via the Column#options hash )
 
@@ -63,6 +63,23 @@ For all other columns, you may pick:
 @:country@ (accepts @:priority@ in the Column#options hash)
 
 @:password@ 
+
+@:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
+Valid options:
+* For singular associations:
+** a hash with html options, all keys will be added as tag attributes
+** a hash with options for the select rails method, html options must be added in a hash under html_options key to enable this feature:
+@column.columns[:name].options = {:include_blank => 'some text', :html_options => {}}@
+* For plural associations:
+** draggable_lists to show two lists with available options and selected options to select them with drag and drop instead of checkboxes.
+* For other columns:
+** a hash with:
+*** options array under options key
+*** html options hash under html_options key
+*** options for the select rails method
+** a options array for backward compatibility, html options and options for rails method can't be set in this case
+
+@column.columns[:name].options = {:include_blank => 'some text', :html_options => {}}@
 
 @:text_editor@ (this requires the tiny_mce plugin)
 
