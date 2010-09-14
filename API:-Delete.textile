@@ -21,8 +21,8 @@ If you need to perform some operation before deleting a record, you can override
 
 
 Example:
-
 In this example we want to log the destroy to a log table.
+
 <pre>
 class ProspectsController < ApplicationController
   def do_destroy
