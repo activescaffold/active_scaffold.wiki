@@ -15,7 +15,7 @@ module UsersHelper
   # joins the first three roles with a hyphen instead of the normal comma.
   # ok, so this one isn't very original.
   def roles_column(record)
-    unless record.roles.empty?
+    if record.roles.any?
       record.roles.first(3).collect{|role| h(role)}.join(' - ')
     else
       # This way there's something to turn into a link if there are no roles associated with this record yet.
