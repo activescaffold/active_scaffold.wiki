@@ -130,6 +130,10 @@ h2. options
 
 Html options for text input fields, and options for some form interfaces (see Column#form_ui and Column#list_ui methods).
 
+options[:format] can be set for:
+* date and time columns, and it will be used as the format argument of I18n.localize to format them.
+* number columns, it can be i18n_number (set by default), currency, percentage or size. i18n_number will use number_with_delimiter for integer columns and number_with_precision for other columns, other options will use number_to_currency, number_to_percentage or number_to_human_size. Options for these helpers can be set in options[:i18n_options].
+
 h2. set_link
 
 Sets the action link for this column. Currently used only in List. See [[API: Core]]#action_link for options. This link will automatically get the id of the current row, but if you want to put any other dynamic values in the link you're better off just using a [[Field Overrides]] .
