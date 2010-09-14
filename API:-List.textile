@@ -61,6 +61,25 @@ config.list.sorting = { :title => :desc }
 config.list.sorting.add :subtitle, :asc
 </code></pre>
 
+h2. always_show_create <small><em>local</em></small>
+
+Always show create is an option that will always show the create form while on the list view.  If the create action is disabled this option has no affect.  It also has no affect on nested views.  This option does not display the Create new action link, or the cancel/close option on the create view because the create section is always showing.
+
+Examples:
+<pre><code>
+config.list.always_show_create = true
+</code></pre>
+
+
+h2. always_show_search <small><em>local</em></small>
+
+The always show search option always show the search form while on the list view.  This option has no affect if the search action is excluded.  It will in turn display the corresponding search view, regular search, field search, or live search.  This option does not display the search action link, and removes the close option from the search container because the search is always showing.
+
+Examples:
+<pre><code>
+config.list.always_show_search = true
+</code></pre>
+
 h2. count_includes <small><em>local</em></small>
 
 Overrides default includes used for count sql query. Use to speed up query to count records when you need many includes to list records.
