@@ -14,6 +14,7 @@ h2. action_links <small><em>global local</em></small>
 If you want to tie ActiveScaffold to a custom action, or to some other page or controller or site or whatever, you can create your own action link. This setting is just for your _custom_ action link: the action links used by various action components are editable within the configuration for that action component (e.g. @config.create.link@). See [[API: Action Link]] for details on the per-link options.
 
 Examples:
+
 <pre><code># Add an action link (with options)
 config.action_links.add 'get_pdf', :label => 'Download PDF'
 
@@ -36,6 +37,7 @@ p{color: brown}. WARNING FOR VERSION 1.0: redefining this collection via @config
 As of version 1.1, adding and removing columns from this collection will add/remove the columns from all components (create, update, list, etc.).
 
 Examples:
+
 <pre><code># Add a column (virtual, probably)
 config.columns.add :first_and_last_name
 config.columns << :name_spelled_backwards
@@ -62,6 +64,7 @@ The minimum requirement for an ActiveScaffold column is an accessor on the model
 In general, ActiveScaffold's default column set will include one column for every database attribute and one column for every association. If you want to use virtual columns (which can be very handy), you'll need to add them in yourself.
 
 Examples:
+
 <pre><code>class User < ActiveRecord::Base
   # defining an association will also create an association column with the same name
   has_and_belongs_to_many :roles
@@ -160,11 +163,14 @@ h2. active_scaffold_controller_for <small><em>override method</em></small>
 This _class_ method accepts an ActiveRecord::Base klass and returns an ActionController::base klass (a constant, not a string). We use the method to link controllers together (like for [[API: Nested]]), and to find configuration of associated models (like for [[API: Subform]]). The default behavior is to try and search for a singular or plural version of #{model}Controller within the namespace of the current controller. If this doesn't work for you, maybe because you have your own convention or because you have one controller that doesn't match up, you can override active_scaffold_controller_for to define your own search pattern.
 
 Example:
-<pre><code>class ApplicationController < ActionController::Base
+
+<pre>
+class ApplicationController < ActionController::Base
   protected
+
   def self.active_scaffold_controller_for(klass)
     return FooController if klass == Bar
     return "#{klass}ScaffoldController".constantize rescue super
   end
 end
-</code></pre>
+</pre>
