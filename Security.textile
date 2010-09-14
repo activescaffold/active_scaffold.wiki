@@ -58,29 +58,30 @@ end
 
 h2. Model Methods: Restricting Anything Else
 
-On your model object you may define methods (none of which accept any arguments) in any of three formats, depending on your need for granularity. 
+On your model object you may define methods (none of which accept any arguments) in any of four formats, depending on your need for granularity. 
 
 The formats are:
 
-  * #{column_name}_authorized_for_#{crud_action}?
+  * #{column_name}_authorized_for_#{crud_type}?
   * #{column_name}_authorized?
-  * authorized_for_#{crud_action}?
+  * authorized_for_#{crud_type}?
+  * authorized_for_#{action_name}?
 
-Hopefully these methods are for the most part intuitive. Crud_action is one of @:create@, @:read@, @:update@, and @:delete@. Column_name is not necessarily the name of a database field. It's the name of whatever column ActiveScaffold is working with, which means it may be a virtual column or it may be an association column.
+Hopefully these methods are for the most part intuitive. Crud_type is one of @:create@, @:read@, @:update@, and @:delete@. Column_name is not necessarily the name of a database field. It's the name of whatever column ActiveScaffold is working with, which means it may be a virtual column or it may be an association column.
 
-You may combine methods, and ActiveScaffold will use them intelligently. That is, @#{column_name}_authorized_for_#{crud_action}?@ has priority, so when authorized_for? is called with both action and column, it checks only @#{column_name}_authorized_for_#{crud_action}?@. If @#{column_name}_authorized_for_#{crud_action}?@ isn't defined, ActiveScaffold will check both @#{column_name}_authorized?@ and @authorized_for_#{crud_action}?@.
+You may combine methods, and ActiveScaffold will use them intelligently. That is, @#{column_name}_authorized_for_#{crud_action}?@ has priority, so when authorized_for? is called with both crud_type and column, it checks only @#{column_name}_authorized_for_#{crud_type}?@. If @#{column_name}_authorized_for_#{crud_type}?@ isn't defined, ActiveScaffold will check both @#{column_name}_authorized?@ and @authorized_for_#{crud_type}?@.
 
-For example, if you define @authorized_for_update?@ and @username_authorized_for_update?@ methods, to check permissions for a inplace edit in username column, authorized_for?(:action => :update, :column => :username) is called and ActiveScaffold checks only @username_authorized_for_update?@. But to check permissions for other column, ActiveScaffold will use @authorized_for_update?@ because we haven't defined @#{column}_authorized_for_update?@ neither @#{column}_authorized_for?@.
+For example, if you define @authorized_for_update?@ and @username_authorized_for_update?@ methods, to check permissions for a inplace edit in username column, authorized_for?(:action => :update, :column => :username) is called and ActiveScaffold checks only @username_authorized_for_update?@. But to check permissions for other column, ActiveScaffold will use @authorized_for_update?@ because we haven't defined @#{column}_authorized_for_update?@ neither @#{column}_authorized?@.
 
 Most methods are defined on the instance level (e.g. @def authorized_for_update?@), but e.g. @def self.authorized_for_create?@ is defined as a class method, because there is no record against which the create-permissions can be checked. Thus, @authorized_for_create?@ is never called on a record.
 
-@authorized_for_read?@ and @authorized_for_delete?@ are called as class and instance methods:
-Displaying action links:
-   - if class method disallows, the action link is not displayed for any record.
-   - if class method allows, the action link is displayed for all records, but disabled for records which disallow it.
-Security checks in the controller:
-   - if class method of the model disallows, a before_filter avoids executing the action without a database query.
-   - after loading the record, its model's instance method is called.
+@authorized_for_read?@, @authorized_for_update?@, @authorized_for_delete?@ and @authorized_for_#{action_name}?@ are called as class and instance methods to display action links:
+   * if class method disallows, the action link is not displayed for any record.
+   * if class method allows, the action link is displayed for all records, but disabled for records which disallow it.
+
+@authorized_for_read?@, @authorized_for_update?@ and @authorized_for_delete?@ are called as class and instance methods for security checks in the controller:
+   * if class method of the model disallows, a before_filter avoids executing the action without a database query.
+   * after loading the record, its model's instance method is called.
 
 @self.authorized_for_create?@ is used for both the create action and action links with create crud type, so it must be used to disallow creating a record, because it will disallow access to new and create actions.
 
@@ -88,14 +89,10 @@ h3. Tips for Defining Model Security Methods
 
 ActiveScaffold's permissions system actually makes the current user available to your records via the @:current_user@ method. This lets you actually pay attention to who's logged in and what their roles/permissions are. You should still be prepared to handle the current_user.nil? scenario, though. The current_user may not exist for anonymous users, during cron scripts, or if the model is accessed outside of a request/response cycle.
 
-The second tip is that even though the methods are always at the instance level, the current record isn't always meaningful. To distinguish whether the specific record matters for the security check, use the @:existing_record_check?@ method.
-
 <pre>
 def authorized_for_delete?
   # anonymous users may never destroy these/this records
   return false unless current_user
-  # and logged-in users are usually authorized to destroy records
-  return true unless existing_record_check?
   # unless it's an existing record and a 'permanent' flag has been thrown
   return (self.permanent == false)
 end  
