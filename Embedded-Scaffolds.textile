@@ -30,7 +30,7 @@ render :active_scaffold => 'users', :constraints => { :status => "active" }
 values, e.g. @record.id instead of @record.
 <pre><code>
 render :active_scaffold => 'users', :constraints => {:active => 1, :user_group => 15},
-           :params => {:hello => 'world'}, :label => 'Active Editors'
+       :params => {:hello => 'world'}, :label => 'Active Editors'
 </code></pre>
 
 h3. Advanced: Accessing constraint data in your controller
@@ -66,7 +66,7 @@ Constraints are powerful, but only because they’re limited to equality-based c
 <pre><code>
 #note: example hasn't been tested for typos or other obvious problems
 render :active_scaffold => 'users', :conditions => ['created_at > ?', Time.now - 5.days],
-               :label => 'New Users'
+       :label => 'New Users'
 </code></pre>
 
 h3. A Real world Example
@@ -97,8 +97,7 @@ class Admin::CompsController < ApplicationController
 
   active_scaffold :comp do |config|
     config.columns = [ :listing, :mls, :price, :sqft, :year_built, :basement,
-                                   :basement_percent, :beds, :baths, :layout, :zip,
-                                   :status, :rank ]
+                       :basement_percent, :beds, :baths, :layout, :zip, :status, :rank ]
     columns[:basement].label = "B"
     columns[:year_built].label ="Year"
     columns[:basement_percent].label = "FIN"
