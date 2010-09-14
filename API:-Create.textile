@@ -15,6 +15,10 @@ config.create.columns.add_subgroup "Name" do |name_group|
 end
 </pre>
 
+h2. edit_after_create <small><em>global local</em></small>
+
+A flag for whether the update form should be shown after create a record or not. If true, then after a successful create update form will be open. Default is false.
+
 h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the create action you can do it here.  The format is then added to the default formats.
@@ -52,10 +56,6 @@ NOTE: file uploads do not work over AJAX, so multipart = true will only be effec
 h2. persistent <small><em>global local</em></small>
 
 A flag for whether the create form should be persistent or not. If persistent, then after a successful create it will stay open. Default is false.
-
-h2. edit_after_create <small><em>global local</em></small>
-
-A flag for whether the update form should be shown after create a record or not. If true, then after a successful create update form will be open. Default is false.
 
 h2. before_create_save [controller method]
 
