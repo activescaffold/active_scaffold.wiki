@@ -11,7 +11,7 @@ anything prior use the fourth command
 </code>
 </pre>
 
-Edge rails needs the plugin render_component for nested scaffolds
+Rails 2.3.x and edge rails needs the plugin render_component for nested scaffolds
 <pre><code>./script/plugin install git://github.com/ewildgoose/render_component.git -r rails-2.3
 </code>
 </pre>
