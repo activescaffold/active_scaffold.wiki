@@ -55,6 +55,10 @@ config.list.sorting = { :title => :desc }
 config.list.sorting.add :subtitle, :asc
 </code></pre>
 
+h2. count_includes <small><em>local</em></small>
+
+Overrides default includes used for count sql query. Use to speed up query to count records when you need many includes to list records.
+
 h2. conditions_for_collection <small><em>controller method</em></small>
 
 If you want to add custom conditions to the find(:all) used by List, then define this method. It may return conditions in string or array syntax. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
