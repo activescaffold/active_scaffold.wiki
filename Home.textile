@@ -3,7 +3,7 @@ The online ActiveScaffold documentation is moving to Github! Please help clean u
 For now, please continue to:
 
 * [[Getting Started]] with ActiveScaffold
-* [[How to Approach Active Scaffold (Use Cases & Benefits)]]
+* [[How to Approach Active Scaffold (Use Cases & Benefits)]] (Use Cases & Benefits)
 * [[FAQ]]
 * Contributing code to ActiveScaffold with [[Pull Requests]]
 * ActiveScaffold [[API]]
