@@ -56,8 +56,6 @@ class PostController
 end
 </pre>
 
-
-
 h2. Model Methods: Restricting Anything Else
 
 On your model object you may define methods (none of which accept any arguments) in any of three formats, depending on your need for granularity. 
@@ -76,14 +74,13 @@ For example, if you define @authorized_for_update?@ and @username_authorized_for
 
 Most methods are defined on the instance level (e.g. @def authorized_for_update?@), but e.g. @def self.authorized_for_create?@ is defined as a class method, because there is no record against which the create-permissions can be checked. Thus, @authorized_for_create?@ is never called on a record.
 
-@authorized_for_read@ and @authorized_for_delete@ are called as class and instance methods:
+@authorized_for_read?@ and @authorized_for_delete?@ are called as class and instance methods:
 Displaying action links:
    - if class method disallows, the action link is not displayed for any record.
    - if class method allows, the action link is displayed for all records, but disabled for records which disallow it.
-
 Security checks in the controller:
-   - if class method disallows, a before_filter avoids executing the action without a database query.
-   - after loading the record, the instance method is called.
+   - if class method of the model disallows, a before_filter avoids executing the action without a database query.
+   - after loading the record, the model's instance method is called.
 
 @self.authorized_for_create?@ is used for both the create action and action links with create crud type, so it must be used to disallow creating a record, because it will disallow access to new and create actions.
 
