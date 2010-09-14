@@ -31,8 +31,8 @@ h2. View Customization (Overrides)
 
 * [[Field Overrides]]
 * [[Form Overrides]]
-* [[Template Overrides]]
 * [[Show Overrides]]
 * [[Subform Layout Overrides]]
 * [[Subform Overrides]]
 * [[Search Overrides]]
+* [[Template Overrides]]
