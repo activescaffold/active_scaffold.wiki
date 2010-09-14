@@ -34,6 +34,10 @@ A flag for whether the form should be multipart or not. This is typically used t
 
 NOTE: file uploads do not work over AJAX, so multipart = true will only be effective when the form operates in a normal fashion (when it's loaded as a new page, not inline).
 
+h2. nested_links <small><em>local</em></small>
+
+Show nested links at page top (only when it's loaded in page, not in middle of list by AJAX)
+
 h2. before_update_save [controller method]
 
 If you want to add or tweak some data before the record gets saved, define this method on your controller. But first, be sure you don't want to define a .rubyonrails.org/classes/ActiveRecord/Callbacks.html on your ActiveRecord model instead! This controller method is most useful for adding session-specific data to your model, like the current user.
