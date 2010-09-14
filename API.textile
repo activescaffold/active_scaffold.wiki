@@ -8,7 +8,7 @@ The customization can also happen on global and local levels. ActiveScaffold glo
 
 h2. Configuration (Settings)
 
-* [[ApiCore]]
+* [[Api: Core]]
 * [[ApiList]]
 * [[ApiCreate]]
 * [[ApiUpdate]]
