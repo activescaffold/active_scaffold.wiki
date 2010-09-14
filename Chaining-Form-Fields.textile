@@ -3,7 +3,7 @@ Sometimes you want update a form field after set a value in other field, for exa
 <pre><code>class UsersController < ApplicationController
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
-    config.columns[:author].options = {:update_column => :book} # enables the "magic"
+    config.columns[:author].update_column = :book # enables the "magic"
     config.columns[:book].form_ui = :select
   end
 end
@@ -20,4 +20,20 @@ end
 </code></pre>
 
 The helper code is to show only books belonging to chosen author, like is explained in [[Custom Association Options]].
-It doesn't work only with association columns, it work with simple columns too, and with your form overrides
+Chaining form fields works with simple columns and form overrides too, not only with association columns.
+
+You can set an array of columns to update multiple columns when a column changes, and chain column updates:
+
+<pre><code>class UsersController < ApplicationController
+  active_scaffold do |config|
+    config.columns[:author].form_ui = :select
+    config.columns[:author].update_column = [:book, :editorial]
+    config.columns[:book].form_ui = :select
+    config.columns[:book].update_column = :format
+  end
+end
+</code></pre>
+
+In this example, fields for book, editorial and format are updated when author changes, and when book changes only format is updated.
+
+Usually only the value of the changed column is sent, if you need another values to render the updated columns, enable send_form_on_update_column and all the form will be sent.
