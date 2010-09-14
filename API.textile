@@ -24,5 +24,3 @@ h2. Customization (Overrides)
 * [[Field Overrides]]
 * [[Form Overrides]]
 * [[Template Overrides]]
-
-[[API: Live Search]]
