@@ -4,7 +4,7 @@ h2. columns <small><em>local</em></small>
 
 The set of searchable columns. This list defaults to the textual database fields.
 
-h2. search_ui
+h2. search_ui <small><em>local</em></small>
 
 To customize the search form columns use search_ui similar to form_ui. Note that we can't use a :checkbox search_ui becouse it's not posible to determine wheater to search for that field or not (:checkbox will silently render a :select)
 
