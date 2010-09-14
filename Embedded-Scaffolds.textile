@@ -135,12 +135,12 @@ You can not put the same scaffold more than once on a page, even if the constrai
 # don't do this!
 <div>
   <%= render  :active_scaffold => "admin/comps",
-            :constraints => { :status => "active", :listing_id => @listing.id }
-            :label => "Active Comps" %>
+              :constraints => { :status => "active", :listing_id => @listing.id },
+              :label => "Active Comps" %>
 
   <%= render  :active_scaffold => "admin/comps",
-            :constraints => { :status => "sold", :listing_id => @listing.id },
-            :label => "Sold Comps" %>
+              :constraints => { :status => "sold", :listing_id => @listing.id },
+              :label => "Sold Comps" %>
 </div>
 </code></pre>
 
