@@ -1,4 +1,4 @@
-h3. Introduction: Configuration Organization
+h2. Introduction: Configuration Organization
 
 ActiveScaffold is both configurable and customizable. What's the difference? Configuring ActiveScaffold means throwing flags and setting options and manipulating the setup; this happens in your controller. Customizing ActiveScaffold means defining conventional methods or .rhtml overrides that it will intelligently use when available. We've tried to strike a balance between configuration and customization that is intuitive and maintainable.
 
@@ -6,7 +6,7 @@ The flexible configuration system happens in a cascade-like manner. You may conf
 
 The customization can also happen on global and local levels. ActiveScaffold globally respects conventional methods on your models and template overrides in a special directory (more on that later). But it also locally respects conventional methods in your controllers or helpers, and uses template overrides in your controller's views directory.
 
-h3. Configuration (Settings)
+h2. Configuration (Settings)
 
 * [[ApiCore]]
 * [[ApiList]]
@@ -19,7 +19,7 @@ h3. Configuration (Settings)
 * [[ApiNested]]
 * [[ApiSubform]]
 
-h3. Customization (Overrides)
+h2. Customization (Overrides)
 
 * [[FieldOverrides]]
 * [[FormOverrides]]
