@@ -42,7 +42,7 @@ Field overrides are the way. You can define a method with a conventional name an
 
 h3. Form Overrides
 
-Ok, so field overrides work for List, but what if you want to customize Create or Update? What if you want to use a <textarea> of a specific size, or you want to create a special <select> box that uses JavaScript to dynamically change the options of some other <select> box.
+Ok, so field overrides work for List, but what if you want to customize Create or Update? What if you want to use a @<textarea>@ of a specific size, or you want to create a special @<select>@ box that uses JavaScript to dynamically change the options of some other @<select>@ box.
 
 Same procedure. You can define a helper method with a conventional name, and ActiveScaffold will depend on it to render the form widget.
 
