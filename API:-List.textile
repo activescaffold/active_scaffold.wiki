@@ -28,16 +28,16 @@ Columns with singular associations will be render as a link to create when there
 
 If a link is set to a column using [[API: Column]]#set_link, automatic linking will be ignored for it. You can supress automatic linking for a column using [[API: Column]]#clear_link.
 
-h2. custom_formats 
+h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the list action you can do it here.  The format is then added to the default formats.
 
 Examples:
 <pre><code>
 # Add a column (virtual, probably)
-config.list.custom_formats << :pdf
+config.list.formats << :pdf
 or
-config.list.custom_formats = [:pdf]
+config.list.formats = [:pdf]
 </code></pre>
 
 h2. empty_field_text <small><em>global local</em></small>
