@@ -158,3 +158,4 @@ class ApplicationController < ActionController::base
   end
 end
 </code></pre>
+ See [[API: Action Link]] for details on the per-link options.
