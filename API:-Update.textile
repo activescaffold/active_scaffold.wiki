@@ -26,7 +26,7 @@ The action link used to tie the "update" action to the List table.  Most likely,
 config.update.link.label = "Edit User"
 </code></pre>
 
-See [[ApiActionLink]] for additional parameters for this link.
+See [[API: Action Link]] for additional parameters for this link.
 
 h2. multipart <small><em>local</em></small>
 
