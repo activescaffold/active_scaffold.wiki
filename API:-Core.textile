@@ -4,10 +4,10 @@ The components of ActiveScaffold (e.g. Create, Update, Delete, Show) are called 
 
 Examples:
 <pre><code>
-  config.actions = [:create, :update, :show]
-  config.actions.exclude :create
-  config.actions.add :delete
-  config.actions.swap :search, :live_search
+config.actions = [:create, :update, :show]
+config.actions.exclude :create
+config.actions.add :delete
+config.actions.swap :search, :live_search
 </code></pre>
 
 h3. action_links <small>global local</small>
