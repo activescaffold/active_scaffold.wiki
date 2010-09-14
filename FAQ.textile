@@ -10,7 +10,7 @@
  
 h3. I’m using ActiveScaffold, but it looks like a regular scaffold (ugly). Why?
 
-First thing to check is that you’re including the stylesheet in your layout. Refer back to the steps in Getting Started to see how to include the stylesheet. And you should check the page source, too, to make sure the @<style>@ tag is in there.
+First thing to check is that you’re including the stylesheet in your layout. Refer back to the steps in [[Getting Started]] to see how to include the stylesheet. And you should check the page source, too, to make sure the @<style>@ tag is in there.
 
 If you’ve got that, then check the views directory for your controller. If you’re using a PostsController, then check app/views/posts. Delete (or move) all views out if this directory. There’s a chance you may have run Rails’ built-in scaffold generator, and those views and partials are overriding ActiveScaffold’s own.
 
@@ -20,7 +20,7 @@ h3. 500 Internal Error? That’s not helpful!
 
 Yeah, you’re right, it’s not really. This error message is designed to walk a fine line between being useful for developers and for end-users, kind of like Gmail’s error messages. The trick here is to know, as a developer, that a 500 response means that an exception happened in your code. Check out the last bit of logs/development.log right after you see a 500 response, and you’ll get to see the actual error.
  
-h3. My associated models look like #<User:0xb7c88a2c>. How can I change that?
+h3. My associated models look like @#<User:0xb7c88a2c>@. How can I change that?
 
 You want to define a [[to_label|Describing Records: to_label]] method for your model.
 
@@ -32,14 +32,18 @@ class User < ActiveRecord::Base
 end
 </code></pre>
 
-Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
-The ui_type = :select option lets you switch the form interface from the standard subform setup to a simple select setup. This configuration can be set per-column.
+h3. Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
+
+The @ui_type = :select@ option lets you switch the form interface from the standard subform setup to a simple select setup. This configuration can be set per-column.
+
+<pre><code>
 class UsersController < ApplicationController
   active_scaffold :users do |config|
     # users will no longer be able to create/edit Roles from the Users forms
     config.columns[:roles].ui_type = :select
   end
 end
+</code></pre>
  
 How can I add autocompletion to the form?
 Use a form override to insert all the javascript necessary. Here’s an example from a user in the Google Group, using a partial:
