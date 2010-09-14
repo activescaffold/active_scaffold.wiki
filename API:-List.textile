@@ -17,6 +17,10 @@ Examples:
 <pre><code>config.list.always_show_search = true
 </code></pre>
 
+h2. association_join_text <small><em>global local</em></small>
+
+Defines what string to use to join records from plural associations. Defaults to @, @.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the List action.  By default, all but :id, foreign keys, updated/created_on/at columns are inherited from @config.columns@.  You can mandate which columns to inherit from @config.columns@, and also tell active scaffold which order to display the columns in:
