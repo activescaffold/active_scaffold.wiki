@@ -79,8 +79,6 @@ Valid options:
 *** options for the select rails method
 ** a options array for backward compatibility, html options and options for rails method can't be set in this case
 
-@column.columns[:name].options = {:include_blank => 'some text', :html_options => {}}@
-
 @:text_editor@ (this requires the tiny_mce plugin)
 
 @:textarea@ (accepts @:cols@ and @:rows@ in the Column#options hash)
