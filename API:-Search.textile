@@ -29,3 +29,5 @@ A flag for whether the search should do full-text searching in the database (LIK
 h2. link <small><em>global</em></small>
 
 The action link used to tie the Search box to the List table. See [[API: Action Link]] for the options on this setting.
+
+For further configurations, see API: Column for search_ui settings.
