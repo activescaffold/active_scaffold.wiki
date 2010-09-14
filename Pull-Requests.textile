@@ -20,4 +20,8 @@ Finally:
 
   Make sure your pull branches have been rebase'd against activescaffold/master recently.
 
-Once you've done that, send us a pull request through GitHub, and we'll take a quick look and merge your changes.
+Once you've done that, send us a pull request through GitHub. And if you happen to know that your patch fixes a ticket in the "Google Code Issues Tracker":http://code.google.com/p/activescaffold/issues/list, please include the number.
+
+h2. Waiting :-)
+
+When we find a little time, we'll take a look at your commits (or commit groups) and merge in anything that looks good. Please understand that we may first offer feedback on your commits, or ask you to rebase against recent changes and send a new request. No process is ever perfect, but we'll work through it together.
