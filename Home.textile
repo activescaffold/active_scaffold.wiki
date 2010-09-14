@@ -1,4 +1,6 @@
 The online ActiveScaffold documentation is moving to Github! Please help clean up anything that didn't survive the initial migration, and after a period of transition we'll reroute some of the activescaffold.com doc pages to this wiki.
 
-To get started using ActiveScaffold, start here: [[Getting Started]]
-If you want to contribute code to ActiveScaffold, start here: [[Pull Requests]]
+For now, please continue to:
+
+* [[Getting Started]] with ActiveScaffold
+* Contributing code to ActiveScaffold with [[Pull Requests]]
