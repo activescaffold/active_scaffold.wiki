@@ -112,6 +112,7 @@ The displayable name.
 <pre>
 config.columns[:created_at].label = "How Old"
 </pre>
+If you don't set the label, it will use the key activerecord.attributes.model_name.column_name to search a label translation.
 
 h2. list_ui <small><em>v1.1</em></small>
 
