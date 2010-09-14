@@ -22,7 +22,9 @@ h2. type
 
 Determines whether the link appears on each record, or just once for the entire scaffold.
 
-Values: :table, :record
+Values: :collection, :member
+
+Before v2.3, values: :table, :record
 
 h2. label
 
