@@ -33,11 +33,12 @@ render :active_scaffold => 'users', :constraints => {:active => 1, :user_group =
        :params => {:hello => 'world'}, :label => 'Active Editors'
 </code></pre>
 
-It is possible to embed a constrained controller for a HABTM association.  However, be ware that cookie overflow errors may be generated so you will need to use the database for sessions.
+Here's the constraint for a HABTM association.
 <pre><code>
-render :active_scaffold => 'users', :constraints => {:editors => @record},
+render :active_scaffold => 'users', :constraints => {:editors => @record.id},
        :label => 'Related Editors'
 </code></pre>
+
 h3. Advanced: Accessing constraint data in your controller
 
 To access constraint data inside of your controller, use @active_scaffold_session_storage[:constraints][:constraint_key]@.
