@@ -13,3 +13,21 @@ config.delete.formats << :pdf
 or
 config.delete.formats = [:pdf]
 </code></pre>
+
+h2. Before Delete
+
+If you need to perform some operation before deleting a record, you can override the do_destroy method.  After performing your operations, simply call super to return to the ActiveScaffold delete operations.
+
+
+Example:
+In this example we want to log the destroy to a log table.
+<pre><code>
+class ProspectsController < ApplicationController
+  def do_destroy
+    record = Prospect.find_by_id(params[:id])
+    log = Log.create(:description => "Deleted prospect #{record.name}", :created_by => current_user.name)
+    log.save
+    super
+  end
+end
+</code></pre>
