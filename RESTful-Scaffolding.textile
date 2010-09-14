@@ -1,0 +1,5 @@
+ActiveScaffold defines a number of methods above and beyond the standard RESTful CRUD. All of this extra configuration has been packaged up in a flag that you can set in your routes.rb. To configure a RESTful scaffold, make a map.resources entry like the below:
+
+<code>
+map.resources :users, :active_scaffold => true
+</code>
