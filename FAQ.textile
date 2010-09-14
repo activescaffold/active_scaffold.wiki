@@ -1,4 +1,4 @@
-* [[I’m using ActiveScaffold, but it looks like a regular scaffold (ugly). Why?|#faq_1]]
+* [[I’m using ActiveScaffold, but it looks like a regular scaffold (ugly). Why?|FAQ]]#faq_1
 * 500 Internal Error? That’s not helpful!
 * My associated models look like @#<User:0xb7c88a2c>@. How can I change that?
 * Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
