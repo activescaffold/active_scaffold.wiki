@@ -51,7 +51,7 @@ h2. nested_links <small><em>global local</em></small>
 
 A flag for whether nested links should be shown at page top or not. Only they will be shown when it's update form is loaded in page, not in list over AJAX.
 
-h2. persistent <small><em>global local</em></small>
+h2. persistent <small><em>global local 2.4+</em></small>
 
 A flag for whether the update form should be persistent or not. If persistent, then after a successful update it will stay open. Default is false.
 
