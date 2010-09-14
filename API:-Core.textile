@@ -3,8 +3,7 @@ h2. actions <small><em>global local</em></small>
 The components of ActiveScaffold (e.g. Create, Update, Delete, Show) are called actions. This setting lets you define which ones are active. Only actions present in this list will be configurable. Only actions present in this list will be mixed into your controllers.
 
 Examples:
-<pre><code>
-config.actions = [:create, :update, :show]
+<pre><code>config.actions = [:create, :update, :show]
 config.actions.exclude :create
 config.actions.add :delete
 config.actions.swap :search, :live_search
@@ -15,8 +14,7 @@ h2. action_links <small><em>global local</em></small>
 If you want to tie ActiveScaffold to a custom action, or to some other page or controller or site or whatever, you can create your own action link. This setting is just for your _custom_ action link: the action links used by various action components are editable within the configuration for that action component (e.g. @config.create.link@). See [[API: Action Link]] for details on the per-link options.
 
 Examples:
-<pre><code>
-# Add an action link (with options)
+<pre><code># Add an action link (with options)
 config.action_links.add 'get_pdf', :label => 'Download PDF'
 
 # You can look up and modify action links by searching by the :action attribute
@@ -38,8 +36,7 @@ p{color: brown}. WARNING FOR VERSION 1.0: redefining this collection via @config
 As of version 1.1, adding and removing columns from this collection will add/remove the columns from all components (create, update, list, etc.).
 
 Examples:
-<pre><code>
-# Add a column (virtual, probably)
+<pre><code># Add a column (virtual, probably)
 config.columns.add :first_and_last_name
 config.columns << :name_spelled_backwards
 
@@ -65,8 +62,7 @@ The minimum requirement for an ActiveScaffold column is an accessor on the model
 In general, ActiveScaffold's default column set will include one column for every database attribute and one column for every association. If you want to use virtual columns (which can be very handy), you'll need to add them in yourself.
 
 Examples:
-<pre><code>
-class User < ActiveRecord::Base
+<pre><code>class User < ActiveRecord::Base
   # defining an association will also create an association column with the same name
   has_and_belongs_to_many :roles
 
@@ -93,8 +89,7 @@ h2. dhtml_history <small><em>global</em></small> <small><em>v1.1</em></small>
 
 The DHTML History is javascript designed to save the state of the page in the URL, so that if someone refreshes or bookmarks the page, the page can return to the way it was. If this is causing problems for you, or you just don't like the overhead, you can disable the dhtml history altogether.
 
-<pre><code>
-class ApplicationController < ActionController::Base
+<pre><code>class ApplicationController < ActionController::Base
   ActiveScaffold.set_defaults do |config|
     # disables dhtml history globally
     config.dhtml_history = false
@@ -107,8 +102,7 @@ h2. formats
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for your controller you can do it here.  The format is then added to the default formats.
 
 Examples:
-<pre><code>
-# Add a column (virtual, probably)
+<pre><code># Add a column (virtual, probably)
 config.formats << :pdf
 or
 config.formats = [:pdf]
@@ -121,8 +115,7 @@ ActiveScaffold is skinnable by creating and using different frontends. These fro
 When more frontends are shipped with ActiveScaffold, or when you have written your own, you can decide which frontend to use either globally or on a per-controller basis.
 
 Examples:
-<pre><code>
-config.frontend = :shiny_new_frontend
+<pre><code>config.frontend = :shiny_new_frontend
 </code></pre>
 
 h2. ignore_columns <small><em>global</em></small>
@@ -130,8 +123,7 @@ h2. ignore_columns <small><em>global</em></small>
 If your database schema has special fields that should just be ignored by ActiveScaffold, you can define a global blacklist here. <strong>This is meant to be used on the ApplicationController</strong>. If you want to exclude columns in some specific scaffold, use the @config.#{action}.columns.exclude@ method.
 
 Examples:
-<pre><code>
-config.ignore_columns = [:created_at, :updated_at, :lock_version]
+<pre><code>config.ignore_columns = [:created_at, :updated_at, :lock_version]
 config.ignore_columns.add :is_deleted
 </code></pre>
 
@@ -140,17 +132,26 @@ h2. label <small><em>local</em></small>
 This is a string giving a base name for the entire scaffold. This base name will be extended appropriately by actions, unless those actions have explicitely defined their own labels. For example, if might set @config.label = 'Customers'@, and then the Create action would have a label like "Create Customer". This label makes the most sense as a plural noun describing the records in the collection. 
 
 Examples:
-<pre><code>
-config.label = 'Customers'
+<pre><code>config.label = 'Customers'
 </code></pre>
+
+h2. sti_children <small><em>local</em></small>
+
+Set it in a controller for a superclass model of a hierarchy. Set an array with names of subclasses. The inheritance column will use form_ui select, and the subclasses will be used as options for the select. If you set another form_ui for the column it won't be overridden.
+
+<pre><code>config.sti_children = [:subclass1, :subclass2]
+</code></pre>
+
+h2. sti_create_links <small><em>global local</em></small>
+
+It's only used when sti_children is used. Enabling it, create link will be changed with multiple create links for each subclass from sti_children. Also type column will be hidden in create and update forms.
 
 h2. theme <small><em>global local</em></small>
 
 For each frontend there may by a set of available themes: different look and feels for the same underlying UI (frontend). Themes are entirely CSS based.
 
 Examples:
-<pre><code>
-config.theme = :default
+<pre><code>config.theme = :default
 config.theme = :blue # AjaxScaffold look with a blue header
 </code></pre>
 
@@ -159,8 +160,7 @@ h2. active_scaffold_controller_for <small><em>override method</em></small>
 This _class_ method accepts an ActiveRecord::Base klass and returns an ActionController::base klass (a constant, not a string). We use the method to link controllers together (like for [[API: Nested]]), and to find configuration of associated models (like for [[API: Subforms]]). The default behavior is to try and search for a singular or plural version of #{model}Controller within the namespace of the current controller. If this doesn't work for you, maybe because you have your own convention or because you have one controller that doesn't match up, you can override active_scaffold_controller_for to define your own search pattern.
 
 Example:
-<pre><code>
-class ApplicationController < ActionController::base
+<pre><code>class ApplicationController < ActionController::base
 
   protected
 
