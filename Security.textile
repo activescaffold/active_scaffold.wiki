@@ -67,7 +67,7 @@ The formats are:
 
 Hopefully these methods are for the most part intuitive. Crud_action is one of @:create@, @:read@, @:update@, and @:delete@. Column_name is not necessarily the name of a database field. It's the name of whatever column ActiveScaffold is working with, which means it may be a virtual column or it may be an association column.
 
-You may combine methods, and ActiveScaffold will use them intelligently. That is, @#{column_name}_authorized_for_#{crud_action}?@ has priority, so when authorized_for? is called with both action and column, it checks only @#{column_name}_authorized_for_#{crud_action}?@. If @#{column_name}_authorized_for_#{crud_action}?@ it isn't defined, ActiveScaffold will check both @#{column_name}_authorized?@ and @authorized_for_#{crud_action}?@.
+You may combine methods, and ActiveScaffold will use them intelligently. That is, @#{column_name}_authorized_for_#{crud_action}?@ has priority, so when authorized_for? is called with both action and column, it checks only @#{column_name}_authorized_for_#{crud_action}?@. If @#{column_name}_authorized_for_#{crud_action}?@ isn't defined, ActiveScaffold will check both @#{column_name}_authorized?@ and @authorized_for_#{crud_action}?@.
 
 For example, if you define @:authorized_for_update?@ and @:username_authorized_for_update?@ methods, to check permissions for a inplace edit in username column, authorized_for?(:action => :update, :column => :username) is called and ActiveScaffold checks only @:username_authorized_for_update?@. But to check permissions for other column, ActiveScaffold will use @:authorized_for_update?@ because we haven't defined @:#{column}_authorized_for_update?@ neither @:#{column}_authorized_for?@. 
 
