@@ -10,11 +10,62 @@ In the config block ActiveScaffold delays localization until after the session i
 
 <pre>
 active_scaffold :event do |config|
+  config.create.link.label = 'Create Event'
   config.columns[:address].label = 'Mailing Address'
 end
 </pre>
 
-and ActiveScaffold will call the Object#as_() method later.
+and ActiveScaffold will call the Object#as_() method later. You can use symbols in label methods too:
+
+<pre>
+active_scaffold :event do |config|
+  config.columns[:address].label = :mailing_address
+end
+</pre>
+
+Anyway, it's better to use rails localization for model attributes than column.label methods. Localization for model attributes will be used as form labels and in error messages. Use the following structure:
+
+<pre>
+en:
+  activerecord:
+    models:
+      model_name:
+        one: "Model in singular"
+        other: "Model in plural"
+    attributes:
+      model_name:
+        column_name: "Localized column name"
+</pre>
+
+You can use en.yml locale file to customize column and model names instead of using config.label and column.label methods.
+
+h2. Localization in rails 2.2 or higher
+
+Rails 2.2 now localizes natively the as_() method.  Therefore, your project will need to have a localization file in config/locales/en.yml (This would be the english one.) if locales does not exist, simply create it along with the language yml file.
+The yml file could start something like this:
+
+<pre>
+# Sample localization file for English. Add more files in this directory for other locales.
+# See http://github.com/svenfuchs/rails-i18n/tree/master/rails%2Flocale for starting points.
+
+en:
+  active_scaffold:
+    cancel_button_label: "Return to List"
+ </pre>
+
+The cancel_button_label can be defined at your discrection and used wherever you wish.  It it is important to note you will need to localize your column label overrides in the controller.  Make sure that the yml file contains an entry matching your column label.
+
+Example:
+
+<pre>
+# Controller:
+config.column[:company].label = :company_label
+
+# en.yml:
+company_label: "Company Name"
+</pre>
+
+If a key is not translated, as_ will return the unchanged key if it's a string, or titleized key if it's a symbol. So if you don't want to use a locale file, set strings to label methods and ActiveScaffold will keep them unchanged.
 
 h2. How to Localize ActiveScaffold
 
@@ -36,29 +87,3 @@ At one time ActiveScaffold did more than just facilitate localization. When it w
 h2. Bonus Localization
 
 ActiveScaffold will also use the DATE_FORMATS[:default] string for dates and times, if present. More information can be found .rubyonrails.org/rails/pages/HowToDefineYourOwnDateFormat.
-
-h2. Rails 2.2 Localization
-
-Rails 2.2 now localizes natively the as_() method.  Therefore, your project will need to have a localization file in config/locales/en.yml (This would be the english one.) if locales does not exist, simply create it along with the language yml file.
-The yml file could start something like this:
-
-<pre>
-# Sample localization file for English. Add more files in this directory for other locales.
-# See http://github.com/svenfuchs/rails-i18n/tree/master/rails%2Flocale for starting points.
-
-en:
-  active_scaffold:
-    cancel_button_label: "Return to List"
- </pre>
-
-The cancel_button_label can be defined at your discrection and used wherever you wish.  It it is important to note you will need to localize your column label overrides in the controller.  Make sure that the yml file contains an entry matching your column label.
-
-Example:
-
-<pre>
-# Controller:
-config.column[:company].label = "company_label"
-
-# en.yml:
-company_label: "Company Name"
-</pre>
