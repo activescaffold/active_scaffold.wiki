@@ -134,9 +134,9 @@ If you want to use named scopes to limit the resultset of find(:all) used by Lis
 Examples:
 
 <pre><code>def named_scopes_for_collection
-  return "vegetarians.older_than(20)"
-  return :vegatarians
+  return "vegetarian.older_than(20)"
+  return :vegetarian
   return [:older_than, 20]
-  return [:vegearians, [:older_than, 20]]
+  return [:vegetarian, [:older_than, 20]]
 end
 </code></pre>
