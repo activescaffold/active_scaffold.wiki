@@ -76,4 +76,4 @@ For association columns, lets you specify the reverse association name in case A
 
 h2. html_options
 
-Html options to render this action link
+Html attributes to render this action link
