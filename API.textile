@@ -8,19 +8,19 @@ The customization can also happen on global and local levels. ActiveScaffold glo
 
 h2. Configuration (Settings)
 
-* [[Api: Core]]
-* [[ApiList]]
-* [[ApiCreate]]
-* [[ApiUpdate]]
-* [[ApiDelete]]
-* [[ApiShow]]
-* [[ApiSearch]]
-* [[ApiLiveSearch]]
-* [[ApiNested]]
-* [[ApiSubform]]
+* [[API: Core]]
+* [[API: List]]
+* [[API: Create]]
+* [[API: Update]]
+* [[API: Delete]]
+* [[API: Show]]
+* [[API: Search]]
+* [[API: LiveSearch]]
+* [[API: Nested]]
+* [[API: Subform]]
 
 h2. Customization (Overrides)
 
-* [[FieldOverrides]]
-* [[FormOverrides]]
-* [[TemplateOverrides]]
+* [[Field Overrides]]
+* [[Form Overrides]]
+* [[Template Overrides]]
