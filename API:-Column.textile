@@ -150,6 +150,16 @@ For all other columns, you may pick:
 
 Association columns can use search ui from above to search in some field (setting search_sql)
 
+h2. show_blank_record <small><em>global local v2.2</em></small>
+
+Whether to show a blank record in subform or not. When is disabled, you must click in add new to get a blank row. Defaults to true.
+
+<pre><code># Turn off blank records in all subforms
+ActiveScaffold::DataStructures::Column.show_blank_record = false
+# And enable blank record to role column
+config.columns[:role].show_blank_record = true
+</code></pre>
+
 h2. sort
 
 A boolean for whether this column is sortable or not. Defaults to false for virtual columns.
