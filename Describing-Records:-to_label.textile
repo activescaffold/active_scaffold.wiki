@@ -23,3 +23,17 @@ class Car < ActiveRecord::Base
   end
 end
 </pre>
+
+With my Rail 2.3.5 installation this did not work. I had to use:
+<pre>
+  def to_label
+    self[:my_name]
+  end
+</pre>
+instead of
+<pre>
+  def to_label
+    "#{my_name}"
+  end
+</pre>
+this would give me: ActionView::TemplateError (uninitialized constant MyClass::my_name) on line #19 of vendor/plugins/active_scaffold/frontends/default/views/_nested.html.erb
