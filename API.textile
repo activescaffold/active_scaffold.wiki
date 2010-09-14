@@ -16,6 +16,7 @@ h2. Configuration (Settings)
 * [[API: Show]]
 * [[API: Search]]
 * [[API: LiveSearch]]
+* [[API: FieldSearch]]
 * [[API: Nested]]
 * [[API: Subform]]
 * [[API: Action Link]]
