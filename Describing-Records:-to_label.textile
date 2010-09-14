@@ -7,7 +7,7 @@ class User < ActiveRecord::Base
   # ActiveScaffold will automatically use this name method to describe a 
   # record of this type
   def name
-    "#{first_name} #{last_name}"
+    "#{self[:first_name]} #{self[:last_name]}"
   end
 end
 
@@ -19,7 +19,7 @@ end
 class Car < ActiveRecord::Base
   # But you can always just define your own to_label method
   def to_label
-    "#{year} #{model}"
+    "#{self[:year]} #{self[:model]}"
   end
 end
 </pre>
