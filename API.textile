@@ -18,6 +18,8 @@ h2. Configuration (Settings)
 * [[API: LiveSearch]]
 * [[API: Nested]]
 * [[API: Subform]]
+* [[API: Action Link]]
+* [[API: Column]]
 
 h2. Customization (Overrides)
 
