@@ -33,7 +33,7 @@ Add this inside the controller you want to run the scaffold:
 active_scaffold :<your_model_name>
 </code></pre>
 
-If you are using REST routes, add :active_scaffold => true to your routes.rb file:
+Add :active_scaffold => true to your routes.rb file:
 <pre><code>
 map.resources :<your_model_name>, :active_scaffold => true
 </code></pre>
