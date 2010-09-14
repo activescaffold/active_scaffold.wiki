@@ -40,7 +40,7 @@ A flag for whether the create form should be persistent or not. If persistent, t
 
 h2. edit_after_create <small><em>global local</em></small>
 
-Show edit form after create a record
+A flag for whether the update form should be shown after create a record or not. If true, then after a successful create update form will be open. Default is false.
 
 h2. before_create_save [controller method]
 
