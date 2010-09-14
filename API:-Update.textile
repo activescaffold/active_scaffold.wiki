@@ -36,7 +36,7 @@ NOTE: file uploads do not work over AJAX, so multipart = true will only be effec
 
 h2. nested_links <small><em>local</em></small>
 
-Show nested links at page top (only when it's loaded in page, not in middle of list by AJAX)
+A flag for whether nested links should be shown at page top or not. Only they will be shown when it's update form is loaded in page, not in list over AJAX.
 
 h2. before_update_save [controller method]
 
