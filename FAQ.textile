@@ -1,6 +1,6 @@
 * I’m using ActiveScaffold, but it looks like a regular scaffold (ugly). Why?
 * 500 Internal Error? That’s not helpful!
-* My associated models look like #<User:0xb7c88a2c>. How can I change that?
+* My associated models look like @#<User:0xb7c88a2c>@. How can I change that?
 * Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
 * How can I add autocompletion to the form?
 * ActiveScaffold is complaining about a Malformed Constraint. What should I check?
@@ -45,7 +45,7 @@ end
  
 h3. How can I add autocompletion to the form?
 
-Use a form override to insert all the javascript necessary. Here’s an example from a user in the Google Group, using a partial:
+Use a [[form override|Form Overrides]] to insert all the javascript necessary. Here’s an example from a user in the Google Group, using a partial:
 
 <pre><code><div style="{height: 100px;}">
   <label for="@record[:identity_type]">Identity Type</label>
