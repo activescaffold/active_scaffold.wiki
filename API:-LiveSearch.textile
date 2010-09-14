@@ -9,11 +9,12 @@ h2. formats
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for live search you can do it here.  The format is then added to the default formats.
 
 Examples:
-<pre><code>
+
+<pre>
 config.live_search.formats << :pdf
 or
 config.live_search.formats = [:pdf]
-</code></pre>
+</pre>
 
 h2. full_text_search <small><em>global local</em></small>
 
