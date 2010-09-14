@@ -156,7 +156,7 @@ columns[:name].sort_by :sql => 'concat(first_name, last_name)'
 columns[:name].sort_by :method => 'full_name'
 
 # If your method sorting can return nil, then you may need to typecast:
-columns[:name].sort_by :method => :method => 'full_name or String.new'
+columns[:name].sort_by :method => 'full_name or String.new'
 </code></pre>
 
 Association columns default to using method-based sorting.
