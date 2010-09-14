@@ -59,7 +59,7 @@ h3. config.list.columns, config.create.columns, config.update.columns inherit fr
 
 By default, @config.columns@ contains all of the columns for your model, including primary key, foreign key identifiers, created/updated_on/at, etc.  These other fields
 
-@config.list.columns@, @config.create.columns@, and @config.update.columns@ inherit their columns from config.columns.  However, by default, some columns are excluded by default: foreign key identifiers such as @`user_id`@, the @`id`@ column, and the @`created/updated_at/on`@  fields.
+@config.list.columns@, @config.create.columns@, and @config.update.columns@ inherit their columns from config.columns.  However, some columns are excluded by default: foreign key identifiers such as @`user_id`@, the @`id`@ column, and the @`created/updated_at/on`@  fields.
 
 (this section removable for v1.1)
 
