@@ -53,7 +53,7 @@ A flag for whether nested links should be shown at page top or not. Only they wi
 
 h2. before_update_save [controller method]
 
-If you want to add or tweak some data before the record gets saved, define this method on your controller. But first, be sure you don't want to define a .rubyonrails.org/classes/ActiveRecord/Callbacks.html on your ActiveRecord model instead! This controller method is most useful for adding session-specific data to your model, like the current user.
+If you want to add or tweak some data before the record gets saved, define this method on your controller. But first, be sure you don't want to define a "callback":http://api.rubyonrails.org/classes/ActiveRecord/Callbacks.html on your ActiveRecord model instead! This controller method is most useful for adding session-specific data to your model, like the current user.
 
 Example:
 
@@ -68,3 +68,7 @@ class TaskController < ApplicationController
   end
 end
 </pre>
+
+h2. after_update_save [controller method]
+
+Similar to the above, but after your record is updated/saved.
