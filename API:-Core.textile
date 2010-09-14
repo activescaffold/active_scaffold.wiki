@@ -10,24 +10,26 @@ config.actions.add :delete
 config.actions.swap :search, :live_search
 </code></pre>
 
-h3. action_links <small>global local</small>
+h2. action_links <small><em>global local</em></small>
 
 If you want to tie ActiveScaffold to a custom action, or to some other page or controller or site or whatever, you can create your own action link. This setting is just for your _custom_ action link: the action links used by various action components are editable within the configuration for that action component (e.g. @config.create.link@). See [[ApiActionLink]] for details on the per-link options.
 
 Examples:
-  # Add an action link (with options)
-  config.action_links.add 'get_pdf', :label => 'Download PDF'
+<pre><code>
+# Add an action link (with options)
+config.action_links.add 'get_pdf', :label => 'Download PDF'
 
-  # You can look up and modify action links by searching by the :action attribute
-  config.action_links['get_pdf'].label = 'Save PDF'
+# You can look up and modify action links by searching by the :action attribute
+config.action_links['get_pdf'].label = 'Save PDF'
 
-  # Quick-add (doesn't accept options)
-  config.action_links << 'print_pdf'
+# Quick-add (doesn't accept options)
+config.action_links << 'print_pdf'
 
-  # NOTE: if you want to edit a "native" link, you can find it on the proper config object
-  config.show.link.label = 'Display Record'
+# NOTE: if you want to edit a "native" link, you can find it on the proper config object
+config.show.link.label = 'Display Record'
+</code></pre>
 
-h3. columns <small>local</small>
+h2. columns <small><em>local</em></small>
 
 The columns setting is a collection of metadata about attributes of your model. Columns in here may be simple attributes, virtual fields (fields with just an accessor on the model), or associations. See [[ApiColumn]] for details on per-column configuration.
 
@@ -36,17 +38,19 @@ p{color: brown}. WARNING FOR VERSION 1.0: redefining this collection via @config
 As of version 1.1, adding and removing columns from this collection will add/remove the columns from all components (create, update, list, etc.).
 
 Examples:
-  # Add a column (virtual, probably)
-  config.columns.add :first_and_last_name
-  config.columns << :name_spelled_backwards
+<pre><code>
+# Add a column (virtual, probably)
+config.columns.add :first_and_last_name
+config.columns << :name_spelled_backwards
 
-  # Edit a column (options described below)
-  config.columns[:first_and_last_name].label = 'Full Name'
+# Edit a column (options described below)
+config.columns[:first_and_last_name].label = 'Full Name'
 
-  # Remove a column from Create, Update, List, etc. (version 1.1+)
-  config.columns.exclude :sekret_field
+# Remove a column from Create, Update, List, etc. (version 1.1+)
+config.columns.exclude :sekret_field
+</code></pre>
 
-h4. config.list.columns, config.create.columns, config.update.columns inherit from config.columns
+h3. config.list.columns, config.create.columns, config.update.columns inherit from config.columns
 
 By default, @config.columns@ contains all of the columns for your model, including primary key, foreign key identifiers, created/updated_on/at, etc.  These other fields
 
@@ -54,89 +58,103 @@ By default, @config.columns@ contains all of the columns for your model, includi
 
 (this section removable for v1.1)
 
-h4. Real, Association, and Virtual Columns
+h3. Real, Association, and Virtual Columns
 
 The minimum requirement for an ActiveScaffold column is an accessor on the model. If the accessor is named the same as a database attribute, then it's a "real" column. If the accessor is named the same as an association, then it's an "association" column (these accessors are a special type of virtual column created and managed by ActiveRecord, e.g. @@user.user_group@). Otherwise it's a "virtual" column.
 
 In general, ActiveScaffold's default column set will include one column for every database attribute and one column for every association. If you want to use virtual columns (which can be very handy), you'll need to add them in yourself.
 
 Examples:
-  class User < ActiveRecord::Base
-    # defining an association will also create an association column with the same name
-    has_and_belongs_to_many :roles
+<pre><code>
+class User < ActiveRecord::Base
+  # defining an association will also create an association column with the same name
+  has_and_belongs_to_many :roles
 
-    # create an accessor that can be used as a virtual column
-    def first_and_last_name
-      "#{self.first_name} #{self.last_name}"
-    end
+  # create an accessor that can be used as a virtual column
+  def first_and_last_name
+    "#{self.first_name} #{self.last_name}"
   end
+end
 
-  class UserController < ApplicationController
-    active_scaffold :users do |config|
-      # In the List view, we'll combine two fields into one by hiding two "real" fields and adding one "virtual" field.
-      config.list.columns.exclude :first_name, :last_name
-      config.list.columns << :first_and_last_name
+class UserController < ApplicationController
+  active_scaffold :users do |config|
+    # In the List view, we'll combine two fields into one by hiding two "real" fields and adding one "virtual" field.
+    config.list.columns.exclude :first_name, :last_name
+    config.list.columns << :first_and_last_name
 
-      # If you want to customize the metadata on the virtual field, you need to add it to the main columns object.
-      config.columns << :first_and_last_name
-      config.columns[:first_and_last_name].label = 'Full Name'
-    end
+    # If you want to customize the metadata on the virtual field, you need to add it to the main columns object.
+    config.columns << :first_and_last_name
+    config.columns[:first_and_last_name].label = 'Full Name'
   end
+end
+</code></pre>
 
-h3. dhtml_history <small>global</small> <small>v1.1</small>
+h2. dhtml_history <small><em>global</em></small> <small><em>v1.1</em></small>
 
 The DHTML History is javascript designed to save the state of the page in the URL, so that if someone refreshes or bookmarks the page, the page can return to the way it was. If this is causing problems for you, or you just don't like the overhead, you can disable the dhtml history altogether.
 
-  class ApplicationController < ActionController::Base
-    ActiveScaffold.set_defaults do |config|
-      # disables dhtml history globally
-      config.dhtml_history = false
-    end
+<pre><code>
+class ApplicationController < ActionController::Base
+  ActiveScaffold.set_defaults do |config|
+    # disables dhtml history globally
+    config.dhtml_history = false
   end
+end
+</code></pre>
 
-h3. frontend <small>global local</small>
+h2. frontend <small><em>global local</em></small>
 
 ActiveScaffold is skinnable by creating and using different frontends. These frontends can package up completely different javascript, stylesheets, images, language files, and partials. They are a powerful way of potentially changing the entire UI for ActiveScaffold to blend with your design. Any partial called for by the ActiveScaffold code that is not provided by a frontend will fallback to using the partial from the default frontend.
 
 When more frontends are shipped with ActiveScaffold, or when you have written your own, you can decide which frontend to use either globally or on a per-controller basis.
 
 Examples:
-  config.frontend = :shiny_new_frontend
+<pre><code>
+config.frontend = :shiny_new_frontend
+</code></pre>
 
-h3. ignore_columns <small>global</small>
+h2. ignore_columns <small><em>global</em></small>
 
 If your database schema has special fields that should just be ignored by ActiveScaffold, you can define a global blacklist here. <strong>This is meant to be used on the ApplicationController</strong>. If you want to exclude columns in some specific scaffold, use the @config.#{action}.columns.exclude@ method.
 
 Examples:
-  config.ignore_columns = [:created_at, :updated_at, :lock_version]
-  config.ignore_columns.add :is_deleted
+<pre><code>
+config.ignore_columns = [:created_at, :updated_at, :lock_version]
+config.ignore_columns.add :is_deleted
+</code></pre>
 
-h3. label <small>local</small>
+h2. label <small><em>local</em></small>
 
 This is a string giving a base name for the entire scaffold. This base name will be extended appropriately by actions, unless those actions have explicitely defined their own labels. For example, if might set @config.label = 'Customers'@, and then the Create action would have a label like "Create Customer". This label makes the most sense as a plural noun describing the records in the collection. 
 
 Examples:
-  config.label = 'Customers'
+<pre><code>
+config.label = 'Customers'
+</code></pre>
 
-h3. theme <small>global local</small>
+h2. theme <small><em>global local</em></small>
 
 For each frontend there may by a set of available themes: different look and feels for the same underlying UI (frontend). Themes are entirely CSS based.
 
 Examples:
-  config.theme = :default
-  config.theme = :blue # AjaxScaffold look with a blue header
+<pre><code>
+config.theme = :default
+config.theme = :blue # AjaxScaffold look with a blue header
+</code></pre>
 
-h3. active_scaffold_controller_for <small>override method</small>
+h2. active_scaffold_controller_for <small><em>override method</em></small>
 
 This _class_ method accepts an ActiveRecord::Base klass and returns an ActionController::base klass (a constant, not a string). We use the method to link controllers together (like for [[ApiNested]]), and to find configuration of associated models (like for [[ApiSubforms]]). The default behavior is to try and search for a singular or plural version of #{model}Controller within the namespace of the current controller. If this doesn't work for you, maybe because you have your own convention or because you have one controller that doesn't match up, you can override active_scaffold_controller_for to define your own search pattern.
 
 Example:
-  class ApplicationController < ActionController::base
+<pre><code>
+class ApplicationController < ActionController::base
 
-    protected
+  protected
 
-    def self.active_scaffold_controller_for(klass)
-      return FooController if klass == Bar
-      return "#{klass}ScaffoldController".constantize rescue super
-    end
+  def self.active_scaffold_controller_for(klass)
+    return FooController if klass == Bar
+    return "#{klass}ScaffoldController".constantize rescue super
   end
+end
+</code></pre>
