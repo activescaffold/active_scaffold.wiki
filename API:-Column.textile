@@ -56,7 +56,7 @@ Association columns, by default renders the whole subform that lets you actually
 
 You may pick:
 
-@:calendar_date_select@ (this requires a calendar plugin, again plugin specifics can be passed via the Column#options hash )
+@:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash )
 
 @:checkbox@ (useful for boolean type columns)
 
