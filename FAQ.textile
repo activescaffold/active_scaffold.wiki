@@ -7,6 +7,7 @@
 * "I’ve got a table with lots of associations, and my database is choking. Why? What can I do?":#faq_7
 * "I’m adding stuff to params[:record] but ActiveScaffold doesn’t use it. Why?":#faq_8
 * "I need to customize the CSS (or JavaScript). How should I?":#faq_9
+* "How do I set configuration options globally so that they affect all controllers?":#faq_10
 
 h3(#faq_1). I’m using ActiveScaffold, but it looks like a regular scaffold (ugly). Why?
 
@@ -106,3 +107,16 @@ h3(#faq_9). I need to customize the CSS (or JavaScript). What’s the best way?
 Don’t edit the ActiveScaffold files in public/! These files are automatically copied from vendor/plugins/active_scaffold every time the server starts, to make sure you’re using the latest code. Instead, treat them the same way you’d treat the rest of the ActiveScaffold code – override them somewhere else, or use "Piston":http://piston.rubyforge.org/ and edit the original file in vendor/plugins/active_scaffold.
 
 For example, if you want to customize the CSS, create public/stylesheets/active_scaffold_overrides.css and include that file in your layout by placing @<%= stylesheet_link_tag 'active_scaffold_overrides' >@ *after* the @<%= active_scaffold_includes >@.
+
+h3(#faq_10). How do I set configuration options globally so that they affect all controllers?
+
+Configuration options that you wish to set globally for all controllers (as long as that option is marked as  <small><em>global</em></small> in the ActiveScaffold API documentation) must be placed in your @application.rb@ file. The format for setting global configuration options is:
+
+<pre><code>
+class ApplicationController < ActionController::Base
+
+  ActiveScaffold.set_defaults do |config|
+    config.   #fill in configuration option here
+  end 
+end
+</code></pre>
