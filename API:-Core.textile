@@ -1,4 +1,5 @@
-h3. actions <small>global local</small>
+h3. actions
+small{color: gold}. global local
 
 The components of ActiveScaffold (e.g. Create, Update, Delete, Show) are called actions. This setting lets you define which ones are active. Only actions present in this list will be configurable. Only actions present in this list will be mixed into your controllers.
 
