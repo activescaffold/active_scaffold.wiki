@@ -35,3 +35,7 @@ h2. Advanced
 * [[Embedded Scaffolds]]
 * [[Localization Reference]]
 * [[Security]]
+
+h2. Advanced Experimental
+
+*[[Per-Request Configuration]]
