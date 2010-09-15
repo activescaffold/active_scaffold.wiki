@@ -281,7 +281,7 @@ columns[:name].sort_by :method => 'full_name or String.new'
 
 Association columns default to using method-based sorting.
 
-p{color: brown}. Warning: method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
+p(error_box corner). Method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
 
 h2. update_column <small><em>v2.3+</em></small>
 
