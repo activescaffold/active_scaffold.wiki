@@ -4,9 +4,9 @@ Always show create is an option that will always show the create form while on t
 
 Examples:
 
-<pre><code>config.list.always_show_create = true
-</code></pre>
-
+```rb
+config.list.always_show_create = true
+```
 
 h2. always_show_search <small><em>local</em></small>
 
@@ -14,8 +14,9 @@ The always show search option always show the search form while on the list view
 
 Examples:
 
-<pre><code>config.list.always_show_search = true
-</code></pre>
+```rb
+config.list.always_show_search = true
+```
 
 h2. association_join_text <small><em>global local v2.4+</em></small>
 
@@ -25,27 +26,19 @@ h2. columns <small><em>local</em></small>
 
 The set of columns used for the List action.  By default, all but :id, foreign keys, updated/created_on/at columns are inherited from @config.columns@.  You can mandate which columns to inherit from @config.columns@, and also tell active scaffold which order to display the columns in:
 
-<pre><code># correct way
+```rb
 config.list.columns = [:id, :name, :user_id, :created_on]
+```
 
-# incorrect!  Can you tell why?
-config.columns = [:name, :user_id, :created_on]
-config.list.columns = [:id, :name, :user_id, :created_on] 
-# Hint: config.columns must contain all of the columns config.list.columns wants to inherit.
-</code></pre>
+If you want to change the attribute of a column, like the label, you must do in @config.columns@, which keeps column configuration, @config.list.columns@ only store what columns display and the order.
 
-If you want to change the attribute of a column, like the label:
-
-<pre><code># correct way:
+```rb
 config.columns[:created_on].label = "How old"
-
-# incorrect!  not like this!
-config.list.columns[:created_on].label = "How old"
-</code></pre>
+```
 
 Columns with plural associations will be render as a link to nested view.
 
-Columns with singular associations will be render as a link to create when there is no associated record and create is authorized. When the column has an associated record will be linked to the edit view if record is authorized for update, or show view if it's authorized for read and not for update. If the action is excluded in the association's controller, column is not linked to that action too.
+Columns with singular associations will be render as a link to create when there is no associated record and create is authorized. When the column has an associated record will be linked to the edit view if record is authorized for update, or show view if it's authorized for read and not for update. If the action is excluded in the association's controller, column is not linked to that action too. You can control what actions are tried with [[API: Column]]#actions_for_association_links.
 
 If a link is set to a column using [[API: Column]]#set_link, automatic linking will be ignored for it. You can supress automatic linking for a column using [[API: Column]]#clear_link.
 
@@ -55,10 +48,11 @@ If you want to add custom conditions to the find(:all) used by List, then define
 
 Example:
 
-<pre><code>def conditions_for_collection
+```rb
+def conditions_for_collection
   ['user_type IN (?)', ['admin', 'sysop']]
 end
-</code></pre>
+```
 
 h2. count_includes <small><em>local</em></small>
 
@@ -74,10 +68,11 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 
-<pre><code>config.list.formats << :pdf
-or
+```rb
+config.list.formats << :pdf
+# or
 config.list.formats = [:pdf]
-</code></pre>
+```
 
 h2. label <small><em>local</em></small>
 
@@ -85,22 +80,25 @@ The label of the list. Appears in the table heading.
 
 h2. list_row_class <small><em>helper method, v1.1+</em></small>
 
-If you need to customize the CSS class of a &lt;tr> or a &lt;td> tag based on some attribute of the record, then you should define a method in your helper file named @list_row_class@. This method should return a CSS class. You can then use the custom CSS class, combined with the built-in classes of the columns, to add styles as desired.
+If you need to customize the CSS class of a <tr> or a <td> tag based on some attribute of the record, then you should define a method in your helper file named @list_row_class@. This method should return a CSS class. You can then use the custom CSS class, combined with the built-in classes of the columns, to add styles as desired.
 
 Example:
 
-<pre><code># the Helper for the LedgerController
+```rb
+# the Helper for the LedgerController
 module LedgerHelper
   def list_row_class(record)
     record.transaction < 0 ? 'negative' : 'positive'
   end
 end
+```
 
-# in your main.css (or other)
+In your main.css (or other)
+```css
 .active-scaffold tr.negative td.amount-column {
   background-color: red;
 }
-</code></pre>
+```
 
 h2. page_links_window <small><em>global local v2.3+</em></small>
 
@@ -126,11 +124,12 @@ The default sorting for the page. When a user clicks on a column, they override 
 
 The sorting names here refer to columns in config.columns, and when ActiveScaffold tries to actually perform the sorting it will check the column configuration to see whether to use method sorting or sql sorting.
 
-p{color: brown}. Warning: columns that depend on method sorting must load and sort the entire table, and will not scale for large data sets. Try to sort on columns that use *sort_by :sql*.
+p(error_box corner). columns that depend on method sorting must load and sort the entire table, and will not scale for large data sets. Try to sort on columns that use *sort_by :sql*.
 
 Examples:
 
-<pre><code># default sorting: descending on the title column
+```rb
+# default sorting: descending on the title column
 config.list.sorting = { :title => :desc }
 
 # default sorting: descending on title, then ascending on subtitle
@@ -139,7 +138,7 @@ config.list.sorting = [{ :title => :desc}, {:subtitle => :asc}]
 # same thing, but without as much punctuation
 config.list.sorting = { :title => :desc }
 config.list.sorting.add :subtitle, :asc
-</code></pre>
+```
 
 h2. Modifying how the data outputs
 
@@ -151,7 +150,8 @@ If you want to use named scopes to limit the resultset of find(:all) used by Lis
 
 Examples:
 
-<pre><code>def beginning_of_chain
+```rb
+def beginning_of_chain
   super.vegetarian.older_than(20)
 end
-</code></pre>
+```
