@@ -87,16 +87,22 @@ Valid options:
 * For singular associations:
 ** a hash with html options, all keys will be added as tag attributes
 ** a hash with options for the select rails method:
-@config.columns[:name].options = {:include_blank => 'some text'}@
+```rb
+config.columns[:name].options = {:include_blank => 'some text'}
+```
 * For plural associations:
 ** draggable_lists to show two lists with available options and selected options to select them with drag and drop instead of checkboxes.
 * For other columns:
 ** a hash with:
 *** options hash or nested array under options key
-@config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}@
+```rb
+config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}
+```
 *** options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
 ```ruby
 config.columns[:name].options = {:options => [:some_value, :another value]}
+```
+```yaml
 #translation
 en:
   activerecord:
@@ -104,14 +110,19 @@ en:
       model_name:
         some_value: "Some translated value"
         another_value: "Another translated value"
-#HTML
+```
+```html
 <option value="some_value">Some translated value</option>
 <option value="another_value">Another translated value</option>
 ```
 *** html options hash under html_options key
-@config.columns[:name].options = {:html_options => {:onchange => 'some javascript code'}}@
+```rb
+config.columns[:name].options = {:html_options => {:onchange => 'some javascript code'}}
+```
 *** options for the select rails method
-@config.columns[:name].options = {:include_blank => 'some text'}@
+```rb
+config.columns[:name].options = {:include_blank => 'some text'}
+```
 
 @:text_editor@ (this requires the tiny_mce plugin)
 
@@ -271,12 +282,6 @@ columns[:name].sort_by :method => 'full_name or String.new'
 Association columns default to using method-based sorting.
 
 p{color: brown}. Warning: method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
-
-h2. ui_type <small><em>until v1.1</em></small>
-
-p{color: brown}. In version 1.1 this was an alias for form_ui and was deprecated. In version 1.2 it was be removed entirely.
-
-If a column has multiple supported form interfaces, you may pick an option here. Currently used for association columns. The default interface lets you not only (dis)associate records, but also edit the associated records. If you just want a simple interface to (dis)associate records, then set @ui_type = :select@.
 
 h2. update_column <small><em>v2.3+</em></small>
 
