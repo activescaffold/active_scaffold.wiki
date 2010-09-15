@@ -21,7 +21,7 @@ Use @script/generate resource@ and create the layout by yourself, or use @script
 
 Add this inside your layout:
 
-```erb
+```rhtml
 <%= javascript_include_tag :defaults %>
 <%= active_scaffold_includes %>
 ```
@@ -41,7 +41,7 @@ h3. For Example
 
 Let's say you want to scaffold Companies. You might create a layouts file in app/views/layouts/companies.html.erb that looks like this:
 
-```erb
+```rhtml
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
