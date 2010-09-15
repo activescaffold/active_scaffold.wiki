@@ -12,18 +12,18 @@ The Create form supports column grouping. To create a subgroup, call @columns.ad
 
 Example:
 
-<pre>
+```rb
 config.create.columns = [:username, :password]
 config.create.columns.add_subgroup "Name" do |name_group|
   name_group.add :first_name, :middle_name, :last_name
 end
-</pre>
+```
 
-h2. edit_after_create <small><em>global local v2.2-</em></small>
+h2. edit_after_create <small><em>global local until v2.2</em></small>
 
 A flag for whether the update form should be shown after create a record or not. If true, then after a successful create update form will be open. Default is false.
 
-p{color: brown}. Since v2.3 is replaced with action_after_create
+p(warning corner). Since v2.3 is replaced with action_after_create
 
 h2. formats 
 
@@ -31,13 +31,10 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 
-<pre>
-# Add a column (virtual, probably)
+```rb
+# Add a format
 config.create.formats << :pdf
-or
-config.create.formats = [:pdf]
-</pre>
-
+```
 
 h2. label <small><em>local</em></small>
 
@@ -47,9 +44,9 @@ h2. link <small><em>global local</em></small>
 
 The action link used to tie the Create action to the List table.  Most likely, you'll use this to change the label for your link.
 
-<pre>
+```rb
 config.create.link.label = "Add a new user"
-</pre>
+```
 
 See [[API: Action Link]] for additional parameters for this link.
 
@@ -69,7 +66,7 @@ If you want to add or tweak some data before the record gets saved, define this 
 
 Example:
 
-<pre>
+```rb
 class TaskController < ApplicationController
   active_scaffold :tasks
 
@@ -79,7 +76,7 @@ class TaskController < ApplicationController
     record.created_by = current_user
   end
 end
-</pre>
+```
 
 
 h2. after_create_save [controller method]
