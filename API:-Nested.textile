@@ -4,16 +4,15 @@ The @nested@ feature set allows you to easily edit relational data for your mode
 
 The :nested action MUST be included if you are using nested scaffolds (it is included by default).  If you are limiting the actions available using config.actions=, you must include :nested
 
-<pre>
+```rb
 config.actions = [:list, :nested]
-</pre>
+```
 
 Nested links can be disabled by removing the action as follows:
 
-<pre>
+```rb
 config.actions.exclude :nested
-</pre>
-
+```
 
 h2. add_link <small><em>local</em></small>
 
@@ -22,7 +21,8 @@ Lets you add an Action Link configured to open a set of nested scaffolds for the
 Example: 
 Create an action link to open all "contacts" for a row
 
-<pre><code># app/models/company.rb
+```rb
+# app/models/company.rb
 class Company < ActiveRecord::Base
    has_many :contacts
 end
@@ -44,8 +44,7 @@ class CompaniesController < ApplicationController
     config.nested.add_link("Company's contacts", [:contacts])
   end
 end
-</code></pre>
-
+```
 
 !http://activescaffold.com/assets/2007/5/14/nested_example_1.jpg!
 <small>Figure 1.0: A nested scaffold for the above example</small>
@@ -53,61 +52,17 @@ end
 
 You can also open many nested scaffolds at a time with one link:
 
-<pre>
+```rb
 config.nested.add_link("Show contacts/projects", [:contacts, :projects])
 # Assuming Company has_many :contacts and has_many :projects
 # Also, assuming that ProjectsController exists and is an active_scaffold for :projects
-</pre>
+```
 
 You can also set options for link as last parameter. Type, security_method, position and parameters are fixed and can't be overriden.
 
-<pre>
+```rb
 config.nested.add_link("Company's contacts", [:contacts], :page => true)
-</pre>
-
-h2. shallow_delete <small><em>v1.1 global local</em></small>
-
-Default value is false. If set to true, the delete action in a habtm association is replaced with delete existing.
-
-Example: 
-
-<pre>
-config.nested.shallow_delete = true
-</pre>
-
-h2. Other methods of adding nested scaffolds
-
-Attach a link to a column:
-
-<pre>
-columns[:contacts].set_link('nested', :parameters => {:associations => :contacts})
-</pre>
-
-Attach a link to a column  that will open up many nested scaffolds at time
-
-<pre>
-columns[:contacts].set_link('nested', :parameters => {:associations => "contacts projects"})
-</pre>
-
-h2. Configuring the Nested Scaffold
-
-ActiveScaffold tries to find the configuration for the nested scaffold by searching for a controller named in a conventional @#{model_name}Controller@ fashion. So for example, if a Company has_many :contacts, then when CompaniesController tries to nest ContactsController it will try to take the configuration from a  ContactsController. Failing that, it will use a default configuration.
-
-If the default behavior for finding configuration from a conventional controller doesn't work for you, you may override the @active_scaffold_controller_for@ method and define your own search rules. See [[API: Core]] for more information.
-
-h2. Reverse Associations
-
-Nested scaffolds depend on something we call the "reverse association". Associations are technically uni-directional, but in practice they are bi-directional. That is, when you set up an association like @Contact :belongs_to :company@, you've only set up one direction. In order to make it bi-directional you must also say that @Company :has_many :contacts@. In this setup, the reverse association for Company#contacts is :company, and the reverse association for Contact#company is :contacts.
-
-ActiveScaffold does its best to find the reverse association. If for some reason this best effort attempt fails, you may specify the reverse association by editing the column object like in the example below. Note that the example below is not strictly necessary - ActiveScaffold should find reverse associations even if the name is slightly unconventional.
-
-<pre><code>active_scaffold :companies do |config|
-  config.columns[:contacts].association.reverse = :company
-end
-</code></pre>
-
-p{color: brown}. WARNING: if you are modifying the @config.columns collection, make sure the association column is present on both sides of the association. Any column used by ActiveScaffold, in this case the association columns, needs to exist in this collection.
-
+```
 
 h2. formats 
 
@@ -115,7 +70,53 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 
-<pre><code>config.nested.formats << :pdf
-or
+```rb
+config.nested.formats << :pdf
+# or
 config.nested.formats = [:pdf]
-</code></pre>
+```
+h2. shallow_delete <small><em>v1.1 global local</em></small>
+
+Default value is false. If set to true, the delete action in a habtm association is replaced with delete existing.
+
+Example: 
+
+```rb
+config.nested.shallow_delete = true
+```
+
+h2. Other methods of adding nested scaffolds
+
+Attach a link to a column:
+
+```rb
+columns[:contacts].set_link('nested', :parameters => {:associations => :contacts})
+```
+
+Attach a link to a column  that will open up many nested scaffolds at time
+
+```rb
+columns[:contacts].set_link('nested', :parameters => {:associations => "contacts projects"})
+```
+
+h2. Configuring the Nested Scaffold
+
+ActiveScaffold tries to find the configuration for the nested scaffold by searching for a controller named in a conventional @#{model_name}Controller@ fashion. So for example, if a Company has_many :contacts, then when CompaniesController tries to nest ContactsController it will try to take the configuration from a  ContactsController. Failing that, it will use a default configuration.
+
+If the default behavior for finding configuration from a conventional controller doesn't work for you, you may override the @active_scaffold_controller_for@ method and define your own search rules. See [[API: Core]] for more information.
+
+If you need different configuration in a scaffold when is nested, you will have to use [[per-request configuration]].
+
+h2. Reverse Associations
+
+Nested scaffolds depend on something we call the "reverse association". Associations are technically uni-directional, but in practice they are bi-directional. That is, when you set up an association like @Contact :belongs_to :company@, you've only set up one direction. In order to make it bi-directional you must also say that @Company :has_many :contacts@. In this setup, the reverse association for Company#contacts is :company, and the reverse association for Contact#company is :contacts.
+
+ActiveScaffold does its best to find the reverse association. If for some reason this best effort attempt fails, you may specify the reverse association by editing the column object like in the example below. Note that the example below is not strictly necessary - ActiveScaffold should find reverse associations even if the name is slightly unconventional.
+
+```rb
+active_scaffold :companies do |config|
+  config.columns[:contacts].association.reverse = :company
+end
+```
+
+p(error_box corner). If you are modifying the @config.columns collection, make sure the association column is present on both sides of the association. Any column used by ActiveScaffold, in this case the association columns, needs to exist in this collection.
