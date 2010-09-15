@@ -2,11 +2,12 @@ h2. actions_for_association_links <small><em>global local v2.2</em></small>
 
 A list of actions enabled for singular association columns, removing an action from it, disable showing links to that action in lists. Defaults to @[:new, :edit, :show]@.
 
-<pre><code># Disable :new globally
+```ruby
+# Disable :new globally
 ActiveScaffold::DataStructures::Column.actions_for_association_links.delete :new
 # Only shows links to show in user column
 config.columns[:user].actions_for_association_links = [:show]
-</code></pre>
+```
 
 h2. allow_add_existing <small><em>local v2.4+</em></small>
 
@@ -30,10 +31,10 @@ Defines a calculation on the column. Anything that ActiveRecord::Calculations::C
 
 Examples: 
 
-<pre>
+```ruby
 config.columns[:price].calculate = :sum
 config.columns[:price].calculate = :avg
-</pre>
+```
 
 h2. clear_link <small><em>v1.1</em></small>
 
@@ -51,9 +52,9 @@ h2. description
 
 A short description or example text. Currently used in Update/Create. 
 
-<pre>
+```ruby
 config.columns[:name].description = "Enter the users first and last name"
-</pre>
+```
 
 If you don't set a text, it will use the key activerecord.description.model_name.column_name to search a description translation.
 
@@ -94,7 +95,8 @@ Valid options:
 *** options hash or nested array under options key
 @config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}@
 *** options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
-<pre><code>config.columns[:name].options = {:options => [:some_value, :another value]}
+```ruby
+config.columns[:name].options = {:options => [:some_value, :another value]}
 #translation
 en:
   activerecord:
@@ -105,7 +107,7 @@ en:
 #HTML
 <option value="some_value">Some translated value</option>
 <option value="another_value">Another translated value</option>
-</code></pre>
+```
 *** html options hash under html_options key
 @config.columns[:name].options = {:html_options => {:onchange => 'some javascript code'}}@
 *** options for the select rails method
@@ -121,7 +123,7 @@ h2. includes
 
 An array of associations for eager loading that are relevant for this column. For association columns, defaults to the association itself.  This is especially useful with virtual columns.  Consider the following example:
 
-<pre>
+```ruby
 # last_transaction_date is a virtual column that references a joined field 
 
 active_scaffold :users do | config |
@@ -130,7 +132,7 @@ active_scaffold :users do | config |
   config.columns[:last_transaction_date].includes = [:user_transactions]
   config.columns[:last_transaction_date].sort_by :sql => "user_transactions.created_at"
 end
-</pre>
+```
 
 h2. inplace_edit <small><em>v1.1</em></small>
 
@@ -144,9 +146,10 @@ h2. label
 
 The displayable name.
 
-<pre>
+```ruby
 config.columns[:created_at].label = "How Old"
-</pre>
+```
+
 If you don't set the label, it will use the key activerecord.attributes.model_name.column_name to search a label translation.
 
 h2. list_ui <small><em>v1.1</em></small>
@@ -173,7 +176,7 @@ h2. search_sql
 
 The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function.
 
-<pre>
+```ruby
 # good. this will get turned into "WHERE name = ?"
 config.columns[:name].search_sql = 'name'
 
@@ -184,7 +187,7 @@ config.columns[:name].search_sql = 'first_name OR last_name = ?'
 config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
 #good.  in PostgreSQL for multiple columns
 config.columns[:name].search_sql = "first_name||last_name"
-</pre>
+```
 
 Note: After you define the search_sql you may need to add the column to the [[API: Search]] .
 
@@ -220,282 +223,12 @@ h2. select_columns <small><em>local v2.3</em></small>
 
 What columns load from association table when eager loading is disabled. It's only used when includes is nil.
 
-<pre>
+```ruby
 # Turn off eager loading
 config.columns[:association_column].includes = nil
 # Select only the name
 config.columns[:association_column].select_columns = [:name]
-</code></pre>
-
-h2. set_link
-
-Sets the action link for this column. Currently used only in List. See [[API: Action Link]] for options. This link will automatically get the id of the current row, but if you want to put any other dynamic values in the link you're better off just using a [[Field Overrides]] .
-
-h2. show_blank_record <small><em>global local v2.2</em></small>
-
-Whether to show a blank record in subform or not. When is disabled, you must click in add new to get a blank row. Defaults to true.
-
-<pre><code># Turn off blank records in all subforms
-ActiveScaffold::DataStructures::Column.show_blank_record = false
-# And enable blank record to role column
-config.columns[:role].show_blank_record = true
-</code></pre>
-
-h2. sort
-
-A boolean for whether this column is sortable or not. Defaults to false for virtual columns.
-
-h2. sort_by
-
-Lets you define either the SQL used for sorting (defaults to the field name) or a string for method based sorting. 
-
-<pre>
-# To sort by an SQL expression
-columns[:name].sort_by :sql => 'concat(first_name, last_name)'
-
-# to sort by a Ruby method (notice this is a method on the model you are scaffolding against):
-columns[:name].sort_by :method => 'full_name'
-
-# If your method sorting can return nil, then you may need to typecast:
-columns[:name].sort_by :method => 'full_name or String.new'
-</pre>
-
-Association columns default to using method-based sorting.
-
-p{color: brown}. Warning: method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
-
-h2. ui_type <small><em>v1.0 only</em></small>
-
-p{color: brown}. Deprecated: in version 1.1 this is an alias for form_ui. In version 1.2 it will be removed entirely.
-
-If a column has multiple supported form interfaces, you may pick an option here. Currently used for association columns. The default interface lets you not only (dis)associate records, but also edit the associated records. If you just want a simple interface to (dis)associate records, then set @ui_type = :select@.
-
-h2. update_column <small><em>v2.3+</em></small>
-
-h2. actions_for_association_links <small><em>global local v2.2</em></small>
-
-A list of actions enabled for singular association columns, removing an action from it, disable showing links to that action in lists. Defaults to @[:new, :edit, :show]@.
-
-<pre><code># Disable :new globally
-ActiveScaffold::DataStructures::Column.actions_for_association_links.delete :new
-# Only shows links to show in user column
-config.columns[:user].actions_for_association_links = [:show]
-</code></pre>
-
-h2. allow_add_existing <small><em>local v2.4+</em></small>
-
-Whether to enable add_existing for this column when is used as a subform
-
-h2. associated_limit <small><em>global local v1.2</em></small>
-
-The number of associated records to show. If there are more associated records, a ellipsis ("...") will be added and the number of associated records will be shown if associated_number is enabled. Set to nil to show all associated records. Defaults to 3.
-
-h2. associated_number <small><em>global local v1.2</em></small>
-
-A boolean for whether shows the number of associated records when all associated records aren't shown. Defaults to true.
-
-h2. calculate
-
-Defines a calculation on the column. Anything that ActiveRecord::Calculations::ClassMethods#calculate accepts will do. Only works on real columns. 
-
-Examples: 
-
-<pre>
-config.columns[:price].calculate = :sum
-config.columns[:price].calculate = :avg
-</pre>
-
-h2. clear_link <small><em>v1.1</em></small>
-
-Clears out any existing link, and prevents ActiveScaffold from automatically adding a nesting link.
-
-h2. collapsed
-
-Defines whether the column initializes in a collapsed state. Currently collapsing is only supported for association columns on the Create/Update forms.
-
-h2. css_class
-
-An extra css class to apply to this column. Currently used in List and Create/Update forms. In lists is added to TD tag, and in forms is added to DL tag, so you can set css for labels and fields.
-
-h2. description
-
-A short description or example text. Currently used in Update/Create. 
-
-<pre>
-config.columns[:name].description = "Enter the users first and last name"
-</pre>
-
-If you don't set a text, it will use the key activerecord.description.model_name.column_name to search a description translation.
-
-h2. form_ui <small><em>v1.1</em></small>
-
-If a column has multiple supported form interfaces, you may pick an option here. The options depend on the column type.
-
-Association columns, by default renders the whole subform that lets you actually create/update associated records. 
-
-You may pick:
-
-@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns)
-
-@:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
-
-@:checkbox@ renders a checkbox (default for boolean type columns which can't be null since v2.4+)
-
-@:country@ (accepts @:priority@ in the Column#options hash)
-
-@:datepicker@ (this requires the "unobtrusive date picker":http://github.com/scambra/unobtrusive_date_picker plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
-
-@:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem, when gem is installed is used for paperclip columns by default)
-
-@:password@ 
-
-@:record_select@ for associations only, renders a text box to search.
-
-@:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
-Valid options:
-* For singular associations:
-** a hash with html options, all keys will be added as tag attributes
-** a hash with options for the select rails method:
-@config.columns[:name].options = {:include_blank => 'some text'}@
-* For plural associations:
-** draggable_lists to show two lists with available options and selected options to select them with drag and drop instead of checkboxes.
-* For other columns:
-** a hash with:
-*** options hash or nested array under options key
-@config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}@
-*** options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
-<pre><code>config.columns[:name].options = {:options => [:some_value, :another value]}
-#translation
-en:
-  activerecord:
-    attributes:
-      model_name:
-        some_value: "Some translated value"
-        another_value: "Another translated value"
-#HTML
-<option value="some_value">Some translated value</option>
-<option value="another_value">Another translated value</option>
-</code></pre>
-*** html options hash under html_options key
-@config.columns[:name].options = {:html_options => {:onchange => 'some javascript code'}}@
-*** options for the select rails method
-@config.columns[:name].options = {:include_blank => 'some text'}@
-
-@:text_editor@ (this requires the tiny_mce plugin)
-
-@:textarea@ (accepts @:cols@ and @:rows@ in the Column#options hash)
-
-@:usa_state@ (accepts @:priority@ in the Column#options hash)
-
-h2. includes
-
-An array of associations for eager loading that are relevant for this column. For association columns, defaults to the association itself.  This is especially useful with virtual columns.  Consider the following example:
-
-<pre>
-# last_transaction_date is a virtual column that references a joined field 
-
-active_scaffold :users do | config |
-  config.columns = [:name, :last_transaction_date, :status]  
-  config.columns[:last_transaction_date] = "Last transaction date"
-  config.columns[:last_transaction_date].includes = [:user_transactions]
-  config.columns[:last_transaction_date].sort_by :sql => "user_transactions.created_at"
-end
-</pre>
-
-h2. inplace_edit <small><em>v1.1</em></small>
-
-Enable in_place_editor for this column (true, :ajax or false). Defaults to false. Validation errors are reported via page.alert.
-
-<em>Since v2.3:</em>
-* For columns with form_ui or form override, it will copy the fields from a hidden template in the column header instead of use the default InPlaceEditor.
-* If inplace_edit is set to :ajax, an AJAX request will be made to get the field, that option is needed for in place editing with RecordSelect.
-
-h2. label
-
-The displayable name.
-
-<pre>
-config.columns[:created_at].label = "How Old"
-</pre>
-If you don't set the label, it will use the key activerecord.attributes.model_name.column_name to search a label translation.
-
-h2. list_ui <small><em>v1.1</em></small>
-
-If a column has a special presentation you may pick an option here. Form_ui is used if list_ui is not specified and it exists such list_ui. You may pick:
-
-@:checkbox@ (useful for boolean type columns)
-
-@:text@ (used automatically in text type columns, accepts @:truncate@ in the Column#options hash to set truncate length, default is 50)
-
-h2. options
-
-Html options for text input fields, and options for some form interfaces (see Column#form_ui and Column#list_ui methods).
-
-options[:format] can be set for:
-* date and time columns, and it will be used as the format argument of I18n.localize to format them.
-* number columns, it can be i18n_number (set by default), currency, percentage or size. i18n_number will use number_with_delimiter for integer columns and number_with_precision for other columns, other options will use number_to_currency, number_to_percentage or number_to_human_size. Options for these helpers can be set in options[:i18n_options].
-
-h2. required
-
-A boolean for whether the column is required through already-existing validation. Currently used in Update/Create. Defaults to false, but if "validation reflection":http://github.com/redinger/validation_reflection is available it defaults to true for columns with validates_presence_of.
-
-h2. search_sql
-
-The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function.
-
-<pre>
-# good. this will get turned into "WHERE name = ?"
-config.columns[:name].search_sql = 'name'
-
-# bad. this will get turned into "WHERE first_name OR last_name = ?", which is invalid syntax
-config.columns[:name].search_sql = 'first_name OR last_name = ?'
-
-# good. this will get turned into "WHERE CONCAT(first_name, ' ', last_name) = ?"
-config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
-#good.  in PostgreSQL for multiple columns
-config.columns[:name].search_sql = "first_name||last_name"
-</pre>
-
-Note: After you define the search_sql you may need to add the column to the [[API: Search]] .
-
-h2. search_ui <small><em>v1.1</em></small>
-
-If a column has multiple supported form interfaces, you may pick an option here for the field search view. The options depend on the column type. Form_ui is used if search_ui is not specified and it exists such search_ui. 
-
-For association columns, you may pick @:select@, @:multi_select@ or @:record_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects. Search_sql must be set as @#{table_name}.id@. 
-
-@:select@ Since v2.4+, accepts @:html_options => {:multiple => true}@ in the Column#options and renders a list box to search with multiple options
-
-@:record_select@ Since v2.4+, accepts @:multiple => true@ in the Column#options and allows to search with multiple options
-
-For all other columns, you may pick:
-
-@:calendar@ (this requires a calendar plugin, again plugin specifics can be passed via the Column#options hash)
-
-@:country@ (accepts @:priority@ in the Column#options hash)
-
-@:numeric@ (for numeric comparisons)
-
-@:datetime@ @:date@ @:time@ (to search by date and time range)
-
-@:range@ (for range comparisons, allows to search for strings with contains some text or begins or ends with some text too, default for string type columns <em>v2.4+</em>, to enable that comparators for other columns, such as associations, set options[:string_comparators]; allows to search for null and non-null colums for columns which can be null, this behaviour can be changed setting options[:null_comparators])
-
-@:text@ (for simple text field. It's useful when it has a form_ui but you want a simple text field for search view)
-
-@:usa_state@ (accepts @:priority@ in the Column#options hash)
-
-Association columns can use search ui from above to search in some field (setting search_sql)
-
-h2. select_columns <small><em>local v2.3</em></small>
-
-What columns load from association table when eager loading is disabled. It's only used when includes is nil.
-
-<pre>
-# Turn off eager loading
-config.columns[:association_column].includes = nil
-# Select only the name
-config.columns[:association_column].select_columns = [:name]
-</code></pre>
+```
 
 h2. send_form_on_update_column <small><em>global local v2.4+</em></small>
 
@@ -509,11 +242,12 @@ h2. show_blank_record <small><em>global local v2.2</em></small>
 
 Whether to show a blank record in subform or not. When is disabled, you must click in add new to get a blank row. Defaults to true.
 
-<pre><code># Turn off blank records in all subforms
+```ruby
+# Turn off blank records in all subforms
 ActiveScaffold::DataStructures::Column.show_blank_record = false
 # And enable blank record to role column
 config.columns[:role].show_blank_record = true
-</code></pre>
+```
 
 h2. sort
 
@@ -523,7 +257,7 @@ h2. sort_by
 
 Lets you define either the SQL used for sorting (defaults to the field name) or a string for method based sorting. 
 
-<pre>
+```ruby
 # To sort by an SQL expression
 columns[:name].sort_by :sql => 'concat(first_name, last_name)'
 
@@ -532,15 +266,15 @@ columns[:name].sort_by :method => 'full_name'
 
 # If your method sorting can return nil, then you may need to typecast:
 columns[:name].sort_by :method => 'full_name or String.new'
-</pre>
+```
 
 Association columns default to using method-based sorting.
 
 p{color: brown}. Warning: method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
 
-h2. ui_type <small><em>v1.0 only</em></small>
+h2. ui_type <small><em>until v1.1</em></small>
 
-p{color: brown}. Deprecated: in version 1.1 this is an alias for form_ui. In version 1.2 it will be removed entirely.
+p{color: brown}. In version 1.1 this was an alias for form_ui and was deprecated. In version 1.2 it was be removed entirely.
 
 If a column has multiple supported form interfaces, you may pick an option here. Currently used for association columns. The default interface lets you not only (dis)associate records, but also edit the associated records. If you just want a simple interface to (dis)associate records, then set @ui_type = :select@.
 
