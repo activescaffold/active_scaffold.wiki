@@ -8,7 +8,7 @@ This override method is used by Show.
 
 Example:
 
-<pre>
+```rb
  class User < ActiveRecord::Base
    has_many :roles
  end
@@ -25,4 +25,4 @@ Example:
      link_to(h(record.division.name), :action => :show, :controller => 'divisions', :id => record.division.id)
    end
  end
-</pre>
+```

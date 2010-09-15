@@ -8,7 +8,7 @@ h3. security.current_user_method <small><em>global</em></small>
 
 Names a method on the controller that should return the current_user object, when available. The default is @:current_user@, which fits nicely with acts_as_authenticated, etc.
 
-<pre>
+```rb
 class ApplicationController < ActionController::Base
 
   ActiveScaffold.set_defaults do |config|
@@ -21,20 +21,20 @@ class ApplicationController < ActionController::Base
     @session[:user_id] ? User.find(@session[:user_id]) : nil
   end
 end
-</pre>
+```
 
 h3. security.default_permission <small><em>global</em></small>
 
 A boolean value for what a security check should return in the absence of a relevant method. The default is @true@, which lets ActiveScaffold work out of the box. If you need to be security conscious in your application, you should consider setting this to @false@ so that nothing works until you permit it.
 
-<pre>
+```rb
 class ApplicationController < ActionController::Base
 
   ActiveScaffold.set_defaults do |config|
     config.security.default_permission = false
   end
 end
-</pre>
+```
 
 h2. Controller Method: Restricting an Action
 
@@ -42,7 +42,7 @@ You may restrict an entire action (in the ActiveScaffold plugin sense) by defini
 
 Example:
 
-<pre>
+```rb
 class PostController
   active_scaffold :posts
 
@@ -54,7 +54,7 @@ class PostController
     self.logged_in?
   end
 end
-</pre>
+```
 
 h2. Model Methods: Restricting Anything Else
 
@@ -89,14 +89,14 @@ h3. Tips for Defining Model Security Methods
 
 ActiveScaffold's permissions system actually makes the current user available to your records via the @:current_user@ method. This lets you actually pay attention to who's logged in and what their roles/permissions are. You should still be prepared to handle the current_user.nil? scenario, though. The current_user may not exist for anonymous users, during cron scripts, or if the model is accessed outside of a request/response cycle.
 
-<pre>
+```rb
 def authorized_for_delete?
   # anonymous users may never destroy these/this records
   return false unless current_user
   # unless it's an existing record and a 'permanent' flag has been thrown
   return (self.permanent == false)
 end  
-</pre>
+```
 
 h2. What Does NOT Happen
 

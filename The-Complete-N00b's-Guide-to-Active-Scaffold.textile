@@ -11,7 +11,7 @@ You just try stuff and hope it works and when it doesn’t you pull your hair ou
 
 The “Acts As” plug ins are awesome, ActiveScaffold is awesome. Getting them to work together, __not so awesome__.  You can view your scaffolds but when you try to create, you get the dreaded __500 error__ -- that had me stumped for a week.  Here’s the long and short of it, you need to tell Active Scaffold what fields you’re bringing in from the Acts_As polymorphic association (because it doesn't know otherwise). You do that like this:
 
-<pre>
+```rb
 # I have Acts_as_Taggable_on installed in my story module, I have created scopes
 # for :destinations and :interests, if I don’t tell Active Scaffold that,
 # it has a friggin stroke when we try to create records. 
@@ -22,7 +22,7 @@ active_scaffold :story do |config|
       :editorial_workflow_status, :content_type, :publish_date, :destinations,
       :interests]
 end
-</pre>
+```
 
 Now, *poof* it works!
 
@@ -41,18 +41,18 @@ __yeah, not so much__.
 
 You read in the net that the following should work: 
 
-<pre>
+```rb
 active_scaffold :story do |config|
     #do stuff like specify what fields we want so that Acts_on_[whatever] doesn’t die
       config.columns[:content_type].form_ui = :select
       config.columns[:content_type].options = {"story" => 1, 
                              "review" => 2, "story page" => 3}
-end 
-</pre>
+end
+```
 
 Of course that doesn’t work, becuase it's an old way which was deprecated and removed support later. This works:
 
-<pre>
+```rb
 active_scaffold :story do |config|
      #do stuff like specify what fields we want so that 
      #Acts_on_[whatever] doesn’t break on create
@@ -60,7 +60,7 @@ active_scaffold :story do |config|
      config.columns[:content_type].form_ui = :select
      config.columns[:content_type].options[:options] = [["story",  1], ["story", 2]]
 end
-</pre>
+```
 
 To combine it with localization and validation in a DRY way look at [[Enum columns]]
 

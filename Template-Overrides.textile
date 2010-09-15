@@ -6,13 +6,13 @@ If you want to wrap a template, you can create a file in one of the same two pla
 
 *Global Wrapping Example:* Copy from @vendor/plugins/active_scaffold/frontends/default/views/list.html.erb@  to @app/views/active_scaffold_overrides/list.html.erb@, then wrap the call to @render :super@ in whatever content you want.
 
-<pre>
+```rhtml
 <!-- Whatever above -->
 
 <%= render :super %>
 
 <!-- Whatever below -->
-</pre>
+```
 
 h2. Template Render Order
 

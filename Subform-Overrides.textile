@@ -17,7 +17,7 @@ Below is an example of overriding the @state_id@ column in the ContactInformatio
 
 First you setup your classes and their columns (only the columns from ContactInformation are show below):
 
-<pre>
+```rb
 class User < ActiveRecord::Base
   belongs_to :contact_information
 end
@@ -44,11 +44,11 @@ class CreateContactInformations < ActiveRecord::Migration
     drop_table :contact_informations
   end
 end
-</pre>
+```
 
 Then you setup your column form interface override in your ContactInformationHelper file and include it in UsersController, so the form override will be used in ContactInformation forms and subforms. This override will create a list of all States in the system and display their names, instead of just showing their IDs:
 
-<pre>
+```rb
 module ContactInformationHelper
 
   def contact_information_state_id_form_column(record, options)
@@ -61,13 +61,13 @@ class UsersController < ApplicationController
   helper :contact_information
   [...]
 end
-</pre>
+```
 
 Notice the use of @options@ in the code above. This is used to set the name of the column correctly in your form element to be @record[association_name][column_name]@. Without this the NAME and ID for your column would be set to the current context, and that would of course belong to User (E.g. @record[column_name]@). In such a case ActiveScaffold would try to save the @state_id@ form element data to User, and this would fail because @state_id@ belongs to ContactInformation.
 
 p(warning corner). Until v2.3 the second argument was only the input name instead of a full options hash. See example below:
 
-<pre>
+```rb
 module ContactInformationHelper
 
   # In v2.3 there is no class name prefix
@@ -76,7 +76,7 @@ module ContactInformationHelper
   end
 
 end
-</pre>
+```
 
 h2. Subform Partial Override (overriding the form element and the label)
 
