@@ -1,13 +1,14 @@
 By default active scaffold responds to the html, json, js, xml, and yaml mime types. If you want to override one of these responses you can override the @<action>_respond_to_<format>@ method in the controller:
 
-   ruby
-     def show_respond_to_html
-       render :action => :show, :layout => 'main'
-     end
+```ruby
+  def show_respond_to_html
+    render :action => :show, :layout => 'main'
+  end
+```
 
 If you need to add a custom mime type you can do it in one of two ways.
 
-ruby
+```ruby
   # to add a mime type to all actions
   active_scaffold do |config|
     config.formats << :pdf
@@ -17,14 +18,14 @@ ruby
   active_scaffold do |config|
     config.show.formats << :pdf
   end
-
+```
 
 So now your controller or action will respond to that format.  Now you need to hook into the response type for that action.
 
-<pre>
+```ruby
 def show_respond_to_pdf
   #render whatever you want here
 end
-</pre>
+```
 
 List action will load records in @@records@ variable, other actions will load the record in @@record@ variable
