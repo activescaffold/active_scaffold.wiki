@@ -1,10 +1,9 @@
 By default active scaffold responds to the html, json, js, xml, and yaml mime types. If you want to override one of these responses you can override the @<action>_respond_to_<format>@ method in the controller:
 
-<pre>
-def show_respond_to_html
-  render :action => :show, :layout => 'main'
-end
-</pre>
+   ruby
+     def show_respond_to_html
+       render :action => :show, :layout => 'main'
+     end
 
 If you need to add a custom mime type you can do it in one of two ways.
 
