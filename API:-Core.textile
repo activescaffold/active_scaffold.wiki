@@ -34,7 +34,7 @@ h2. columns <small><em>local</em></small>
 
 The columns setting is a collection of metadata about attributes of your model. Columns in here may be simple attributes, virtual fields (fields with just an accessor on the model), or associations. See [[API: Column]] for details on per-column configuration.
 
-Any column used by ActiveScaffold on this controller for anything should exist in this collection. Adding and removing columns from this collection will add/remove the columns from all components (create, update, list, etc.). If you want to remove a particular column from use in a particular action, then use the appropriate config.#{action}.columns collection (e.g. config.list.columns).
+If you want to remove a particular column from use in a particular action, then use the appropriate config.#{action}.columns collection (e.g. config.list.columns).
 
 Examples:
 
