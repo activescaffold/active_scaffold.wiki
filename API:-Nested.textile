@@ -46,7 +46,7 @@ class CompaniesController < ApplicationController
 end
 ```
 
-!http://activescaffold.com/assets/2007/5/14/nested_example_1.jpg!
+[[/images/nested_example_1.jpg]]
 <small>Figure 1.0: A nested scaffold for the above example</small>
 
 
@@ -75,6 +75,7 @@ config.nested.formats << :pdf
 # or
 config.nested.formats = [:pdf]
 ```
+
 h2. shallow_delete <small><em>v1.1 global local</em></small>
 
 Default value is false. If set to true, the delete action in a habtm association is replaced with delete existing.
