@@ -87,8 +87,7 @@ Before v2.3, values: :table, :record
 h2. Examples:
 
 ```ruby
-config.show.link = false     #This removes the show link from the list view,
-                              but still allows the show function to be used.
+config.show.link = false     #This removes the show link from the list view, but still allows the show function to be used.
 config.update.link.inline = false     #This sets the update link to open in its own page.
 ```
 
