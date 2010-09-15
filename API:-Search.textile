@@ -4,25 +4,25 @@ The set of searchable columns. This list defaults to the textual database fields
 
 Example:
 
-<pre>
+```rb
 class UsersController < ActionController::Base
   active_scaffold :users do |config|
     config.columns[:roles].search_sql = 'roles.name'
     config.search.columns << :roles
   end
 end
-</pre>
+```
 
 Example2 (PostgreSQL):
 
-<pre>
+```rb
 class UsersController < ActionController::Base
   active_scaffold :users do |config|
     config.columns[:roles].search_sql = 'roles.name||roles.company'
     config.search.columns << :roles
   end
 end
-</pre>
+```
 
 h2. formats 
 
@@ -30,11 +30,11 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 
-<pre>
+```rb
 config.search.formats << :pdf
-or
+# or
 config.search.formats = [:pdf]
-</pre>
+```
 
 h2. full_text_search <small><em>global local until v2.2</em></small>
 

@@ -2,24 +2,22 @@ h2. columns <small><em>local</em></small>
 
 The set of columns used in the Show view. The columns themselves are not editable here - only their presence in the Show view.
 
-h2. label <small><em>local</em></small>
-
-The heading used for the Show view. Normally this heading is based on the core's label.
-
-TODO: this setting not used!
-
-h2. link <small><em>global local</em></small>
-
-The action link used to tie the Show view to the List table. See [[API: Action Link]] for the options on this setting.
-
 h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the show action you can do it here.  The format is then added to the default formats.
 
 Examples:
 
-<pre>
+```
 config.show.formats << :pdf
-or
+# or
 config.show.formats = [:pdf]
-</pre>
+```
+
+h2. label <small><em>local</em></small>
+
+The heading used for the Show view. Normally this heading is based on the core's label.
+
+h2. link <small><em>global local</em></small>
+
+The action link used to tie the Show view to the List table. See [[API: Action Link]] for the options on this setting.

@@ -52,9 +52,7 @@ See [[API: Action Link]] for additional parameters for this link.
 
 h2. multipart <small><em>local</em></small>
 
-A flag for whether the form should be multipart or not. This is typically used to support file uploads. File uploads in ActiveScaffold are still a do-it-yourself project, but this flag makes it easier.
-
-NOTE: file uploads do not work over AJAX, so multipart = true will only be effective when the form operates in a normal fashion (when it's loaded as a new page, not inline).
+A flag for whether the form should be multipart or not. This is typically used to support file uploads.
 
 h2. persistent <small><em>global local</em></small>
 

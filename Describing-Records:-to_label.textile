@@ -2,7 +2,7 @@ When ActiveScaffold needs to present a string description of a record, it search
 
 Example:
 
-<pre>
+```rb
 class User < ActiveRecord::Base
   # ActiveScaffold will automatically use this name method to describe a 
   # record of this type
@@ -22,4 +22,4 @@ class Car < ActiveRecord::Base
     "#{first_name} #{last_name}"
   end
 end
-</pre>
+```

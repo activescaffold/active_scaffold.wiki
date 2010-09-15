@@ -43,4 +43,4 @@ end
 
 In this example, fields for book, editorial and format are updated when author changes, and when book changes only format is updated.
 
-Usually only the value of the changed column is sent, if you need another values to render the updated columns, enable send_form_on_update_column and all the form will be sent.
+Usually only the value of the changed column is sent, if you need another values to render the updated columns, enable @send_form_on_update_column@ and all the form will be sent.

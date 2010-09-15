@@ -27,45 +27,49 @@ h3(#faq_3). My associated models look like @#<User:0xb7c88a2c>@. How can I chang
 
 You want to define a [[to_label|Describing Records: to_label]] method for your model.
 
-<pre><code>class User < ActiveRecord::Base
+```rb
+class User < ActiveRecord::Base
   def to_label
     "User: #{username}"
   end
 end
-</code></pre>
+```
 
 h3(#faq_4). Those subforms are slick, but I want to turn them off. How can I simplify associations on the form?
 
 The @form_ui = :select@ option lets you switch the form interface from the standard subform setup to a simple select setup. This configuration can be set per-column.
 
-<pre><code>class UsersController < ApplicationController
+```rb
+class UsersController < ApplicationController
   active_scaffold :users do |config|
     # users will no longer be able to create/edit Roles from the Users forms
     config.columns[:roles].form_ui = :select
   end
 end
-</code></pre>
+```
  
 h3(#faq_5). How can I add autocompletion to the form?
 
 Use a [[form override|Form Overrides]] to insert all the javascript necessary. Here’s an example from a user in the Google Group, using a partial:
 
-<pre><code><div style="{height: 100px;}">
-  <label for="@record[:identity_type]">Identity Type</label>
-  <%= text_field_tag 'record[identity_type]', @record[:identity_type]%>
+```erb
+<div style="{height: 100px;}">
+  <label for="record_identity_type">Identity Type</label>
+  <%= text_field_tag 'record[identity_type]', @record[:identity_type], :id => 'record_identity_type' %>
   <div class="auto_complete" id="identity_type_autocomplete_<%=@record[:id]%>" style="{height: 80px;}"></div>
-  <%= javascript_tag("new Autocompleter.Local('record[identity_type]',
+  <%= javascript_tag("new Autocompleter.Local('record_identity_type',
     'identity_type_autocomplete_#{@record[:id]}',
     ['User', 'Group', 'AdminUser'],
     {fullSearch: true, frequency: 0, minChars: 1});") -%>
 </div>
-</code></pre>
+```
  
 h3(#faq_6). ActiveScaffold is complaining about a Malformed Constraint. What should I check?
 
 If you are noticing this when trying to open a nested scaffold, the first thing to check is that you have your associations set up in both directions. For instance, if a UserGroup has_many Users, then make sure that a User belongs_to a UserGroup. If that doesn’t fix your problem then take another look at your associations – is there a clear “reverse” association? For example, consider the following setup:
 
-<pre><code>class Project < ActiveRecord::Base
+```rb
+class Project < ActiveRecord::Base
   has_many :projects_users
   has_many :administrators, :through => :projects_users, :source => :user, :conditions => "projects_users.role_type = 3"
   has_many :managers, :through => :projects_users, :source => :user, :conditions => "projects_users.role_type = 2"
@@ -77,15 +81,16 @@ class User < ActiveRecord::Base
   has_many :projects_users
   has_many :projects, :through => :projects_users, :source => :project
 end
-</code></pre>
+```
 
 This setup may not work as well when ActiveScaffold is trying to nest Projects for a given User. In order to nest successfully, ActiveScaffold needs to know what the reverse association is. In this case the Project doesn’t have a clear single link to the User model – it has three specialized associations. To remedy the situation, you should add:
 
-<pre><code>class Project < ActiveRecord::Base
+```rb
+class Project < ActiveRecord::Base
   has_many :users, :through => :projects_users, :source => :user
   ...
 end
-</code></pre>
+```
  
 h3(#faq_7). I’ve got a table with lots of associations, and my database is choking. Why? What can I do?
 
@@ -110,14 +115,14 @@ h3(#faq_10). How do I set configuration options globally so that they affect all
 
 Configuration options that you wish to set globally for all controllers (as long as that option is marked as  <small><em>global</em></small> in the ActiveScaffold API documentation) must be placed in your @application.rb@ file. The format for setting global configuration options is:
 
-<pre>
+```rb
 class ApplicationController < ActionController::Base
 
   ActiveScaffold.set_defaults do |config|
     config.   #fill in configuration option here
   end 
 end
-</pre>
+```
 
 h3(#faq_11). Rows from some subforms never are saved. Why?
 

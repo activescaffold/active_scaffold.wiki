@@ -10,9 +10,9 @@ Lets you define the set of columns used by _other_ controllers on their Create a
 
 Example:
 
-<pre>
+```rb
 config.subform.columns.exclude :company_type
-</pre>
+```
 
 h2. layout <small><em>global local v2.3</em></small>
 

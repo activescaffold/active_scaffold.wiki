@@ -159,8 +159,9 @@ h2. sti_children <small><em>local v2.3</em></small>
 
 Set it in a controller for a superclass model of a hierarchy. Set an array with names of subclasses. The inheritance column will use form_ui select, and the subclasses will be used as options for the select. If you set another form_ui for the column it won't be overridden.
 
-<pre><code>config.sti_children = [:subclass1, :subclass2]
-</code></pre>
+```rb
+config.sti_children = [:subclass1, :subclass2]
+```
 
 h2. sti_create_links <small><em>global local v2.3</em></small>
 
