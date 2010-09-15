@@ -10,11 +10,11 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 
-<pre>
+```rb
 config.field_search.formats << :pdf
-or
+# or
 config.field_search.formats = [:pdf]
-</pre>
+```
 
 h2. full_text_search <small><em>global local until v2.2</em></small>
 
@@ -30,9 +30,9 @@ To customize the search form columns use search_ui similar to form_ui. Note that
 
 Examples:
 
-<pre>
+```rb
 config.columns[:user].search_ui = :select
-</pre>
+```
 
 h2. text_search <small><em>global local v2.3+</em></small>
 
