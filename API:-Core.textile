@@ -34,9 +34,7 @@ h2. columns <small><em>local</em></small>
 
 The columns setting is a collection of metadata about attributes of your model. Columns in here may be simple attributes, virtual fields (fields with just an accessor on the model), or associations. See [[API: Column]] for details on per-column configuration.
 
-p{color: brown}. WARNING FOR VERSION 1.0: redefining this collection via @config.columns = [...]@ may have unexpected consequences! Any column used by ActiveScaffold on this controller for anything should exist in this collection. If you want to remove a particular column from use in a particular action, then use the appropriate config.#{action}.columns collection (e.g. config.list.columns).
-
-As of version 1.1, adding and removing columns from this collection will add/remove the columns from all components (create, update, list, etc.).
+Any column used by ActiveScaffold on this controller for anything should exist in this collection. Adding and removing columns from this collection will add/remove the columns from all components (create, update, list, etc.). If you want to remove a particular column from use in a particular action, then use the appropriate config.#{action}.columns collection (e.g. config.list.columns).
 
 Examples:
 
@@ -65,8 +63,6 @@ h3. config.list.columns, config.create.columns, config.update.columns inherit fr
 By default, @config.columns@ contains all of the columns for your model, including primary key, foreign key identifiers, created/updated_on/at, etc.  These other fields
 
 @config.list.columns@, @config.create.columns@, and @config.update.columns@ inherit their columns from config.columns.  However, some columns are excluded by default: foreign key identifiers such as @`user_id`@, the @`id`@ column, and the @`created/updated_at/on`@  fields.
-
-(this section removable for v1.1)
 
 h3. Real, Association, and Virtual Columns
 
