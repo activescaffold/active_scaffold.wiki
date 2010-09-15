@@ -12,9 +12,9 @@ Custom action links (action links created in your controller with @config.action
 So you can change action link order overriding config.actions in the controller, although you cannot mix custom action links with default ones. To change the default order for all controllers use set_defaults in ApplicationController:
 
 ```ruby
-ActiveScaffold.set_defaults do |config|
-      config.actions = [:create, :list, :search, :show, :update, :delete, :nested, :subform] 
-end
+  ActiveScaffold.set_defaults do |config|
+    config.actions = [:create, :list, :search, :show, :update, :delete, :nested, :subform] 
+  end
 ```
 
 To mix custom action links, to get something like @custom edit show delete another_custom@, you can use [[per-request configuration]] to remove and add some links from action_links array:
