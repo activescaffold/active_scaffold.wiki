@@ -129,7 +129,7 @@ end
 ```
 
 <small>app/views/listings/_edit_comps.rhtml</small>
-```erb
+```rhtml
 <!-- render both scaffolds for the current listing (@listing): -->
 <h1>Comps</h1>
 <div>
@@ -145,8 +145,8 @@ h3. Restrictions on embedding scaffolds
 
 You can not put the same scaffold more than once on a page, even if the constraints are different. This is because the Dom_IDs for the two scaffolds will be exactly the same.
 
-```erb
-# don't do this!
+Don't do this!
+```rhtml
 <div>
   <%= render  :active_scaffold => "admin/comps",
               :constraints => { :status => "active", :listing_id => @listing.id },
@@ -183,7 +183,8 @@ The Notes table in your database would contain among others, the two following f
 * notable_type
 
 The embeded scaffold in the view:
-```erb
-<%= render :active_scaffold => 'order_notes', :constraints => { :notable_id => @record.id, :notable_type => "Order"}, :label => as_('order_notes_controller_label') %>
+```rhtml
+<%= render :active_scaffold => 'order_notes', :constraints => { :notable_id => @record.id, :notable_type => "Order"},
+           :label => as_('order_notes_controller_label') %>
 ```
 

@@ -65,7 +65,7 @@ end
 
 Notice the use of @options@ in the code above. This is used to set the name of the column correctly in your form element to be @record[association_name][column_name]@. Without this the NAME and ID for your column would be set to the current context, and that would of course belong to User (E.g. @record[column_name]@). In such a case ActiveScaffold would try to save the @state_id@ form element data to User, and this would fail because @state_id@ belongs to ContactInformation.
 
-p(warning corner). Warning: Until v2.3 the second argument was only the input name instead of a full options hash. See example below:
+p(warning corner). Until v2.3 the second argument was only the input name instead of a full options hash. See example below:
 
 <pre>
 module ContactInformationHelper
@@ -82,4 +82,4 @@ h2. Subform Partial Override (overriding the form element and the label)
 
 The partial override is responsible for displaying the field label, element, description, etc.. It should be named @_#{column_name}_form_column.html.erb@ and be placed in the controller's views folder. E.g. In the example above you would place your overriden form partial in @app/views/contact_information/@. In this partial you can put all the custom code you want to use to display the form input element for this column.
 
-p(warning corner). Warning: Until v2.3 the partial override must be placed in the views folder belonging to the controller that called the subform. E.g. In the example above you would place your overriden form partial in @app/views/user/@ and not in @app/views/contact_information/@.
+p(warning corner). Until v2.3 the partial override must be placed in the views folder belonging to the controller that called the subform. E.g. In the example above you would place your overriden form partial in @app/views/user/@ and not in @app/views/contact_information/@.

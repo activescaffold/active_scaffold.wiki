@@ -1,5 +1,6 @@
 Let's suppose a models relationship as follows:
-<pre><code>
+
+```rb
 class Employee < ActiveRecord::Base
   has_many :jobs
   has_many :tasks, :through => :jobs
@@ -11,24 +12,24 @@ end
 class Task < ActiveRecord::Base
   belongs_to: job
 end
-</code></pre>
+```
 
 A common need is displaying the 'employee' associated to each 'task' in the 'tasks' list view, and also allowing search based on 'employee'. Following code implements it.
 
 First of all define a 'employee' field for 'task' model (note that there could be no 'job' associated to current 'task' model, or no 'employee' associated to its 'job'):
 
-<pre><code>
+```rb
 class Task < ActiveRecord::Base
   [...]
   delegate :employee, :to => :job, :allow_nil => true
-</code></pre>
+```
 
 Add the required "magic" to 'tasks' controller:
 # Add 'employee' to the search fields.
 # Set the table/column or SQL for the 'employee' search.
 # Set an include in 'job' field.
 
-<pre><code>
+```rb
 class TasksController < ApplicationController
   [...]
   config.search.columns << :employee
@@ -37,11 +38,12 @@ class TasksController < ApplicationController
   config.columns[:employee].search_ui = :string  # optional
   config.columns[:employee].options[:string_comparators] = true  # optional
 end
-</code></pre>
+```
 
 The SQL added during a 'employee' search by the above code looks as follows:
-<pre>
+
+```sql
 [...] LEFT OUTER JOIN `employees` ON `employees`.id = `jobs_tasks`.employee_id WHERE (((LOWER(employees.name) LIKE '%[...]%')))
-</pre>
+```
 
 And voilá, the 'tasks' list view displays the 'employee' for each row and also allows search based on its name.
