@@ -16,7 +16,7 @@ p(notification corner). Warning: We were able to patch date_select, time_select,
 
 Example:
 
-<pre>
+```rb
 module UsersHelper
   # display the "is_admin" field as a checkbox instead of a dropdown
   def user_is_admin_form_column(record, options)
@@ -30,17 +30,17 @@ module UsersHelper
     #select_date record[:date_received], options.merge(:prefix => options[:name])
   end
 end
-</pre>
+```
 
 p(warning corner). Warning: Until v2.3 the second argument was only the input name instead of a full options hash. See example below:
 
-<pre>
+```rb
 module UsersHelper
   # display the "is_admin" field as a checkbox instead of a dropdown, in v2.3 there is no class name prefix
   def is_admin_form_column(record, input_name)
     check_box :record, :is_admin, :name => input_name
   end
-</pre>
+```
 
 h2. Partial Override (overriding the form element and the label)
 
@@ -48,22 +48,16 @@ The partial override is responsible for displaying the field label, element, des
 
 Example:
 
-<pre>
-# in app/views/roles/_description_form_column.html.erb
-
+<small>app/views/roles/_description_form_column.html.erb</small>
+```erb
 <label>Description</label>
 <%= text_area :record, :description, :cols => 25, :rows => 10 %>
+```
 
-# this works too:
+Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the current column is sent in the variable @column@ ([[API: Column]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access other configuration columns by using @active_scaffold_config.columns[:column_name]@.
 
-<label>Description</label>
-<%= text_area_tag('record[description]', @record.description, :size => '25x10')
-</pre>
-
-Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the current column is sent in the variable column ([[API: Column]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access other configuration columns by using @active_scaffold_config.columns [:column_name]@.
-
-<pre>
-# in app/views/roles/_city_form_column.html.erb
+<small>app/views/roles/_city_form_column.html.erb</small>
+```erb
 <% scope ||= nil %>
 <dl>
   <dt>
@@ -79,4 +73,4 @@ Sometimes you may wish to access the active scaffold configuration in your parti
     <%= form_column(active_scaffold_config.columns[:zip], scope) %>
   </dd>
 </dl>
-</pre>
+```

@@ -2,20 +2,18 @@ h2. Installing
 
 For rails 2.3.x rails use the first command (or second one if you need backwards compatibility), rails version 2.2 use the third command and rails 2.1 use the 4th command.
 anything prior use the fourth command
-<pre>
-<code>
+```sh
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.3
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.2
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.1
 ./script/plugin install git://github.com/activescaffold/active_scaffold.git -r 1-1-stable
-</code>
-</pre>
+```
 
 Rails 2.3.x needs the plugin render_component for nested scaffolds
-<pre><code>./script/plugin install git://github.com/ewildgoose/render_component.git -r rails-2.3
-</code>
-</pre>
+```sh
+./script/plugin install git://github.com/ewildgoose/render_component.git -r rails-2.3
+```
 
 h2. Your First ActiveScaffold
 
@@ -23,28 +21,27 @@ Use @script/generate resource@ and create the layout by yourself, or use @script
 
 Add this inside your layout:
 
-<pre><code>
+```erb
 <%= javascript_include_tag :defaults %>
 <%= active_scaffold_includes %>
-</code></pre>
+```
 
 Add this inside the controller you want to run the scaffold:
 
-<pre><code>
+```rb
 active_scaffold :<your_model_name>
-</code></pre>
+```
 
 Add :active_scaffold => true to your routes.rb file:
-<pre><code>
+```rb
 map.resources :<your_model_name>, :active_scaffold => true
-</code></pre>
-
+```
 
 h3. For Example
 
 Let's say you want to scaffold Companies. You might create a layouts file in app/views/layouts/companies.html.erb that looks like this:
 
-<pre><code>
+```erb
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
@@ -60,15 +57,15 @@ Let's say you want to scaffold Companies. You might create a layouts file in app
 
 </body>
 </html>
-</code></pre>
+```
 
 And then you might create a CompaniesController that looks like this:
 
-<pre><code>
+```rb
 class CompaniesController < ApplicationController
   active_scaffold :company
 end
-</code></pre>
+```
 
 h2. Starting to Configure
 
@@ -76,17 +73,17 @@ Your scaffold should be up and running with default everything right now. Not qu
 
 First let's introduce the *global* config block. You probably noticed that the active_scaffolding includes everything in the table. Let's remove a few of these columns with one easy config block. Put this one in your ApplicationController.
 
-<pre><code>
+```rb
 class ApplicationController < ActionController::Base
   ActiveScaffold.set_defaults do |config| 
     config.ignore_columns.add [:created_at, :updated_at, :lock_version]
   end
 end
-</code></pre>
+```
 
 Let's have a look at the *local* config block. This block goes in the model's corresponding controller. The config block for the Company model goes in the CompaniesController. ActiveScaffold restricts one model per controller. Now for an example:
 
-<pre><code>
+```rb
 class CompaniesController < ApplicationController
 
   active_scaffold :company do |config|
@@ -99,6 +96,6 @@ class CompaniesController < ApplicationController
   end
 
 end
-</code></pre>
+```
 
 ActiveScaffold tries to be flexible: change the labels, decide which columns to include, control the columns included per-action, define a default sort order, specify a column label and a column description. Check the [[API]] docs to see what's possible!

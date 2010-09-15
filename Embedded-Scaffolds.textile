@@ -128,8 +128,8 @@ class Admin::RentalCompsController < ApplicationController
 end
 ```
 
+<small>app/views/listings/_edit_comps.rhtml</small>
 ```erb
-# app/views/listings/_edit_comps.rhtml
 <!-- render both scaffolds for the current listing (@listing): -->
 <h1>Comps</h1>
 <div>
