@@ -1,6 +1,6 @@
 The LiveSearch action is the same as Search except that it automatically submits the search conditions to the server as you type. This has an upside and a downside: it provides more feedback to the user (they can see the search working), but it can be inefficient with server resources.
 
-p{color: brown}. Since v2.4 LiveSearch is removed because is merged with Search, enabled with Search#live method.
+p(warning corner). Since v2.4 LiveSearch is removed because is merged with Search, enabled with Search#live method.
 
 h2. columns <small><em>local</em></small>
 
@@ -9,9 +9,9 @@ See the section under Search for the specifics of how to include associated fiel
 For LiveSearch the columns must be added to config.live_search
 
 Example:
-<pre>
+```rb
 config.live_search.columns << :user
-</pre>
+```
 
 h2. formats 
 
@@ -19,11 +19,11 @@ Active scaffold supports html, js, json, yaml, and xml formats by default.  If y
 
 Examples:
 
-<pre>
+```rb
 config.live_search.formats << :pdf
-or
+# or
 config.live_search.formats = [:pdf]
-</pre>
+```
 
 h2. full_text_search <small><em>global local until v2.2</em></small>
 
