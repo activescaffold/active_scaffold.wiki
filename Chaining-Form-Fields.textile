@@ -20,7 +20,7 @@ module UsersHelper
 end
 ```
 
-div(warning corner) In v2.3 you could use @options[:update_column] although it was deprecated and removed in v2.4
+div(warning corner). In v2.3 you could use @options[:update_column] although it was deprecated and removed in v2.4
 ```rb
 config.columns[:author].options[:update_column] = :book
 ```
