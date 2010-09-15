@@ -16,14 +16,15 @@ h2. crud_type
 
 Specifies that the (eventual) CRUD action initiated by this link will be one of the core CRUD types. This is used to check authorization and disable the link.
 
-Values: @:create@, @:read@, @:update@, @:destroy@
+Values: :create, :read, :update, :destroy
 
 h2. dhtml_confirm
 
 Set to a class instance implementing the dhtml confirmation. It must be a subclass of DHTMLConfirm class, overriding onclick_handler method with javascript code which triggers the DHTML confirmation logic.
 
-<pre><code>config.delete.link.dhtml_confirm = ModalboxConfirm.new
-</code></pre>
+```ruby
+config.delete.link.dhtml_confirm = ModalboxConfirm.new
+```
 
 h2. html_options
 
@@ -85,16 +86,18 @@ Before v2.3, values: :table, :record
 
 h2. Examples:
 
-<pre><code>config.show.link = false     #This removes the show link from the list view,
+```ruby
+config.show.link = false     #This removes the show link from the list view,
                               but still allows the show function to be used.
 config.update.link.inline = false     #This sets the update link to open in its own page.
-</pre></code>
+```
 
 h2. To enable or disable action links on a per record basis:
 
 Create an @authorized_for_#{action}?@ (e.g. authorized_for_destroy?) in your model and return false for disabling the action link based on your conditions. You can create two methods for column level security checks for every CRUD action, such as @#{column}_authorized_for?@ or @#{column}_authorized_for_#{action}?@.
 
-<pre><code>class MyModel < ActiveRecord::Base
+```ruby
+class MyModel < ActiveRecord::Base
   def authorized_for_delete?
      false
   end
@@ -102,13 +105,14 @@ Create an @authorized_for_#{action}?@ (e.g. authorized_for_destroy?) in your mod
      false
   end
 end
-</code></pre>
+```
 
 You can override the authorized_for? method in your model and return false for disabling action_links based on your conditions, but then you can't use @#{column}_authorized_for?@, @authorized_for_#{action}?@ or @#{column}_authorized_for_#{action}?@. For action_links do something like this:
 
-<pre><code>class MyModel < ActiveRecord::Base
+```ruby
+class MyModel < ActiveRecord::Base
   def authorized_for?(*args)
      not [:destroy, :update].include?(args[0][:action]) 
   end
 end
-</code></pre>
+```
