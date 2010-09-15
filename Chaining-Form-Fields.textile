@@ -1,10 +1,10 @@
 Sometimes you want update a form field after setting a value in another field.  For example, you might have a form with a dropdown to select an author and another dropdown to select a book, and you want the book dropdown to only display books from the chosen author. To do this, you need to render the books dropdown each time an author is chosen.
 
-<pre><code>class UsersController < ApplicationController
+```rb
+class UsersController < ApplicationController
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
     config.columns[:author].update_column = :book # enables the "magic"
-#    config.columns[:author].options[:update_column] = :book # works only this way with latest AS (ROR 2.3.8)?! aehrlich 17.06.2010
     config.columns[:book].form_ui = :select
   end
 end
@@ -18,14 +18,20 @@ module UsersHelper
     end
   end
 end
-</code></pre>
+```
+
+div(warning corner) In v2.3 you could use @options[:update_column] although it was deprecated and removed in v2.4
+```rb
+config.columns[:author].options[:update_column] = :book
+```
 
 The helper code is to show only books belonging to chosen author, as explained in [[Custom Association Options]].
 Chaining form fields works with simple columns and form overrides too, not only with association columns.
 
 You can set an array of columns to update multiple columns when a column changes, and chain column updates:
 
-<pre><code>class UsersController < ApplicationController
+```rb
+class UsersController < ApplicationController
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
     config.columns[:author].update_column = [:book, :editorial]
@@ -33,7 +39,7 @@ You can set an array of columns to update multiple columns when a column changes
     config.columns[:book].update_column = :format
   end
 end
-</code></pre>
+```
 
 In this example, fields for book, editorial and format are updated when author changes, and when book changes only format is updated.
 
