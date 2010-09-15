@@ -3,11 +3,12 @@ h2. actions <small><em>global local</em></small>
 The components of ActiveScaffold (e.g. Create, Update, Delete, Show) are called actions. This setting lets you define which ones are active. Only actions present in this list will be configurable. Only actions present in this list will be mixed into your controllers.
 
 Examples:
-<pre><code>config.actions = [:create, :update, :show]
+```rb
+config.actions = [:create, :update, :show]
 config.actions.exclude :create
 config.actions.add :delete
 config.actions.swap :search, :live_search
-</code></pre>
+```
 
 h2. action_links <small><em>global local</em></small>
 
@@ -15,7 +16,8 @@ If you want to tie ActiveScaffold to a custom action, or to some other page or c
 
 Examples:
 
-<pre><code># Add an action link (with options)
+```rb
+# Add an action link (with options)
 config.action_links.add 'get_pdf', :label => 'Download PDF'
 
 # You can look up and modify action links by searching by the :action attribute
@@ -26,7 +28,7 @@ config.action_links << 'print_pdf'
 
 # NOTE: if you want to edit a "native" link, you can find it on the proper config object
 config.show.link.label = 'Display Record'
-</code></pre>
+```
 
 h2. columns <small><em>local</em></small>
 
@@ -38,7 +40,8 @@ As of version 1.1, adding and removing columns from this collection will add/rem
 
 Examples:
 
-<pre><code># Add a column (virtual, probably)
+```rb
+# Add a column (virtual, probably)
 config.columns.add :first_and_last_name
 config.columns << :name_spelled_backwards
 
@@ -47,12 +50,14 @@ config.columns[:first_and_last_name].label = 'Full Name'
 
 # Remove a column from Create, Update, List, etc. (version 1.1+)
 config.columns.exclude :sekret_field
-</code></pre>
+```
 
 Note that if excluding and re-adding columns, the order/weight of columns may seem disregarded if class caching is enabled (if config.cache_classes=true in development.rb, test.rb, and/or production.rb). If this is the case, you should first reset columns to their initial state via:  
-<pre><code>
+
+```rb
 active_scaffold_config.list.columns = active_scaffold_config.columns._inheritable
-</code></pre>
+```
+
 This solution of resetting columns prior to additions and exclusions is preferred since it supports class caching being enabled or disabled. For more information, please read <a href="http://code.google.com/p/activescaffold/issues/detail?id=732">issue 732</a> and <a href="http://stufftohelpyouout.blogspot.com/2010/03/activescaffold-and-column-order.html">this post</a>.
 
 h3. config.list.columns, config.create.columns, config.update.columns inherit from config.columns
@@ -71,7 +76,8 @@ In general, ActiveScaffold's default column set will include one column for ever
 
 Examples:
 
-<pre><code>class User < ActiveRecord::Base
+```rb
+class User < ActiveRecord::Base
   # defining an association will also create an association column with the same name
   has_and_belongs_to_many :roles
 
@@ -92,30 +98,33 @@ class UserController < ApplicationController
     config.columns[:first_and_last_name].label = 'Full Name'
   end
 end
-</code></pre>
+```
 
 h2. dhtml_history <small><em>global</em></small> <small><em>v1.1</em></small>
 
 The DHTML History is javascript designed to save the state of the page in the URL, so that if someone refreshes or bookmarks the page, the page can return to the way it was. If this is causing problems for you, or you just don't like the overhead, you can disable the dhtml history altogether.
 
-<pre><code>class ApplicationController < ActionController::Base
+```rb
+class ApplicationController < ActionController::Base
   ActiveScaffold.set_defaults do |config|
     # disables dhtml history globally
     config.dhtml_history = false
   end
 end
-</code></pre>
+```
 
 h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for your controller you can do it here.  The format is then added to the default formats.
 
 Examples:
-<pre><code># Add a column (virtual, probably)
+
+```rb
+# Add a column (virtual, probably)
 config.formats << :pdf
 or
 config.formats = [:pdf]
-</code></pre>
+```
 
 h2. frontend <small><em>global local</em></small>
 
@@ -124,25 +133,31 @@ ActiveScaffold is skinnable by creating and using different frontends. These fro
 When more frontends are shipped with ActiveScaffold, or when you have written your own, you can decide which frontend to use either globally or on a per-controller basis.
 
 Examples:
-<pre><code>config.frontend = :shiny_new_frontend
-</code></pre>
+
+```rb
+config.frontend = :shiny_new_frontend
+```
 
 h2. ignore_columns <small><em>global</em></small>
 
 If your database schema has special fields that should just be ignored by ActiveScaffold, you can define a global blacklist here. <strong>This is meant to be used on the ApplicationController</strong>. If you want to exclude columns in some specific scaffold, use the @config.#{action}.columns.exclude@ method.
 
 Examples:
-<pre><code>config.ignore_columns = [:created_at, :updated_at, :lock_version]
+
+```rb
+config.ignore_columns = [:created_at, :updated_at, :lock_version]
 config.ignore_columns.add :is_deleted
-</code></pre>
+```
 
 h2. label <small><em>local</em></small>
 
 This is a string giving a base name for the entire scaffold. This base name will be extended appropriately by actions, unless those actions have explicitely defined their own labels. For example, if might set @config.label = 'Customers'@, and then the Create action would have a label like "Create Customer". This label makes the most sense as a plural noun describing the records in the collection. 
 
 Examples:
-<pre><code>config.label = 'Customers'
-</code></pre>
+
+```rb
+config.label = 'Customers'
+```
 
 h2. sti_children <small><em>local v2.3</em></small>
 
@@ -160,9 +175,11 @@ h2. theme <small><em>global local</em></small>
 For each frontend there may by a set of available themes: different look and feels for the same underlying UI (frontend). Themes are entirely CSS based.
 
 Examples:
-<pre><code>config.theme = :default
+
+```rb
+config.theme = :default
 config.theme = :blue # AjaxScaffold look with a blue header
-</code></pre>
+```
 
 h2. active_scaffold_controller_for <small><em>override method</em></small>
 
@@ -170,7 +187,7 @@ This _class_ method accepts an ActiveRecord::Base klass and returns an ActionCon
 
 Example:
 
-<pre>
+```rb
 class ApplicationController < ActionController::Base
   protected
 
@@ -179,4 +196,4 @@ class ApplicationController < ActionController::Base
     return "#{klass}ScaffoldController".constantize rescue super
   end
 end
-</pre>
+```
