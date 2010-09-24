@@ -100,6 +100,10 @@ In your main.css (or other)
 }
 ```
 
+h2. mark_records <small><em>global local v2.4+</em></small>
+
+Enable mark records in list. It will add a checkbox at each row to select the record. Selected records will be stored in the session and you can get currently selected records with the controller method @marked_records@. You can select records from different pages of a list.
+
 h2. page_links_window <small><em>global local v2.3+</em></small>
 
 How many page links around current page to show. Default is 2, so a list with 10 pages showing page 5 will show:
