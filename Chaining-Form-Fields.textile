@@ -47,7 +47,7 @@ Usually only the value of the changed column is sent, if you need another values
 
 You can define a controller method named @after_render_field@ to change some attributes of current record, so they will be used when rendering the fields. @after_render_field@ method gets the record and the changed column:
 
-``rb
+```rb
 class UsersController < ApplicationController
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
