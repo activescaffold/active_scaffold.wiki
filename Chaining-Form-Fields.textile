@@ -41,6 +41,30 @@ class UsersController < ApplicationController
 end
 ```
 
-In this example, fields for book, editorial and format are updated when author changes, and when book changes only format is updated.
+In this example, fields for book, editorial and format are updated when author changes, and when book changes only format is updated. A form override which use the new author or book must be defined for editorial and format columns, in other case those fields won't change when they will be rendered again.
 
 Usually only the value of the changed column is sent, if you need another values to render the updated columns, enable @send_form_on_update_column@ and all the form will be sent.
+
+You can define a controller method named @after_render_field@ to change some attributes of current record, so they will be used when rendering the fields. @after_render_field@ method gets the record and the changed column:
+
+``rb
+class UsersController < ApplicationController
+  active_scaffold do |config|
+    config.columns[:author].form_ui = :select
+    config.columns[:author].update_column = :book
+    config.columns[:book].form_ui = :select
+    config.columns[:book].update_column = :format
+    config.columns[:format].form_ui = :select
+    config.columns[:format].options[:options] = [:a4, :a3]
+  end
+
+  protected
+  def after_render_field(record, column)
+    if column.name == :book
+      record.format = record.book.format
+    end
+  end
+end
+```
+
+In this example, when book is changed format is updated, using book format as current value.
