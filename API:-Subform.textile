@@ -1,6 +1,6 @@
-The Subform action is unique because it is only used by _other_ controllers. When some other controller is displaying a Create or Update form with an association to the model configured on this controller, the other controller will try and use the subform settings from this controller to display its form. The controller which displays an associated model as subform must include this action too, in other case "create another" button won't work because edit_associated action won't be defined.
+The Subform action is unique because it is only used by _other_ controllers. When some other controller is displaying a Create or Update form with an association to the model configured on this controller, the other controller will try and use the subform settings from this controller to display its form. The controller which displays an associated model as subform must include this action too, otherwise the "create another" button won't work because edit_associated action won't be defined.
 
-So, ensure you have :subform action in assosiated model actions hash.
+So, ensure you have :subform action in associated model actions hash.
 
 If this configuration isn't being used, you may need to override @active_scaffold_controller_for@ and define your own ActiveRecord => ActionController lookup rules. See [[API: Core]] for more information.
 
