@@ -64,4 +64,4 @@ Meh, maybe we got lazy with the links, but the information you need is right her
 
 The first thing to find is the [[FAQ]]. These are common questions and some mini-tutorials. The next thing you want to do is read some of the [[API]]. This is a more technical segment of documentation, mostly about the API of the different pieces of ActiveScaffold and some sections that explain how to accomplish common tasks and. So to find options for configuring the List action, check out the [[API: List]] page. We've tried to sprinkle examples throughout the API, but the emphasis there is more on completeness than friendliness.
 
-And finally, we’ve got an [[entire page on how to get help|Pull Requests]]. Check it out. Join the forums, get involved. We’d love to have you!
+And finally, we’ve got some pointers on [[how to get help|Help]]. Check it out. Join the forums, get involved. We’d love to have you!
