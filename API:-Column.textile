@@ -91,7 +91,11 @@ Valid options:
 config.columns[:name].options = {:include_blank => 'some text'}
 ```
 * For plural associations:
-** draggable_lists to show two lists with available options and selected options to select them with drag and drop instead of checkboxes.
+** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
+```rb
+config.columns[:name].options = {: draggable_lists => true}
+```
+
 * For other columns:
 ** a hash with:
 *** options hash or nested array under options key
