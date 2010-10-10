@@ -93,7 +93,7 @@ config.columns[:name].options = {:include_blank => 'some text'}
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
 ```rb
-config.columns[:name].options = {: draggable_lists => true}
+config.columns[:name].options = {:draggable_lists => true}
 ```
 
 * For other columns:
