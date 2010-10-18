@@ -28,6 +28,6 @@ This pages needs to be written:
 
 * [[has_many :through]]
 
-h2. On ther langauges
+h2. On other langauges
 
 * [[ Russian(русский) | http://github.com/Funfun/active-scaffold-russian-wiki/wiki ]]
