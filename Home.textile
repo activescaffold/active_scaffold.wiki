@@ -30,4 +30,4 @@ This pages needs to be written:
 
 h2. On ther langauges
 
-* [[ Russian | http://github.com/Funfun/active-scaffold-russian-wiki/wiki ]]
+* [[ Russian(русский) | http://github.com/Funfun/active-scaffold-russian-wiki/wiki ]]
