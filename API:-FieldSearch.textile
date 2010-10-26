@@ -30,8 +30,21 @@ To customize the search form columns use search_ui similar to form_ui. Note that
 
 Examples:
 
+Field Search Example (with drop down for user type)
 ```rb
-config.columns[:user].search_ui = :select
+class UsersController < ActionController::Base
+  active_scaffold :users do |config|
+     config.actions = [:nested, :list, :show, :field_search]
+     config.columns[:user_type].search_ui = :select
+  end
+end
+
+module UsersHelper
+	# display the "user_type" field as a dropdown with options
+	def user_type_search_column(record, input_name)
+		select :record, :user_type, options_for_select(User.user_types), {:include_blank => as_('- select -')}, input_name
+	end
+end
 ```
 
 h2. text_search <small><em>global local v2.3+</em></small>
