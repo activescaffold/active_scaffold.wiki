@@ -1,12 +1,11 @@
-The FieldSearch action is an advanced search. Enables to set the value to search for each searchable field.
-```rb
-config.field_search.columns = :user_type, :widget_id, :name, :owner, :status
-```
+The FieldSearch action is an advanced search. Provides a UI to allow specification of a value and operator for each searchable field.  Text fields can be search using operators such as "Begins With", "Ends With", "Contains", "=", ">=", etc.
 
 h2. columns <small><em>local</em></small>
 
 The set of searchable columns. This list defaults to the textual database fields.
-
+```rb
+config.field_search.columns = :user_type, :widget_id, :name, :owner, :status
+```
 h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for field search you can do it here.  The format is then added to the default formats.
