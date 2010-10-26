@@ -62,6 +62,5 @@ Default is @:full@.
 
 When a drop down (select) is used,  sql will use LIKE with no wild cards, which is fast!
 ```rb
- config.columns[:name].text_search = :start
 config.field_search.text_search = false
 ```
