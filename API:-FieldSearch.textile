@@ -1,7 +1,7 @@
 The FieldSearch action is an advanced search. Enables to set the value to search for each searchable field.
 ```rb
 config.field_search.columns = :user_type, :widget_id, :name, :owner, :status
-```rb
+```
 
 h2. columns <small><em>local</em></small>
 
