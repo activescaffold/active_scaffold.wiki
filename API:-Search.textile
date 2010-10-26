@@ -9,9 +9,27 @@ class UsersController < ActionController::Base
   active_scaffold :users do |config|
     config.columns[:roles].search_sql = 'roles.name'
     config.search.columns << :roles
+    config.columns[:user_type].search_ui = :select
   end
 end
 ```
+
+```rb
+class UsersController < ActionController::Base
+  active_scaffold :users do |config|
+     config.actions = [:nested, :list, :show, :field_search]
+     config.columns[:user_type].search_ui = :select
+  end
+end
+
+module UsersHelper
+	# display the "user_type" field as a dropdown with options
+	def item_type_search_column(record, input_name)
+		select :record, :user_type, options_for_select(User.user_types), {:include_blank => as_('- select -')}, input_name
+	end
+end
+```
+
 
 Example2 (PostgreSQL):
 
