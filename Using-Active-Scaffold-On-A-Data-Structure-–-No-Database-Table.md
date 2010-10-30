@@ -4,4 +4,4 @@ Thanks to Jonathan Viney and his plugin work on [[BaseWithoutTable][http://agile
 
 In this example, the data structure is a simple hash – like that used by Active Scaffold Localize.
 
-[[See gist here][http://gist.github.com/655095.js?file=as_orm_agnostic.rb]]
+[See gist here|http://gist.github.com/655095.js?file=as_orm_agnostic.rb]
