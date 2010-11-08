@@ -53,6 +53,12 @@ class PostController
     # you can also check e.g. :params[:nested] or active_scaffold_constraints[:parent]
     self.logged_in?
   end
+
+  #index action
+  def list_authorized?
+       @current_user.some_boolean_property
+  end
+
 end
 ```
 
