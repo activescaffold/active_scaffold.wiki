@@ -52,7 +52,7 @@ end
 #using the "attachment_type" column to hold the download link
 module FramesHelper
 	def frame_attachment_type_column(record)
-		record.attachment_type ? link_to("#{record.filename}", frame_path(record, :download => true)) : nil
+		record.attachment_type ? link_to(record.filename, frame_path(record, :download => true)) : nil
 	end
 end
 ```
