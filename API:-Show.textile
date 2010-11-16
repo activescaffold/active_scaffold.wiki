@@ -28,6 +28,11 @@ Need to modify the show command, for example to allow a file download
 
 ```rb
 class FramesController < ApplicationController
+
+  active_scaffold :frames do |config|
+     config.show.columns << :attachment_type
+  end
+
   def do_show
    	@record = find_if_allowed(params[:id], :read)
   end
