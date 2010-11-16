@@ -38,7 +38,9 @@ class FramesController < ApplicationController
   end
 
   def show_respond_to_html
-    if params[:download]  
+    if params[:download] 
+       #storing the attachment in the database in a column bdata, and binary data is base64 encoded (legacy schema).  
+       #send_file would be used if the file existed in the OS file storage system. 
         send_data(Base64.decode64(@record.bdata),
  			:filename => @record.filename,
  			:disposition => "attachment",
