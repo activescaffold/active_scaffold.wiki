@@ -40,6 +40,10 @@ h2. clear_link <small><em>v1.1</em></small>
 
 Clears out any existing link, and prevents ActiveScaffold from automatically adding a nesting link.
 
+```ruby
+config.columns[:owned_by].clear_link
+```
+
 h2. collapsed
 
 Defines whether the column initializes in a collapsed state. Currently collapsing is only supported for association columns on the Create/Update forms.
