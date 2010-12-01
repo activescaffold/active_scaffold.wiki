@@ -1,1 +1,1 @@
-https://github.com/activescaffold/active_scaffold/wiki/getting-started
+[[getting-started]]
