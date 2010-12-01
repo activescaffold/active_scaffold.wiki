@@ -1,1 +1,1 @@
-[[getting-started|Click Here]]
+[[Click Here|getting-started]]
