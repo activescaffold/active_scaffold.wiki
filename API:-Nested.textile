@@ -112,7 +112,7 @@ h2. Reverse Associations
 
 Nested scaffolds depend on something we call the "reverse association". Associations are technically uni-directional, but in practice they are bi-directional. That is, when you set up an association like @Contact :belongs_to :company@, you've only set up one direction. In order to make it bi-directional you must also say that @Company :has_many :contacts@. In this setup, the reverse association for Company#contacts is :company, and the reverse association for Contact#company is :contacts.
 
-ActiveScaffold does its best to find the reverse association. If for some reason this best effort attempt fails, you may specify the reverse association by editing the column object like in the example below. Note that the example below is not strictly necessary - ActiveScaffold should find reverse associations even if the name is slightly unconventional.
+ActiveScaffold does its best to find the reverse association. If for some reason this best effort attempt fails, you may specify the reverse association by editing the column object as in the example below. Note that the example below is not strictly necessary - ActiveScaffold should find reverse associations even if the name is slightly unconventional.
 
 ```rb
 active_scaffold :companies do |config|
