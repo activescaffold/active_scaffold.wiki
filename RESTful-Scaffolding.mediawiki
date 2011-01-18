@@ -1,5 +1,7 @@
 == Introduction ==
-ActiveScaffold handle all the REST methods with the following formats :
+ActiveScaffold handle all the REST operations. Active scaffold supports by default the following formats :
+* HTML
+* js
 * XML
 * json
 * yaml
@@ -10,8 +12,19 @@ ActiveScaffold defines a number of methods above and beyond the standard RESTful
 map.resources :users, :active_scaffold => true
 </code>
 
-== XML ==
+== Examples ==
+We suppose a common "thing" ressource.
 
-== JSON ==
-
-== YAML ==
+=== GET the thing with id 1 in XML ===
+GET <code>http://my-server/things/1.xml</code>
+=== GET the thing with id 3 in YAML ===
+GET <code>http://my-server/things/3.yaml</code>
+=== GET the things with property "special" in YAML ===
+GET <code>http://my-server/things.yaml?property=special</code>
+=== PUT a new thing in XML ===
+* PUT <code>http://my-server/things.xml</code>
+* data = <code><?xml version='1.0' encoding='UTF-8'?><record><designation>special thing</designation><quantity>3</quantity></record></code>
+* content_type => :xml
+'''NOTE''' : you must use "record" as the root element, regardless of the name of your ressource.
+=== PUT a new thing in JSON ===
+(user note : I have never been able to PUT in another format than XML. If someone can help...)
