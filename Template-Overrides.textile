@@ -6,6 +6,8 @@ If you want to wrap a template, you can create a file in one of the same two pla
 
 *Global Wrapping Example:* Copy from @vendor/plugins/active_scaffold/frontends/default/views/list.html.erb@  to @app/views/active_scaffold_overrides/list.html.erb@, then wrap the call to @render :super@ in whatever content you want.
 
+Note: Does not appear to be compatible with HAML. Use ERB to get this to work. 
+
 ```rhtml
 <!-- Whatever above -->
 
@@ -21,3 +23,4 @@ Rendering your template overrides will wrap in this order:
 # Wrapping Template @app/views/controller_name/template.html.erb@
 # ActiveScaffold Global Template Override @app/views/active_scaffold_overrides/template.html.erb@
 # ActiveScaffold Frontend @vendor/plugins/active_scaffold/frontends/default/views/template.html.erb@
+
