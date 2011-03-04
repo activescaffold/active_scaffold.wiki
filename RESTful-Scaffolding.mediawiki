@@ -13,7 +13,7 @@ map.resources :users, :active_scaffold => true
 </code>
 
 == Examples ==
-We suppose a common "thing" ressource.
+We suppose a common "thing" resource.
 
 === GET the thing with id 1 in XML ===
 GET <code>http://my-server/things/1.xml</code>
@@ -25,6 +25,9 @@ GET <code>http://my-server/things.yaml?property=special</code>
 * PUT <code>http://my-server/things.xml</code>
 * data = <code><?xml version='1.0' encoding='UTF-8'?><record><designation>special thing</designation><quantity>3</quantity></record></code>
 * content_type => :xml
-'''NOTE''' : you must use "record" as the root element, regardless of the name of your ressource.
+'''NOTE''' : you must use "record" as the root element, regardless of the name of your resource.
 === PUT a new thing in JSON ===
-(user note : I have never been able to PUT in another format than XML. If someone can help...)
+* PUT <code>http://my-server/things.json</code>
+* data = <code>{record:{"designation":"special thing","quantity":3}}</code>
+* content_type => :json
+'''NOTE''' : you must use "record" as the root element, regardless of the name of your resource.
