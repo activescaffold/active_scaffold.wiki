@@ -228,7 +228,7 @@ For all other columns, you may pick:
 
 @:datetime@, @:date@, @:time@: to search by date and time range
 
-@:range@ (@integer@, @decimal@, @float@, @string@): for range comparisons, used by default for numeric and string type columns. Allows to search for strings with contains some text or begins or ends with some text too, enabled for :string type columns <em>v2.4+</em>, to enable that comparators for other columns, such as associations, set @options[:string_comparators]@; allows to search for null and non-null colums for columns which can be null, this behaviour can be changed setting @options[:null_comparators]@
+@:range@ (@:integer@, @:decimal@, @:float@, @:string@): for range comparisons, used by default for numeric and string type columns. Allows to search for strings with contains some text or begins or ends with some text too, enabled for :string type columns <em>v2.4+</em>, to enable that comparators for other columns, such as associations, set @options[:string_comparators]@; allows to search for null and non-null colums for columns which can be null, this behaviour can be changed setting @options[:null_comparators]@
 
 @:text@ (for simple text field. It's useful when it has a form_ui but you want a simple text field for search view)
 
