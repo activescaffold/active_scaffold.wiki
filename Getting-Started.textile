@@ -14,6 +14,7 @@ Rails 2.3.x needs the plugin render_component for nested scaffolds
 ```sh
 ./script/plugin install git://github.com/ewildgoose/render_component.git -r rails-2.3
 ```
+Rails 3.x - ActiveScaffold currently does not currently work with Rails 3
 
 h2. Your First ActiveScaffold
 
