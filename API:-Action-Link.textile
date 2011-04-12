@@ -18,10 +18,6 @@ Specifies that the (eventual) CRUD action initiated by this link will be one of 
 
 Values: :create, :read, :update, :destroy
 
-crud_type is useful (at least in version 2.3) when used in conjunction with security method.  This is because the authorization call is determined by crud_type.  When setting a unique crud_type when defining the action_link, you can gain fine grained control over whether or not a link appears if you create an associated security method.  This is very important when using action_links to wire your own functionality.  
-
-To understand more about how :crud_type interacts with :security_method, see how they are tied together in vendor/plugins/active_scaffold/frontends/default/views/_list_actions.html.erb
-
 h2. dhtml_confirm
 
 Set to a class instance implementing the dhtml confirmation. It must be a subclass of DHTMLConfirm class, overriding onclick_handler method with javascript code which triggers the DHTML confirmation logic.
