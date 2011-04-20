@@ -4,6 +4,10 @@ By default active scaffold responds to the html, json, js, xml, and yaml mime ty
   def show_respond_to_html
     render :action => :show, :layout => 'main'
   end
+
+  def list_respond_to_xml
+       render :xml => @records.to_xml(:except => [:full_definition, :cradle_item_type_id], :include => [:cradle_item_type]) 
+  end
 ```
 
 If you need to add a custom mime type you can do it in one of two ways.
