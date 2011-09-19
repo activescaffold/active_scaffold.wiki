@@ -8,7 +8,6 @@ For now, please continue to:
 * [[FAQ]]
 * Contributing code to ActiveScaffold with [[Pull Requests]]
 * [[The Complete N00b's Guide to Active Scaffold]]
-* [[Issues & Troubleshooting]]
 
 h2. Advanced Topics
 
