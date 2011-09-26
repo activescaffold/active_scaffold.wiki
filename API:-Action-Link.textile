@@ -64,7 +64,7 @@ Values: true, false
 
 h2. position
 
-For inline links, determines where the result goes. When set to false, then ActiveScaffold will not try to automatically place the result (good for RJS responses).
+For inline links, determines where the result goes. When set to false, then ActiveScaffold will not try to automatically place the result (good for RJS responses, or e.g. in cases, where the action involved is not expected to return a view).
 
 Values:
 * for @:type => :collection@: :top, false.
