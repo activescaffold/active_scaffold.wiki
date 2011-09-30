@@ -1,72 +1,24 @@
 h2. Installing
 
-For rails 2.3.x rails use the first command (or second one if you need backwards compatibility), rails version 2.2 use the third command and rails 2.1 use the 4th command.
-anything prior use the fourth command
+Use the gem
 ```sh
-./script/plugin install git://github.com/activescaffold/active_scaffold.git
-./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.3
-./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.2
-./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.1
-./script/plugin install git://github.com/activescaffold/active_scaffold.git -r 1-1-stable
+gem install active_scaffold
 ```
 
-Rails 2.3.x needs the plugin render_component for nested scaffolds
+Rails 3.1 can use render_component for embedded scaffolds, but it's not needed and it's untested. You can install vhochstein's gem:
 ```sh
-./script/plugin install git://github.com/ewildgoose/render_component.git -r rails-2.3
+gem install render_component_vho
 ```
-Rails 3.x - ActiveScaffold currently does not currently work with Rails 3
+
+Add require active_scaffold to your assets pipeline.
 
 h2. Your First ActiveScaffold
 
-Use @script/generate resource@ and create the layout by yourself, or use @script/generate scaffold@ and remove generated controller code and the views.
+Use active_scaffold or active_scaffold_controller generators instead of resource or controller generators in rails 3. They will create controllers with active_scaffold enabled, and active_scaffold routes:
 
-Add this inside your layout:
+rails g active_scaffold Model attr1:type attr2:type ...
 
-```rhtml
-<%= javascript_include_tag :defaults %>
-<%= active_scaffold_includes %>
-```
-
-Add this inside the controller you want to run the scaffold:
-
-```rb
-active_scaffold :<your_model_name>
-```
-
-Add :active_scaffold => true to your routes.rb file:
-```rb
-map.resources :<your_model_name>, :active_scaffold => true
-```
-
-h3. For Example
-
-Let's say you want to scaffold Companies. You might create a layouts file in app/views/layouts/companies.html.erb that looks like this:
-
-```rhtml
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-<head>
-  <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
-  <title>Generic ActiveScaffold Layout</title>
-  <%= javascript_include_tag :defaults %>
-  <%= active_scaffold_includes %>
-</head>
-<body>
-
-<%= yield  %>
-
-</body>
-</html>
-```
-
-And then you might create a CompaniesController that looks like this:
-
-```rb
-class CompaniesController < ApplicationController
-  active_scaffold :company
-end
-```
+That’s it! Your first ActiveScaffold is up and running. But if you crave more, read on!
 
 h2. Starting to Configure
 
@@ -100,3 +52,39 @@ end
 ```
 
 ActiveScaffold tries to be flexible: change the labels, decide which columns to include, control the columns included per-action, define a default sort order, specify a column label and a column description. Check the [[API]] docs to see what's possible!
+
+h2. Old versions
+
+For rails 3.0 use the gems version 3.0.23 and for rails 2.3.x rails use the second command (or third one if you need backwards compatibility)
+```sh
+gem install active_scaffold -v 3.0.23
+./script/plugin install git://github.com/activescaffold/active_scaffold.git -r v2.4
+./script/plugin install git://github.com/activescaffold/active_scaffold.git -r rails-2.3
+```
+
+Rails 2.3.x needs the plugin render_component for nested and embedded scaffolds
+```sh
+./script/plugin install git://github.com/ewildgoose/render_component.git -r rails-2.3
+```
+
+In rails 3.0 use @rails g active_scaffold_setup@ (or @rails g active_scaffold_setup jquey@ to use jquery instead of prototype) and it will download required js files to your public/javascript directory, update application layout and put a initializer to enable jquery in last case.
+
+In rails 2.3.x use @script/generate resource@ and create the layout by yourself, or use @script/generate scaffold@ and remove generated controller code and the views.
+
+Add this inside your layout:
+
+```rhtml
+<%= javascript_include_tag :defaults %>
+<%= active_scaffold_includes %>
+```
+
+Add this inside the controller you want to run the scaffold:
+
+```rb
+active_scaffold :<your_model_name>
+```
+
+Add :active_scaffold => true to your routes.rb file:
+```rb
+map.resources :<your_model_name>, :active_scaffold => true
+```
