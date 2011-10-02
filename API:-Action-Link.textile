@@ -116,7 +116,7 @@ class MyModel < ActiveRecord::Base
 end
 ```
 
-h2. Adding "To PDF" Action Link:
+h2. Example: Adding "To PDF" Action Link
 
 To the routes.rb file add the following:
 
