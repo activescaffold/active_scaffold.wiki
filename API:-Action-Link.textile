@@ -115,3 +115,31 @@ class MyModel < ActiveRecord::Base
   end
 end
 ```
+
+h2. Adding "To PDF" Action Link:
+
+To the routes.rb file add the following:
+
+```ruby
+  resources :orders do 
+    member do
+      get 'to_pdf'
+    end
+    as_routes 
+  end
+```
+This will add an /orders/:id/to_pdf(.:format) route.
+
+To the controller add the following:
+
+```ruby
+  active_scaffold :order do |conf|
+    conf.action_links.add 'to_pdf', :label => 'To PDF', :page => true, :type => :member, :parameters => {:format => 'pdf'}
+  end
+
+  def to_pdf
+    @order = Order.find(params[:id])
+  end
+```
+
+Then use something like prawn_rails and create a to_pdf.pdf.prawn view to render your PDF output.
