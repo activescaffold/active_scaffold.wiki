@@ -60,7 +60,7 @@ h2. Models
 
 Do not use @using_access_control@ at the top of your models. Instead implement the @authorized_for_#{crud_type}?@ methods like this:
 
-'''rb
+```rb
 def self.authorized_for :create
   self.permitted_to? :create
 end
@@ -76,6 +76,6 @@ end
 def authorized_for_delete?
   permitted_to? :delete
 end
-'''
+```
 
 And that is pretty much it. If you don't implement these methods on a particular model/controller, then you won't have any security on them.
