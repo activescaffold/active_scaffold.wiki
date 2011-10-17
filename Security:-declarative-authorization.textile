@@ -1,4 +1,4 @@
-Here are some tips on using "declarative_authorization":https://github.com/stffn/declarative_authorization with ActiveScaffold's security model. 
+Here are some tips on using "declarative_authorization":https://github.com/stffn/declarative_authorization with ActiveScaffold's security model. These tips assume you already know how to use declarative_authorization.
 
 h2. Settings
 
