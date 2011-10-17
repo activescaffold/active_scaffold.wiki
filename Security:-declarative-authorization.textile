@@ -35,24 +35,32 @@ h2. Controllers
 Do not use @filter_resource_access@ in your controllers. Instead, implement the @#{action_name}_authorized?@ methods like this:
 
 ```rb
-def create_authorized?
-  permitted_to? :create, :posts
-end
+class PostsController < ApplicationController
+  # filter_resource_access
 
-def show_authorized?(record = nil)
-  permitted_to? :read, :posts
-end
+  active_scaffold :post do |conf|
+  end
 
-def list_authorized?
-  permitted_to? :read, :posts
-end
+  def create_authorized?
+    permitted_to? :create, :posts
+  end
 
-def update_authorized?(record = nil)
-  permitted_to? :update, :posts
-end
+  def show_authorized?(record = nil)
+    permitted_to? :read, :posts
+  end
 
-def delete_authorized?(record = nil)
-  permitted_to? :delete, :posts
+  def list_authorized?
+    permitted_to? :read, :posts
+  end
+
+  def update_authorized?(record = nil)
+    permitted_to? :update, :posts
+  end
+
+  def delete_authorized?(record = nil)
+    permitted_to? :delete, :posts
+  end
+
 end
 ```
 
@@ -61,20 +69,28 @@ h2. Models
 Do not use @using_access_control@ at the top of your models. Instead implement the @authorized_for_#{crud_type}?@ methods like this:
 
 ```rb
-def self.authorized_for :create
-  self.permitted_to? :create
-end
+class Post < ActiveRecord::Base
+  # using_access_control
 
-def authorized_for_read?
-  permitted_to? :read
-end
+  belongs_to :author
+  has_many :comments
 
-def authorized_for_update?
-  permitted_to? :update
-end
+  def self.authorized_for :create
+    self.permitted_to? :create
+  end
 
-def authorized_for_delete?
-  permitted_to? :delete
+  def authorized_for_read?
+    permitted_to? :read
+  end
+
+  def authorized_for_update?
+    permitted_to? :update
+  end
+
+  def authorized_for_delete?
+    permitted_to? :delete
+  end
+
 end
 ```
 
