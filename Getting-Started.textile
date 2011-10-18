@@ -24,13 +24,12 @@ h2. Starting to Configure
 
 Your scaffold should be up and running with default everything right now. Not quite how you want it?
 
-First let's introduce the *global* config block. You probably noticed that the active_scaffolding includes everything in the table. Let's remove a few of these columns with one easy config block. Put this one in your ApplicationController.
+First let's introduce the *global* config block. You probably noticed that the active_scaffolding includes everything in the table. Let's remove a few of these columns with one easy config block. Create an @active_scaffold.rb@ initializer in @config/initializers@. And don't forget to restart your application whenever you make changes to this file.
 
 ```rb
-class ApplicationController < ActionController::Base
-  ActiveScaffold.set_defaults do |config| 
-    config.ignore_columns.add [:created_at, :updated_at, :lock_version]
-  end
+# config/initializers/active_scaffold.rb
+ActiveScaffold.set_defaults do |config| 
+  config.ignore_columns.add [:created_at, :updated_at, :lock_version]
 end
 ```
 
