@@ -1,5 +1,10 @@
 Sometimes you want update a form field after setting a value in another field.  For example, you might have a form with a dropdown to select an author and another dropdown to select a book, and you want the book dropdown to only display books from the chosen author. To do this, you need to render the books dropdown each time an author is chosen.
 
+div(warning corner). This documentation is for v2.4. In v3.0+ the api is at plural like so:
+```rb
+config.columns[:author].update_columns = [:col1, :col2]
+```
+
 ```rb
 class UsersController < ApplicationController
   active_scaffold do |config|
