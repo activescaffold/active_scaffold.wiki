@@ -1,4 +1,0 @@
-Translations for ActiveScaffold
-
-Russian
-[GEM] "https://github.com/korobkov/active_scaffold-russian":https://github.com/korobkov/active_scaffold-russian, "https://rubygems.org/gems/active_scaffold-russian":https://rubygems.org/gems/active_scaffold-russian by "@korobkov":https://github.com/korobkov
