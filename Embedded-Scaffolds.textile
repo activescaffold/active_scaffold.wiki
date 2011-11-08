@@ -143,9 +143,9 @@ end
 
 h3. Restrictions on embedding scaffolds
 
-You can not put the same scaffold more than once on a page, even if the constraints are different. This is because the Dom_IDs for the two scaffolds will be exactly the same.
+You can put the same scaffold more than once on a page, but the constraints or conditions must be different so DOM IDs for the two scaffolds are different.
 
-Don't do this!
+Do it like this:
 ```rhtml
 <div>
   <%= render  :active_scaffold => "admin/comps",
