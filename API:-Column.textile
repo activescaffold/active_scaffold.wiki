@@ -132,7 +132,7 @@ config.columns[:name].options = {:html_options => {:onchange => 'some javascript
 config.columns[:name].options = {:include_blank => 'some text'}
 ```
 
-@:text_editor@ (this requires the tiny_mce plugin)
+@:text_editor@ (this requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1)
 
 @:textarea@ (accepts @:cols@ and @:rows@ in the Column#options hash)
 
