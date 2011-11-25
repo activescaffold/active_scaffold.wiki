@@ -62,6 +62,8 @@ class PostController
 end
 ```
 
+Since version 3, update_authorized? and delete_authorized? has an optional argument, record. Be sure you override them as an optional argument (@record = nil@). If you want to use that argument, remember that record can be nil, because methods will be called with no record too.
+
 h2. Model Methods: Restricting Anything Else
 
 On your model object you may define methods (none of which accept any arguments) in any of four formats, depending on your need for granularity. 
