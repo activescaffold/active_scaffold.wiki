@@ -80,7 +80,7 @@ You may pick:
 
 @:datepicker@ (this requires the "unobtrusive date picker":http://github.com/scambra/unobtrusive_date_picker plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
 
-@:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem, when gem is installed is used for paperclip columns by default)
+@:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem; when gem is installed, it is used for paperclip columns by default)
 
 @:password@ 
 
