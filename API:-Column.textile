@@ -1,6 +1,6 @@
 h2. actions_for_association_links <small><em>global local v2.2</em></small>
 
-A list of actions enabled for singular association columns, removing an action from it, disable showing links to that action in lists. Defaults to @[:new, :edit, :show]@.
+A list of actions enabled for singular association columns. Removing an action from the list disables showing links to that action in lists. Defaults to @[:new, :edit, :show]@.
 
 ```ruby
 # Disable :new globally
