@@ -10,6 +10,7 @@
 * "How do I set configuration options globally so that they affect all controllers?":#faq_10
 * "Rows from some subforms never are saved. Why?":#faq_11
 * "active_scaffold parent model was looking for child's/associated model's overridden field. Why?":#faq_12
+* "'has_many :through' form elements aren't appearing. Why?":faq_13
 
 h3(#faq_1). I’m using ActiveScaffold, but it looks like a regular scaffold (ugly). Why?
 
@@ -133,3 +134,28 @@ When you turn off blank rows, this check is skipped, so all rows added are saved
 h3(#faq_12). active_scaffold parent model was looking for child's/associated model's overridden field or vice-versa. Why?
 
 comment out "helper :all" in your application_controller.rb [application.rb].
+
+
+h3(#faq_13). 'has_many :through' form elements aren't appearing. Why?
+
+Active_scaffold only shows form elements for write-able attributes. By default in Rails, records of 'has_many :through' associations are read-only. To get around this, simply add ':readonly => false' to the association (not the join model association), as shown:
+
+```rb
+class Book < ActiveRecord::Base
+  has_many :authorships
+  has_many :authors, :through => :authorships, :readonly => false
+end
+
+class Authorships < ActiveRecord::Base
+  belongs_to :book
+  belongs_to :author
+end
+
+class Author < ActiveRecord::Base
+  has_many :authorships
+  has_many :books, :through => :authorships, :readonly => false
+end
+```
+
+The 'has_many :through' association should now behave just like an HABTM association.
+
