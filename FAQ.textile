@@ -10,7 +10,7 @@
 * "How do I set configuration options globally so that they affect all controllers?":#faq_10
 * "Rows from some subforms never are saved. Why?":#faq_11
 * "active_scaffold parent model was looking for child's/associated model's overridden field. Why?":#faq_12
-* "'has_many :through' form elements aren't appearing. Why?":faq_13
+* "'has_many :through' form elements aren't appearing. Why?":#faq_13
 
 h3(#faq_1). I’m using ActiveScaffold, but it looks like a regular scaffold (ugly). Why?
 
