@@ -12,6 +12,12 @@ ActiveScaffold defines a number of methods above and beyond the standard RESTful
 map.resources :users, :active_scaffold => true
 </code>
 
+or on Rails 3:
+
+<code>
+resources :users do as_routes end
+</code>
+
 == Examples ==
 We suppose a common "thing" resource.
 
