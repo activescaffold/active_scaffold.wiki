@@ -134,6 +134,19 @@ config.columns[:name].options = {:include_blank => 'some text'}
 
 @:text_editor@ (this requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1)
 
+* The default TinyMCE configuration can be modified via the @:tinymce@ Column#options hash. Any "configuration options":http://www.tinymce.com/wiki.php/Configuration that can be passed via the Javascript @tinyMCE.init({ ... })@ may be passed as options
+```rb
+active_scaffold :product do |conf|
+  conf.columns[:description_html].form_ui = :text_editor
+  conf.columns[:description_html].options = {
+    :tinymce => { 
+      :theme => 'advanced',
+      :editor_css => '/product_editor.css'
+    }
+  }
+end
+```
+
 @:textarea@ (accepts @:cols@ and @:rows@ in the Column#options hash)
 
 @:usa_state@ (accepts @:priority@ in the Column#options hash)
