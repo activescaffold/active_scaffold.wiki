@@ -72,7 +72,7 @@ Values:
 
 h2. security_method
 
-Specifies a method on the controller that determines whether to show this link or not. Note that this does NOT prevent someone from URL hacking.
+Specifies a method on the controller that determines whether to show this link or not. Note that this does NOT prevent someone from URL hacking. Method needs to have record parameter (e.g. :logged_in?( record = nil ) )
 
 Values: a symbol naming the method (e.g. @:logged_in?@)
 
