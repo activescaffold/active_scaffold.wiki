@@ -1,6 +1,6 @@
 ### About
 
-If you use CanCan for authorization, the ActiveScaffold CanCan bridge auto-loads and plugs into ActiveScaffold by chaining your Ability rules in the default ActiveScaffold behavior. (Versions >= 3.0.13)
+If you use CanCan for authorization, the ActiveScaffold CanCan bridge auto-loads and plugs into ActiveScaffold by chaining your Ability rules in the default ActiveScaffold behavior. (Versions AS >= 3.0.13 & CanCan ~> 1.6.7)
 
 ### Features
 
