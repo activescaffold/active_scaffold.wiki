@@ -73,3 +73,18 @@ end
 ```
 
 In this example, when book is changed format is updated, using book format as current value.
+
+If you need to send all the form, because you need do some calculations with other fields for example, set @send_form_on_update_column@ (added in v2.4). Since v3.2 you can set a selector to send only some fields using @options[:send_form_selector]@
+
+```rb
+class UsersController < ApplicationController
+  active_scaffold do |config|
+    config.columns[:author].form_ui = :select
+    config.columns[:author].update_columns = [:book, :editorial]
+    config.columns[:book].form_ui = :select
+    config.columns[:book].update_column = :format
+    config.columns[:book].send_form_on_update_column = true
+    config.columns[:book].options[:send_form_selector] = '[name*=author],[name*=book]'
+  end
+end
+```
