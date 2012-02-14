@@ -1,15 +1,15 @@
 Sometimes you want update a form field after setting a value in another field.  For example, you might have a form with a dropdown to select an author and another dropdown to select a book, and you want the book dropdown to only display books from the chosen author. To do this, you need to render the books dropdown each time an author is chosen.
 
-div(warning corner). This documentation is for v2.4. In v3.0+ the api is at plural like so:
+div(warning corner). This documentation is for v3.0. In v2.4+ the api is at singular like so:
 ```rb
-config.columns[:author].update_columns = [:col1, :col2]
+config.columns[:author].update_column = [:col1, :col2]
 ```
 
 ```rb
 class UsersController < ApplicationController
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
-    config.columns[:author].update_column = :book # enables the "magic"
+    config.columns[:author].update_columns = :book # enables the "magic"
     config.columns[:book].form_ui = :select
   end
 end
@@ -39,7 +39,7 @@ You can set an array of columns to update multiple columns when a column changes
 class UsersController < ApplicationController
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
-    config.columns[:author].update_column = [:book, :editorial]
+    config.columns[:author].update_columns = [:book, :editorial]
     config.columns[:book].form_ui = :select
     config.columns[:book].update_column = :format
   end
@@ -56,9 +56,9 @@ You can define a controller method named @after_render_field@ to change some att
 class UsersController < ApplicationController
   active_scaffold do |config|
     config.columns[:author].form_ui = :select
-    config.columns[:author].update_column = :book
+    config.columns[:author].update_columns = :book
     config.columns[:book].form_ui = :select
-    config.columns[:book].update_column = :format
+    config.columns[:book].update_columns = :format
     config.columns[:format].form_ui = :select
     config.columns[:format].options[:options] = [:a4, :a3]
   end
