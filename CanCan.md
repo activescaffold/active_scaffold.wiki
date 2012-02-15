@@ -23,7 +23,7 @@ Just define your abilities and this bridge will use them automagically, making s
 ActiveScaffold asks CanCan access to the following abilities, grouped in two categories:
 
 1. CRUD Types `:create, :update, :read`
-2. Actions `:list, :show` etc (other rails actions (controller method names)). Note that NOT ALL you actions in the AS-enabled controller are authorized, but only the actions that are injected by AS as per [[AS security documentation|https://github.com/activescaffold/active_scaffold/wiki/Security]]   
+2. Actions `:list, :show` etc (other rails actions (controller method names)). Note that NOT ALL you actions in the AS-enabled controller are authorized, but only the actions that are injected by AS as per [[AS security documentation|https://github.com/activescaffold/active_scaffold/wiki/Security]]. The method `as_action_aliases` injected in the Ability class can be called to alias most AS actions to their CRUD corespondent for example list and row to read etc.  
 :TODO document column granularity [[https://github.com/vhochstein/active_scaffold/issues#issue/122]]
 
 For access to be allowed, CanCan must reply true both to `:crud_type` and `:action` simultaneously.
