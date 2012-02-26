@@ -24,11 +24,6 @@ Then ( per "Sergio's post":http://activescaffold.com/2011/9/15/rails-3-1-support
 //= require active_scaffold
 ```
 
-NOTE: Rails 3.1 can use render_component for embedded scaffolds, but it's not needed and it's untested. You can install vhochstein's gem:
-```sh
-gem install render_component_vho
-```
-
 h2. Your First ActiveScaffold
 
 Use @active_scaffold@ or @active_scaffold_controller@ generators instead of resource or controller generators in rails 3. They will create controllers with active_scaffold enabled, as well as active_scaffold routes:
