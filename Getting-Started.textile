@@ -20,7 +20,6 @@ Then ( per "Sergio's post":http://activescaffold.com/2011/9/15/rails-3-1-support
 ```
 
 ```js
-/* in Rails.root/app/assets/stylesheets */
 // in Rails.root/app/assets/stylesheets/application.js
 //= require active_scaffold
 ```
