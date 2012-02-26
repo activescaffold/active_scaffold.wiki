@@ -20,7 +20,7 @@ Finally:
 
   Make sure your pull branches have been rebase'd against activescaffold/master recently.
 
-Once you've done that, send us a pull request through GitHub. And if you happen to know that your patch fixes a ticket in the "Google Code Issues Tracker":http://code.google.com/p/activescaffold/issues/list, please include the number.
+Once you've done that, send us a pull request through GitHub. And if you happen to know that your patch fixes a ticket in the "issue tracker":https://github.com/activescaffold/active_scaffold/issues?sort=created&direction=desc&state=open or the "old issue tracker":http://code.google.com/p/activescaffold/issues/list, please include the number.
 
 h2. Waiting :-)
 
