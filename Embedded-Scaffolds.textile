@@ -188,7 +188,9 @@ The embeded scaffold in the view:
            :label => as_('order_notes_controller_label') %>
 ```
 
-NOTE: Rails 3.1 can use render_component for embedded scaffolds, but it's not needed and it's untested. You can install vhochstein's gem:
+h3. Notes
+
+Rails 3.1 can use render_component for embedded scaffolds, but it's not needed and it's untested. You can install vhochstein's gem:
 ```sh
 gem install render_component_vho
 ```
