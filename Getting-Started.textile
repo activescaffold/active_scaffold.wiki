@@ -31,11 +31,13 @@ gem install render_component_vho
 
 h2. Your First ActiveScaffold
 
-Use active_scaffold or active_scaffold_controller generators instead of resource or controller generators in rails 3. They will create controllers with active_scaffold enabled, and active_scaffold routes:
+Use `active_scaffold` or `active_scaffold_controller` generators instead of resource or controller generators in rails 3. They will create controllers with active_scaffold enabled, as well as active_scaffold routes:
 
-rails g active_scaffold Model attr1:type attr2:type ...
+```sh
+rails g active_scaffold Model attr1:type attr2:type
+```
 
-That’s it! Your first ActiveScaffold is up and running. But if you crave more, read on!
+That’s it! Your first ActiveScaffold is up and running.
 
 h2. Starting to Configure
 
