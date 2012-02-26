@@ -6,15 +6,24 @@ Use the gem
 ```sh
 gem install active_scaffold
 ```
+
 Add it to your Gemfile of course:
-```sh
+```ruby
 gem 'active_scaffold'
 ```
-Then, per "Sergio's post":http://activescaffold.com/2011/9/15/rails-3-1-support you need to add
-```sh
-= require active_scaffold
+
+Then ( per "Sergio's post":http://activescaffold.com/2011/9/15/rails-3-1-support ) you need to add active_scaffold to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files:
+
+```css
+/* in Rails.root/app/assets/stylesheets/application.css */
+*= require active_scaffold
 ```
-to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files: app/assets/javascripts/application.js and app/assets/stylesheets/application.css (the former with // in front and the latter with * in front).
+
+```js
+/* in Rails.root/app/assets/stylesheets */
+// in Rails.root/app/assets/stylesheets/application.js
+//= require active_scaffold
+```
 
 NOTE: Rails 3.1 can use render_component for embedded scaffolds, but it's not needed and it's untested. You can install vhochstein's gem:
 ```sh
