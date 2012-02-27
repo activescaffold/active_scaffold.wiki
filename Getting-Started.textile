@@ -12,7 +12,7 @@ Add it to your Gemfile of course:
 gem 'active_scaffold'
 ```
 
-Then ( per "Sergio's post":http://activescaffold.com/2011/9/15/rails-3-1-support ) you need to add active_scaffold to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files:
+Then you need to add active_scaffold to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files:
 
 in @Rails.root/app/assets/stylesheets/application.css@
 ```css
