@@ -14,13 +14,13 @@ gem 'active_scaffold'
 
 Then ( per "Sergio's post":http://activescaffold.com/2011/9/15/rails-3-1-support ) you need to add active_scaffold to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files:
 
+in Rails.root/app/assets/stylesheets/application.css
 ```css
-/* in Rails.root/app/assets/stylesheets/application.css */
 *= require active_scaffold
 ```
 
+in Rails.root/app/assets/javascripts/application.js
 ```js
-// in Rails.root/app/assets/stylesheets/application.js
 //= require active_scaffold
 ```
 
