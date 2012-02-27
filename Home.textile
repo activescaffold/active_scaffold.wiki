@@ -7,7 +7,6 @@ For now, please continue to:
 * ActiveScaffold [[API]] with Introduction 
 * [[FAQ]]
 * Contributing code to ActiveScaffold with [[Pull Requests]]
-* [[The Complete N00b's Guide to Active Scaffold]]
 
 h2. Advanced Topics
 
