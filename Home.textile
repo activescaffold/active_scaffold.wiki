@@ -4,7 +4,7 @@ For now, please continue to:
 
 * [[Getting Started]] with ActiveScaffold
 * [[How to Approach Active Scaffold (Use Cases and Benefits)]] 
-* ActiveScaffold **[[API Documentation with Introduction ]]**
+* ActiveScaffold **[[API Documentation with Introduction|API]]**
 * [[FAQ]]
 * Contributing code to ActiveScaffold with [[Pull Requests]]
 
