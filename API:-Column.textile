@@ -292,6 +292,10 @@ Lets you define either the SQL used for sorting (defaults to the field name) or 
 # To sort by an SQL expression
 columns[:name].sort_by :sql => 'concat(first_name, last_name)'
 
+# To sort by multiple DB columns, more efficient than SQL expression becuase it can use indexes
+# _(only since 3.2)_
+columns[:name].sort_by :sql => ['first_name', 'last_name']
+
 # to sort by a Ruby method (notice this is a method on the model you are scaffolding against):
 columns[:name].sort_by :method => 'full_name'
 
