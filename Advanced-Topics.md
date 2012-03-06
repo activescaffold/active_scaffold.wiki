@@ -10,3 +10,4 @@
 * [[Custom respond_to]]: overriding controller responses
 * [[Embedded Scaffolds]]
 * [[Bridges]] active scaffold integration with other rails plugins
+* [[Look and Feel Customization]]
