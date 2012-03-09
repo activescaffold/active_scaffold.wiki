@@ -80,6 +80,8 @@ The label of the list. Appears in the table heading.
 
 h2. list_row_class <small><em>helper method, v1.1+</em></small>
 
+bq. Since version `3.2.1`, this helper is defined per-model using the format `<model_name>_list_row_class`, for example `user_list_row_class`
+
 If you need to customize the CSS class of a <tr> or a <td> tag based on some attribute of the record, then you should define a method in your helper file named @list_row_class@. This method should return a CSS class. You can then use the custom CSS class, combined with the built-in classes of the columns, to add styles as desired.
 
 Example:
