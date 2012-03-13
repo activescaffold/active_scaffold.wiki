@@ -58,6 +58,18 @@ h2. count_includes <small><em>local</em></small>
 
 Overrides default includes used for count sql query. Use to speed up query to count records when you need many includes to list records.
 
+h2. custom_finder_options <small><em>controller method</em></small>
+
+If you want to add custom options, e.g. grouping or sorting to the find(:all) used by List, then define this method. It may return hash with symbol keys, such as @:order@ (or @:reorder@), @:group@, @:having@, etc. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
+
+Example:
+
+```rb
+def custom_finder_options
+  {:order => "some_field = #{some_magic_value} DESC, another_field ASC NULLS LAST"}
+end
+```
+
 h2. empty_field_text <small><em>global local</em></small>
 
 Defines what appears when a field is empty. This can be important for columns with links - without some empty field text the link would have no clickable area. Defaults to a single hyphen.
@@ -145,6 +157,17 @@ config.list.sorting = [{ :title => :desc}, {:subtitle => :asc}]
 config.list.sorting = { :title => :desc }
 config.list.sorting.add :subtitle, :asc
 ```
+
+If you need more complicated sorting, try to use @custom_finder_options@ controller method, e.g:
+
+```rb
+protected
+
+  def custom_finder_options
+    {:order => "some_field = #{some_magic_value} DESC, another_field ASC NULLS LAST"}
+  end
+```
+
 
 h2. Modifying how the data outputs
 
