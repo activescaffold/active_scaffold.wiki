@@ -134,6 +134,8 @@ Examples:
 config.frontend = :shiny_new_frontend
 ```
 
+**Note:** Not working in current version. Only up to 2.3.8. 
+
 h2. ignore_columns <small><em>global</em></small>
 
 If your database schema has special fields that should just be ignored by ActiveScaffold, you can define a global blacklist here. <strong>This is meant to be used on the ApplicationController</strong>. If you want to exclude columns in some specific scaffold, use the @config.#{action}.columns.exclude@ method.
