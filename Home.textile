@@ -1,6 +1,4 @@
-The online ActiveScaffold documentation is moving to Github! Please help clean up anything that didn't survive the initial migration, and after a period of transition we'll reroute some of the activescaffold.com doc pages to this wiki.
-
-For now, please continue to:
+This is the official ActiveScaffold documentation. This is intended for new users to advanced developers, so if you're new, you might want to look the first two sections plus FAQ. Once you have your basic app running nice and want to make use of the special features of Active Scaffold, you can dig deeper through the [[API]] and [[Advanced Topics]]. 
 
 * [[Getting Started with ActiveScaffold|Getting Started]]
 * [[How to Approach Active Scaffold (Use Cases and Benefits)]] 
@@ -14,6 +12,7 @@ h2. Pending pages
 This pages needs to be written:
 
 * [[has_many :through]]
+* [[Plugins]]: There are many gems around which are plug&play with Active Scaffold.
 
 h2. On other langauges
 
