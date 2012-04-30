@@ -132,6 +132,8 @@ config.columns[:name].options = {:html_options => {:onchange => 'some javascript
 config.columns[:name].options = {:include_blank => 'some text'}
 ```
 
+@:radio@ You can define options the same way as @:select@
+
 @:text_editor@ (this requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1)
 
 * The default TinyMCE configuration can be modified via the @:tinymce@ Column#options hash. Any "configuration options":http://www.tinymce.com/wiki.php/Configuration that can be passed via the Javascript @tinyMCE.init({ ... })@ may be passed as options
