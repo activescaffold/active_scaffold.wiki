@@ -6,28 +6,7 @@ This is the official ActiveScaffold documentation. This is intended for new user
 * [[Frequently asked questions|FAQ]]
 * [[Advanced Topics]]
 * [[Contributing code to ActiveScaffold with Pull Requests|Pull Requests]]
-
-h2. Integration
-
-ActiveScaffold by itself comes alone so you decide what to use or how to integrate into your solution, allowing to be flexible and avoid dependency problems. Following that approach, there are many gems you can install and ActiveScaffold will integrate them very well out of the box. Note that some of them need some config. So read on: 
-
-h3. Data handling
-
-* [[active scaffold export|https://github.com/naaano/active_scaffold_export]] Export to CSV plugin 
-* [[paperclip]] Images & files support
-* [[active scaffold batch | https://github.com/vhochstein/active_scaffold_batch]] (please confirm version compatibility) Mass data handling
-
-h3. User Interface
-
-* [[Record Select|https://github.com/scambra/recordselect ]] Fancy select box alternative, with ajax autocomplete. Very suitable for long datasets
-* [[active scaffold sortable|https://github.com/activescaffold/active_scaffold_sortable]]
-* [[tiny mce|https://github.com/spohlenz/tinymce-rails]] Text Editor
-
-h3. User & role management
-
-* [[CanCan | https://github.com/ryanb/cancan]] 
-* [[CanTango | https://github.com/kristianmandrup/cantango]]
-* [[Devise| https://github.com/plataformatec/devise]] 
+* [[Integrating with other gems or plugins|Integration]]
 
 h2. Pending pages
 
