@@ -22,6 +22,7 @@ h2. Configuration (Settings)
 * [[API: Column]]
 * [[Describing Records: to_label]]
 * [[RESTful Scaffolding]]
+* [[JS Config]]
 
 h3. Deprecated
 
