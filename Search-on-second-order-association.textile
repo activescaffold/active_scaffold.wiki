@@ -25,18 +25,23 @@ class Task < ActiveRecord::Base
 ```
 
 Add the required "magic" to 'tasks' controller:
+# Add 'employee' to the columns, and exclude it so you don't want it in other actions.
 # Add 'employee' to the search fields.
 # Set the table/column or SQL for the 'employee' search.
 # Set an include in 'job' field.
 
 ```rb
 class TasksController < ApplicationController
-  [...]
-  config.search.columns << :employee
-  config.columns[:employee].search_sql = "employees.name"
-  config.columns[:employee].includes = {:job => :employee}
-  config.columns[:employee].search_ui = :string  # optional
-  config.columns[:employee].options[:string_comparators] = true  # optional
+  active_scaffold do |config|
+    config.columns << :employee
+    config.columns.exclude :employee
+    [...]
+    config.search.columns << :employee
+    config.columns[:employee].search_sql = "employees.name"
+    config.columns[:employee].includes = {:job => :employee}
+    config.columns[:employee].search_ui = :string  # optional
+    config.columns[:employee].options[:string_comparators] = true  # optional
+  end
 end
 ```
 
