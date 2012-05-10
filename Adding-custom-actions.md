@@ -1,5 +1,38 @@
 When you add custom actions to a controller which uses ActiveScaffold, probably you will want to keep look and feel. Also, you have to follow some conventions so your action behaves as default actions, and ActiveScaffold provides some methods to DRY your code.
 
+## Refresh list action
+
+One of the easiest actions you can add, is an action which refreshes the list. It could be an action which changes some filtering, for example.
+
+Action links will be rendered inline by default, but you must remember to set :position to false, because your action won't return html code. You can use `:index` action setting a label and some params. You can set some conditions in conditions from collection when some params are present, or maybe you can set some columns in the params and conditions will be added automatically.
+
+```ruby
+  class InvoicesController < ApplicationController
+    active_scaffold do |config|
+      config.action_links.add :index, :label => 'Show paid', :params => {:paid => true}, :position => nil
+      # it will fiter records with paid set to true
+      [more configuration]
+    end
+  end
+```
+
+Another way is using a custom action and calling list method after doing your processing. List method will load records for last page you visited, obeying your last search if it's enabled.
+
+```ruby
+  class InvoicesController < ApplicationController
+    active_scaffold do |config|
+      config.action_links.add :custom, :position => nil
+      # it will fiter records with paid set to true
+      [more configuration]
+    end
+
+    def custom
+      flash[:info] = 'custom method called'
+      list
+    end
+  end
+```
+
 ## Process and refresh action
 
 It could be an action which acts over some marked records, or a record action. It's like delete action, which doesn't display a form and then do some processing. For a collection action it will refresh the list, for a member action it will refresh row and messages, and calculations if are used.
@@ -32,12 +65,12 @@ Don't forget to set sucessful to true if all goes right.
   end
 ```
 
-If you want to process each record in last visited page you can use `each_record_in_page` iterator. If you want to process all records, obeying search and custom conditions (conditions from params, conditions_from_collection, constraints and so on) you can use `each_record_in_scope` iterator.
+If you want to process each record in last visited page you can use `each_record_in_page` iterator. If you want to process all records, obeying search and custom conditions (conditions from params, conditions_from_collection, constraints and so on) you can use `each_record_in_scope` iterator. We will use a collection action in these cases.
 
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :paid, :method => :put, :position => nil
+      config.action_links.add :paid, :collection => true, :method => :put, :position => nil
       [more configuration]
     end
 
