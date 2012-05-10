@@ -49,7 +49,7 @@ Don't forget to set sucessful to true if all goes right.
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :paid, :member => true, :crud_type => :update, :method => :put, :position => nil
+      config.action_links.add :paid, :type => :member, :crud_type => :update, :method => :put, :position => nil
       [more configuration]
     end
 
@@ -70,7 +70,7 @@ If you want to process each record in last visited page you can use `each_record
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :paid, :collection => true, :method => :put, :position => nil
+      config.action_links.add :paid, :type => :collection, :method => :put, :position => nil
       [more configuration]
     end
 
@@ -81,4 +81,34 @@ If you want to process each record in last visited page you can use `each_record
       end
     end
   end
+```
+
+## Form actions
+
+These are actions which displays a form and later process the form, like create or update. You must add two actions: one to display the form and another to process the from (like new and create actions). For displaying form action you can use the `_base_form` partial, and for processing form action you can use process_action_link_action again:
+
+```ruby
+  class InvoicesController < ApplicationController
+    active_scaffold do |config|
+      config.action_links.add :email, :type => :member, :position => :after
+      [more configuration]
+    end
+
+    def email
+      @record = find_if_allowed(params[:id], :read)
+      respond_to_action(:email)
+    end
+
+    def send_email
+      process_action_link_action do |record|
+        self.successful = CustomerMailer.invoice(record).deliver
+      end
+    end
+    protected
+    def email_respond_to_js
+      render :partial => 'email'
+    end
+  end
+
+  # email
 ```
