@@ -110,5 +110,27 @@ These are actions which displays a form and later process the form, like create 
     end
   end
 
-  # email
+  # email.html.erb
+  <div class="active-scaffold">
+    <div class="email-view <%= "#{id_from_controller params[:controller]}-view" %> view">
+      <%= render :partial => '_email' -%>
+    </div>
+  </div>
+
+  # _email.html.erb
+  <%= render :partial => "base_form", :locals => {:form_action => :send_email,
+                                                :body_partial => 'email_form',
+                                                :headline => ""} %>
+  
 ```
+
+`form_action` is the action to send the form and is used to generate the id attributes, `headline` is the title to display, and `body_partial` is the partial with your form content. It will pass :form_action and :columns to `body_partial`, and by default it will use `form` partial if you don't set, although it only works for actions which have active_scaffold configuration.
+
+`base_form` partial accepts some more options, but they are optional:
+* `xhr` defaults to `request.xhr?` in order to use a form or remote form.
+* `submit_text` defaults to `form_action`.
+* `cancel_link` is true by default, you can remove cancel link setting it to false.
+* `method` defaults to :post, you can set it to CRUD method if you want.
+* `multipart` defaults to nil.
+* `columns` defaults to nil.
+* `url_options` defaults to `url_for(:action => form_action)`.
