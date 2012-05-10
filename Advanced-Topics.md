@@ -9,7 +9,6 @@
 * [[Search on second order association]]
 * [[Custom respond_to]]: overriding controller responses
 * [[Embedded Scaffolds]]
-* [[Bridges]] active scaffold integration with other rails plugins
 * [[Look and Feel Customization]]
 * [[Default values]]: How to set default values for new records in forms or even add logic 
 * [[Adding Custom Actions]]: Bits from ActiveScaffold which you can use to add custom actions
