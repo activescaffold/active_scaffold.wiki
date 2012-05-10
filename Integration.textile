@@ -19,6 +19,6 @@ h2. User Interface
 
 h2. User & role management
 
-* [[CanCan | https://github.com/ryanb/cancan]] 
+* [[CanCan]] 
 * [[CanTango | https://github.com/kristianmandrup/cantango]]
 * [[Devise| https://github.com/plataformatec/devise]] 
