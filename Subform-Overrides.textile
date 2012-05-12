@@ -10,8 +10,8 @@ h2. Subform Helper Override
 
 The following differences exist between overriding the form interface helper for a subform column that for a normal form column:
 
-# You must include the helper of the subform in the parent controller with @helper :associated_model@. If you have @helper :all@ in ApplicationController you don't need it. Or you can define the form overrides in UserHelper instead of including the helper in UsersController.
-# You must use the @options@ parameter to set the NAME and ID form parameters, otherwise ActiveScaffold will not be able to save the data from your overridden column correctly.
+# If you add @clear_helpers@ to your ApplicationController, so you don't use all helpers in all controllers, you must include the helper of the subform in the parent controller with @helper :associated_model@. Or you can define the form overrides in UserHelper instead of including the helper in UsersController.
+# You must use the @options@ parameter to set the NAME and ID form parameters, otherwise ActiveScaffold will not be able to save the data from your overridden column correctly. Although it's recommended for normal forms too.
 
 Below is an example of overriding the @state_id@ column in the ContactInformation subform that is called via the User controller. In this case we want to display a list of names of States, instead of their IDs.
 
