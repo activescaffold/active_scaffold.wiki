@@ -6,9 +6,9 @@ These overrides are currently used by Create and Update.
 
 h2. Helper Override
 
-The helper override is only responsible for display the input element (or whatever else you want). It should be named @#{class_name}_#{column_name}_form_column@. If you want the post to be handled by ActiveScaffold, you need to use the params[:record] namespace. With the helper override this is taken care of if you use the second argument, the @options@ hash. See the example below for more details.
+The helper override is only responsible for display the input element (or whatever else you want). It should be named @#{class_name}_#{column_name}_form_column@ or @#{column_name}_form_column@. If you want the post to be handled by ActiveScaffold, you need to use the params[:record] namespace. With the helper override this is taken care of if you use the second argument, the @options@ hash. See the example below for more details. Later name will override columns from all models (unless you use @clear_helpers@ method in @ApplicationController@) or if you put it in @ApplicationHelper@.
 
-p(warning corner). In v2.3 and previous versions format was @#{column_name}_form_column@.
+p(warning corner). In v2.3 and previous versions format was only @#{column_name}_form_column@.
 
 Note that with even with subforms, helper overrides only apply to the _current_ controller.
 
