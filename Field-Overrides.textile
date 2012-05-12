@@ -1,8 +1,8 @@
-If you want to customize the presentation of a column, you can define a specially named method in your helper file. The format is @#{class_name}_#{column_name}_column@. So, for example, to customize the @:username@ column displayed on your @UsersController@, you would add a @user_username_column@ method to your @UsersHelper@ file.
+If you want to customize the presentation of a column, you can define a specially named method in your helper file. The format is @#{class_name}_#{column_name}_column@ or @#{column_name}_column@. So, for example, to customize the @:username@ column displayed on your @UsersController@, you would add a @user_username_column@ method to your @UsersHelper@ file. If you want to override username columns in all models, add a @username_column@ method to your @ApplicationHelper@ file.
 
-p(warning corner). In v2.3 and previous versions format was @#{column_name}_column@, so method was named @username_column@.
+p(warning corner). In v2.3 and previous versions format was only @#{column_name}_column@, so method was named @username_column@.
 
-This override method accepts one argument: the entire record object. It is your responsibility to retrieve the interesting value from the record and to clean the value with @h()@.
+This override method accepts one argument: the entire record object. It is your responsibility to retrieve the interesting value from the record.
 
 This override method is used by List and Show.
 
@@ -28,6 +28,48 @@ module UsersHelper
   # creates a popup link to the associated division (belongs_to association)
   def user_division_column(record)
     link_to(h(record.division.name), :action => :show, :controller => 'divisions', :id => record.division.id)
+  end
+end
+```
+
+h2. Adding html attributes for cells
+
+Cells in records table already has a class attribute, and you can add more classes with [[column|API: Column]]#css_class. If you want to add other html attributes, such as title attribute, you have to define a method in your helper named @#{class_name}_#{column_name}_column_attributes@ or @#{column_name}_column_attributes@. This method accepts one argument: the entire record object, and must return a hash with html attributes, as used in rails helpers.
+
+```ruby
+module UsersHelper
+  def user_roles_column_attributes(record)
+    {:title => "Click to edit roles"}
+  end
+end
+```
+
+Also you can override column_attributes method, which gets two arguments: column object and record object.
+
+```ruby
+module UsersHelper
+  def column_attributes(column, record)
+    if column == :roles
+      {:title => "Click to edit roles"}
+    else
+      {:title => column.label}
+    end
+  end
+end
+```
+
+And you can override column_attributes method in your @ApplicationHelper@ file to provide some defaults, or to disable the feature, avoiding some respond_to? calls
+
+```ruby
+module ApplicationHelper
+  # set some default attributes and merge them with specific attributes for the column
+  def column_attributes(column, record)
+    {:title => "#{record.to_label} - #{column.label}"}.merge(super)
+  end
+
+  # disable column attributes, avoiding respond_to? methods
+  def column_attributes(column, record)
+    {}
   end
 end
 ```
