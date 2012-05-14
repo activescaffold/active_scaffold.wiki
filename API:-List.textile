@@ -176,6 +176,13 @@ protected
   end
 ```
 
+h2. wrap_tag <small><em>global local v3.2.8</em></small>
+
+Set a tag name to get table cells content wrapped in that tag. It allows you for more css styling, for example a background color which doesn't fill all cell. It won't wrap inplace editable columns or columns with link, it's not needed to style them.
+
+```ruby
+config.list.sorting = :span
+```
 
 h2. Modifying how the data outputs
 
