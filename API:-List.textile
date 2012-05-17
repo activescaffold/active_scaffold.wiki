@@ -74,7 +74,11 @@ h2. empty_field_text <small><em>global local</em></small>
 
 Defines what appears when a field is empty. This can be important for columns with links - without some empty field text the link would have no clickable area. Defaults to a single hyphen.
 
-h2. formats 
+h2. filtered_message <small><em>local</em></small>
+
+You can set the message displayed when you do a search. Default value is @:filtered@.
+
+h2. formats <small><em>local</em></small>
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the list action you can do it here.  The format is then added to the default formats.
 
@@ -85,6 +89,10 @@ config.list.formats << :pdf
 # or
 config.list.formats = [:pdf]
 ```
+
+h2. hide_nested_column <small><em>local</em></small>
+
+ActiveScaffold doesn't display parent column in nested scaffolds. Enable this property so parent column will be displayed when you open a nested scaffold.
 
 h2. label <small><em>local</em></small>
 
@@ -118,6 +126,20 @@ h2. mark_records <small><em>global local v2.4+</em></small>
 
 Enable mark records in list. It will add a checkbox at each row to select the record. Selected records will be stored in the session and you can get currently selected records with the controller method @marked_records@. You can select records from different pages of a list.
 
+h2. nested_auto_open <small><em>local</em></small>
+
+Auto open a nested scaffolds when there are few records in the list. You have to set a hash, using the nested link as a key and the maximum records number to be in list so nested scaffold is open.
+
+```ruby
+config.list.nested_auto_open = {:players => 1}
+```
+
+Players scaffold will be open automatically when there is only one record in the list, for example after a search.
+
+h2. no_entries_message <small><em>local</em></small>
+
+You can set the message displayed when no items can be found. Default value is @:no_entries@.
+
 h2. page_links_inner_window <small><em>global local v2.3+</em></small>
 
 How many page links around current page to show. Default is 2, so a list with 10 pages showing page 5 will show:
@@ -143,6 +165,14 @@ What kind of pagination to use:
 h2. per_page <small><em>global local</em></small>
 
 How many records to show on each page. Set to something ridiculously high to effectively disable pagination. Default is 15.
+
+h2. reset_link <small><em>global local</em></small>
+
+You can modify the link displayed to reset a search. It's a readonly property, but you can change link properties as explained in [[API: Action Link]]
+
+h2. show_search_reset <small><em>local</em></small>
+
+If you don't want ActiveScaffold displays a link to reset search, you can remove disabling this property.
 
 h2. sorting <small><em>local</em></small>
 
