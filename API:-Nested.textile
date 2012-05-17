@@ -16,7 +16,7 @@ config.actions.exclude :nested
 
 h2. add_link <small><em>local</em></small>
 
-Lets you add an Action Link configured to open a set of nested scaffolds for the given associations. You should specify association names as they are found in the config.columns collection, not model names or table names.
+Lets you add an Action Link configured to open a nested scaffold for the given association. You should specify association name as they are found in the config.columns collection, not model names or table names.
 
 Example: 
 Create an action link to open all "contacts" for a row
@@ -41,7 +41,7 @@ end
 # app/controllers/companies_controller.rb
 class CompaniesController < ApplicationController
   active_scaffold :companies do |config|
-    config.nested.add_link("Company's contacts", [:contacts])
+    config.nested.add_link(:contacts)
   end
 end
 ```
@@ -49,22 +49,50 @@ end
 [[/images/nested_example_1.jpg]]
 <small>Figure 1.0: A nested scaffold for the above example</small>
 
-
-You can also open many nested scaffolds at a time with one link:
-
-```rb
-config.nested.add_link("Show contacts/projects", [:contacts, :projects])
-# Assuming Company has_many :contacts and has_many :projects
-# Also, assuming that ProjectsController exists and is an active_scaffold for :projects
-```
-
 You can also set options for link as last parameter. Type, security_method, position and parameters are fixed and can't be overriden.
 
 ```rb
-config.nested.add_link("Company's contacts", [:contacts], :page => true)
+config.nested.add_link(:contacts, :label => "Company's contacts", :page => true)
 ```
 
-h2. formats 
+h2. add_scoped_link <small><em>local</em></small>
+
+Lets you add an Action Link configured to open a nested scaffold for the given scope, for example to open a nested scaffold with children scope from Ancestry gem.
+
+Example: 
+Create an action link to open all "contacts" for a row
+
+```rb
+# app/models/menu.rb
+class Menu < ActiveRecord::Base
+   has_ancestry
+end
+
+# app/controller/menus_controller.rb
+class MenusController < ApplicationController
+  active_scaffold :menu do |conf|
+    conf.nested.add_scoped_link(:children)  #nested link to children
+  end
+
+  protected 
+
+  # If nested let active_scaffold manage everything
+  # if not just show all root nodes
+  def beginning_of_chain 
+    nested? ? super : active_scaffold_config.model.roots 
+  end 
+
+  # Assign parent node to just created node
+  def after_create_save(record) 
+    if (nested? && nested.scope) 
+      parent = nested_parent_record(:read) 
+      record.send("#{nested.scope}").send(:<<, parent) unless parent.nil? 
+    end
+  end 
+end
+```
+
+h2. formats <small><em>local</em></small>
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for nested associations you can do it here.  The format is then added to the default formats.
 
