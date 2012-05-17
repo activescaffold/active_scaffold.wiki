@@ -2,6 +2,10 @@ h2. action_after_create <small><em>global local v2.3+</em></small>
 
 An action which should be displayed after create a record. If nil, then after a successful create update form will be closed or redirected to index. Default is nil.
 
+h2. action_group <small><em>global local</em></small>
+
+Set this property so link is included in a group of links.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the Create action. The columns themselves are not editable here - only their presence in the Create form. Note that the form automatically excludes @:created_on@, @:created_at@, @:updated_on@, and @:updated_at@.
@@ -57,6 +61,14 @@ A flag for whether the form should be multipart or not. This is typically used t
 h2. persistent <small><em>global local</em></small>
 
 A flag for whether the create form should be persistent or not. If persistent, then after a successful create it will stay open. Default is false.
+
+h2. refresh_list <small><em>global local</em></small>
+
+Enable this property to refresh list after successful creation when form is sent with AJAX.
+
+h2. show_unauthorized_columns <small><em>global local</em></small>
+
+ActiveScaffold doesn't display unauthorized columns in forms. Enabling this property they will be displayed.
 
 h2. before_create_save [controller method]
 
