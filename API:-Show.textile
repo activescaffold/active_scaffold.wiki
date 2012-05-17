@@ -1,3 +1,7 @@
+h2. action_group <small><em>global local</em></small>
+
+Set this property so link is included in a group of links.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used in the Show view. The columns themselves are not editable here - only their presence in the Show view.
