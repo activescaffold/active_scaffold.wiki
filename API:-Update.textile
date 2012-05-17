@@ -1,3 +1,7 @@
+h2. action_group <small><em>global local</em></small>
+
+Set this property so link is included in a group of links.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the Update action. The columns themselves are not editable here - only their presence in the Update form. Note that the form automatically excludes @:created_on@, @:created_at@, @:updated_on@, and @:updated_at@.
@@ -27,6 +31,10 @@ config.update.formats << :pdf
 config.update.formats = [:pdf]
 ```
 
+h2. hide_nested_column <small><em>local</em></small>
+
+ActiveScaffold doesn't display nested column in forms. Enable this property so when you edit a record from a nested scaffold parent column will be displayed.
+
 h2. label <small><em>local</em></small>
 
 The heading used for the Create action interface. Normally this heading is based on the core's label.
@@ -52,6 +60,14 @@ A flag for whether nested links should be shown at page top or not. Only they wi
 h2. persistent <small><em>global local 2.4+</em></small>
 
 A flag for whether the update form should be persistent or not. If persistent, then after a successful update it will stay open. Default is false.
+
+h2. refresh_list <small><em>global local</em></small>
+
+Enable this property to refresh list after successful update when form is sent with AJAX.
+
+h2. show_unauthorized_columns <small><em>global local</em></small>
+
+ActiveScaffold doesn't display unauthorized columns in forms. Enabling this property they will be displayed.
 
 h2. before_update_save [controller method]
 
