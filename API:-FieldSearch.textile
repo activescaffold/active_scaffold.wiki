@@ -1,11 +1,19 @@
 The FieldSearch action is an advanced search. Provides a UI to allow specification of a value and operator for each searchable field.  Text fields can be search using operators such as "Begins With", "Ends With", "Contains", "=", ">=", etc.
 
+h2. action_group <small><em>global local</em></small>
+
+Set this property so link is included in a group of links.
+
 h2. columns <small><em>local</em></small>
 
 The set of searchable columns. This list defaults to the textual database fields.
 ```rb
 config.field_search.columns = :user_type, :widget_id, :name, :owner, :status
 ```
+
+h2. default_params <small><em>local</em></small>
+
+Set the default params for some fields.
 
 h2. formats 
 
@@ -23,13 +31,41 @@ h2. full_text_search <small><em>global local until v2.2</em></small>
 
 A flag for whether the search should do full-text searching in the database (LIKE %?%) or assume that search tokens will match the beginning (LIKE ?%). Default is :true.
 
+p(warning corner). Since v2.3 is replaced with text_search
+
+h2. human_conditions <small><em>local</em></small>
+
+Enable it to display a message with humanized search conditions instead of default filtered message.
+
 h2. link <small><em>global local</em></small>
 
 The action link used to tie the Search box to the List table. See [[API: Action Link]] for the options on this setting.
 
+h2. optional_columns <small><em>local</em></small>
+
+Put some columns rarely used in a hidden group.
+
+h2. text_search <small><em>global local v2.3+</em></small>
+
+A flag for how the search should do full-text searching in the database:
+
+* :full (LIKE %%?%%)
+* :start (LIKE ?%)
+* :end (LIKE %?)
+* false (LIKE ?)
+
+Default is @:full@.
+
+When a drop down (select) is used, the "false" option will use LIKE with no wild cards, which is fast!
+```rb
+config.field_search.text_search = false
+```
+
+h1. [[API: Column|Column]] related methods
+
 h2. search_ui <small><em>local</em></small>
 
-To customize the search form columns use search_ui similar to form_ui. Note that we can't use a :checkbox search_ui because it's not posible to determine wheater to search for that field or not (:checkbox will silently render a :select)
+To customize the search form columns use search_ui similar to form_ui. Note that we can't use a :checkbox search_ui because it's not posible to determine wheater to search for that field or not (:checkbox will silently render a :boolean search_ui, which is displayed as a select)
 
 Examples:
 
@@ -48,20 +84,4 @@ module UsersHelper
 		select :record, :user_type, options_for_select(User.user_types), {:include_blank => as_(:_select_)}, input_name
 	end
 end
-```
-
-h2. text_search <small><em>global local v2.3+</em></small>
-
-A flag for how the search should do full-text searching in the database:
-
-* :full (LIKE %%?%%)
-* :start (LIKE ?%)
-* :end (LIKE %?)
-* false (LIKE ?)
-
-Default is @:full@.
-
-When a drop down (select) is used, the "false" option will use LIKE with no wild cards, which is fast!
-```rb
-config.field_search.text_search = false
 ```
