@@ -136,6 +136,14 @@ config.frontend = :shiny_new_frontend
 
 **Note:** Not working in current version. Only up to 2.3.8. 
 
+h2. highlight_messages <small><em>global local v3.2.12</em></small>
+
+Set this option to highlight some words of the flash messages. It will use highlight rails helper, so you can set phrases as keys (a string or array of strings to highlight) and format strings as values. Look at highlight rails API for more info about this method.
+
+```rb
+config.highlight_messages = {'created' => '<em>\\1</em>'}
+```
+
 h2. ignore_columns <small><em>global</em></small>
 
 If your database schema has special fields that should just be ignored by ActiveScaffold, you can define a global blacklist here. <strong>This is meant to be used on the ApplicationController</strong>. If you want to exclude columns in some specific scaffold, use the @config.#{action}.columns.exclude@ method.
@@ -168,6 +176,10 @@ config.sti_children = [:subclass1, :subclass2]
 h2. sti_create_links <small><em>global local v2.3</em></small>
 
 It's only used when sti_children is used. Enabling it, create link will be changed with multiple create links for each subclass from sti_children. Also type column will be hidden in create and update forms.
+
+h2. timestamped_messages <small><em>global local v3.2.12</em></small>
+
+Prefix flash messages with current timestamp. You can set true and :short format will be used, or set the format to display, either a string format or a I18n format key.
 
 h2. theme <small><em>global local</em></small>
 
