@@ -19,6 +19,20 @@ h2. User Interface
 
 h2. User & role management
 
+As global user & management integration notes, you need to know that Active Scaffold uses "current_user" method to refer to interacting user in controllers, methods, helpers and views. Devise use the same convention, so you don't have to do anything there. But in case you use another name, say account or just user, remember to alias it or define it in application_controller.rb:
+
+<pre><code>def current_user 
+  your_user_method
+end
+</code></pre>
+
 * [[CanCan]] 
+Ability#as_action_aliases should be called by the user in his ability class:
+<pre><code>class Ability < CanCan::Ability
+  def initialize(user)
+    as_action_aliases
+  end
+end
+</code></pre>
 * [[CanTango | https://github.com/kristianmandrup/cantango]]
 * [[Devise| https://github.com/plataformatec/devise]] 
