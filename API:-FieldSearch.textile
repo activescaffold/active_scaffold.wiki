@@ -1,4 +1,4 @@
-The FieldSearch action is an advanced search. Provides a UI to allow specification of a value and operator for each searchable field.  Text fields can be search using operators such as "Begins With", "Ends With", "Contains", "=", ">=", etc.
+The FieldSearch action is an advanced search. It provides a UI to allow specification of a value and operator for each searchable field.  Text fields can be searched using operators such as "Begins With", "Ends With", "Contains", "=", ">=", etc.
 
 h2. action_group <small><em>global local</em></small>
 
@@ -17,7 +17,7 @@ Set the default params for some fields.
 
 h2. formats 
 
-Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for field search you can do it here.  The format is then added to the default formats.
+Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for field search, you can do it here.  The format is then added to the default formats.
 
 Examples:
 
@@ -43,7 +43,7 @@ The action link used to tie the Search box to the List table. See [[API: Action 
 
 h2. optional_columns <small><em>local</em></small>
 
-Put some columns rarely used in a hidden group.
+Put some rarely-used columns in a hidden group.
 
 h2. text_search <small><em>global local v2.3+</em></small>
 
@@ -65,11 +65,11 @@ h1. [[API: Column|Column]] related methods
 
 h2. search_ui <small><em>local</em></small>
 
-To customize the search form columns use search_ui similar to form_ui. Note that we can't use a :checkbox search_ui because it's not posible to determine wheater to search for that field or not (:checkbox will silently render a :boolean search_ui, which is displayed as a select)
+To customize the search form columns, use search_ui (similar to form_ui). Note that we can't use a :checkbox search_ui because it's not possible to determine whether or not to search for that field (:checkbox will silently render a :boolean search_ui, which is displayed as a select)
 
 Examples:
 
-Field Search Example (with drop down for user type)
+Field Search Example (with dropdown for user type)
 ```rb
 class UsersController < ActionController::Base
   active_scaffold :users do |config|
