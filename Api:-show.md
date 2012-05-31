@@ -55,4 +55,4 @@ module FramesHelper
       record.attachment_type ? link_to(record.filename, frame_path(record, :download => true)) : nil
     end
 end
-````
+```
