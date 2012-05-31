@@ -15,10 +15,10 @@ config.show.formats << :pdf
 config.show.formats = [:pdf]
 ```
 
-label local
+## label <small><em>local</small></em>
 The heading used for the Show view. Normally this heading is based on the core’s label.
 
-link global local
+## link <small><em>global local</small></em>
 The action link used to tie the Show view to the List table. See API: Action Link for the options on this setting.
 
 Overrides
