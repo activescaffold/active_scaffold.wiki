@@ -21,9 +21,10 @@ The heading used for the Show view. Normally this heading is based on the coreâ€
 ## link <small><em>global local</small></em>
 The action link used to tie the Show view to the List table. See API: Action Link for the options on this setting.
 
-Overrides
+## Overrides
 Need to modify the show command, for example to allow a file download
 
+```rb
 class FramesController < ApplicationController
 
   active_scaffold :frames do |config|
@@ -54,3 +55,4 @@ module FramesHelper
       record.attachment_type ? link_to(record.filename, frame_path(record, :download => true)) : nil
     end
 end
+````
