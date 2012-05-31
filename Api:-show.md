@@ -2,10 +2,10 @@
 
 Set this property so link is included in a group of links.
 
-columns local
+## columns local
 The set of columns used in the Show view. The columns themselves are not editable here – only their presence in the Show view.
 
-formats
+## formats
 Active scaffold supports html, js, json, yaml, and xml formats by default. If you need to add another mime type for the show action you can do it here. The format is then added to the default formats.
 
 Examples:
