@@ -9,10 +9,12 @@ formats
 Active scaffold supports html, js, json, yaml, and xml formats by default. If you need to add another mime type for the show action you can do it here. The format is then added to the default formats.
 
 Examples:
-
+```rb
 config.show.formats << :pdf
 # or
 config.show.formats = [:pdf]
+```
+
 label local
 The heading used for the Show view. Normally this heading is based on the core’s label.
 
