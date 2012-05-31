@@ -1,4 +1,5 @@
 h2. actions <small><em>global local</em></small>
+
 Set this property so link is included in a group of links.
 
 columns local
