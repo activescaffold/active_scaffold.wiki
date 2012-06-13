@@ -122,26 +122,6 @@ In your main.css (or other)
 }
 ```
 
-h2. mark_records <small><em>global local v2.4+</em></small>
-
-Enable mark records in list. It will add a checkbox at each row to select the record. Selected records will be stored in the session and you can get currently selected records with the controller method @marked_records@. You can select records from different pages of a list.
-
-Example <small>(don't forget to add appropriate changes to routes.rb!)</small>:
-```rb
-ModelsController < ApplicationController
-  active_scaffold :model do |conf|
-    conf.list.mark_records = true
-    conf.actions.add :mark
-    conf.action_links.add :delete_selected, :type => :collection, :method => :delete
-  end
-
-  def delete_selected
-    marked_records.each { |record| record.destroy! }
-    head :ok # FIXME: You should delete it and write some js view or something else
-  end
-end
-```
-
 h2. nested_auto_open <small><em>local</em></small>
 
 Auto open a nested scaffolds when there are few records in the list. You have to set a hash, using the nested link as a key and the maximum records number to be in list so nested scaffold is open.
