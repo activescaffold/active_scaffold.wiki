@@ -18,6 +18,7 @@ h2. Configuration (Settings)
 * [[API: FieldSearch]]
 * [[API: Nested]]
 * [[API: Subform]]
+* [[API: Mark]]
 * [[API: Action Link]]
 * [[API: Column]]
 * [[Describing Records: to_label]]
