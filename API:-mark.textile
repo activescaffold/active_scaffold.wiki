@@ -10,7 +10,10 @@ class ModelsController < ApplicationController
   end
 
   def delete_selected
-    marked_records.each { |record| record.as_marked = false if record.destroy! }
+    marked_records.each do |record_id|
+      record = Model.find(record_id)
+      record.as_marked = false if record.destroy
+    end
     head :ok # FIXME: You should delete it and write some js view or something else
   end
 end
