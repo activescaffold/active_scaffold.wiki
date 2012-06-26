@@ -45,7 +45,7 @@ class UsersController < ApplicationController
 end
 ```
 
-Also you can customize conditions for a seach_ui or type column, adding a class method to the controller named @condition_for_#{search_ui}_type@. This method should return a conditions array, with query string to interpolate :search_sql, and required values to build the sql.
+Also you can customize conditions for a seach_ui or type column, adding a class method to the controller named @condition_for_#{search_ui}_type@. This method should return a conditions array, with query string to interpolate :search_sql, and required values to build the sql. @%{search_sql}@ will be replaced with each item in column.search_sql and resulting chunks will be OR'ed so an ActiveScaffold column can search in multiple DB columns.
 
 ```rb
 class ApplicationController < ActionController::Base
