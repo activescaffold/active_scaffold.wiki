@@ -208,7 +208,7 @@ A boolean for whether the column is required through already-existing validation
 
 h2. search_sql
 
-The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function.
+The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function. Since 3.2.13 you can set an array with multiple left sides, and conditions will be OR'ed.
 
 ```ruby
 # good. this will get turned into "WHERE name = ?"
@@ -221,6 +221,9 @@ config.columns[:name].search_sql = 'first_name OR last_name = ?'
 config.columns[:name].search_sql = "CONCAT(first_name, ' ', last_name)"
 #good.  in PostgreSQL for multiple columns
 config.columns[:name].search_sql = "first_name||last_name"
+
+# good since 3.2.13. this will get turned into "WHERE first_name = ? OR last_name = ?"
+config.columns[:name].search_sql = ["first_name", "last_name"]
 ```
 
 Note: After you define the search_sql you may need to add the column to the [[API: Search]] .
