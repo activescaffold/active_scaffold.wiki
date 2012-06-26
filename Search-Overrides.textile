@@ -24,7 +24,7 @@ module UsersHelper
 end
 ```
 
-Also you can customize conditions for a seach_ui or type column, adding a class method to the controller named @condition_for_#{search_ui}_type@, or conditions for a specific column adding a class method to the controller named @condition_for_#{column_name}_column@. That method should return a conditions array.
+You can customize conditions for a specific column adding a class method to the controller named @condition_for_#{column_name}_column@. That method should return a conditions array.
 
 Example:
 
@@ -41,6 +41,23 @@ class UsersController < ApplicationController
 
   active_scaffold do |config|
     ...
+  end
+end
+```
+
+Also you can customize conditions for a seach_ui or type column, adding a class method to the controller named @condition_for_#{search_ui}_type@. This method should return a conditions array, with query string to interpolate :search_sql, and required values to build the sql.
+
+```rb
+class ApplicationController < ActionController::Base
+  def self.condition_for_time_range_type(column, value, like_pattern)
+    case value
+      when 'morning'
+        ['%{search_sql} BETWEEN ? AND ?', 6, 12]
+      when 'afternoon'
+        ['%{search_sql} BETWEEN ? AND ?', 13, 19]
+      when 'night'
+        ['%{search_sql} BETWEEN ? AND ? OR %{search_sql} BETWEEN ? AND ?', 0, 5, 20, 23]
+    end
   end
 end
 ```
