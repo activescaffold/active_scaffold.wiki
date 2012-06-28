@@ -30,6 +30,7 @@ Use @active_scaffold@ or @active_scaffold_controller@ generators instead of reso
 
 ```sh
 rails g active_scaffold Model attr1:type attr2:type
+rake db:migrate
 ```
 
 That’s it! Your first ActiveScaffold is up and running.
