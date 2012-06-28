@@ -1,4 +1,4 @@
-h2. Installing on Rails 3.1
+h2. Installing on Rails 3.1 or 3.2
 
 (For Rails 3.0 and 2.3 see "older versions":https://github.com/activescaffold/active_scaffold/wiki/Getting-Started-Old)
 
