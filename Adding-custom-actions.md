@@ -85,7 +85,7 @@ If you want to process each record in last visited page you can use `each_record
 
 ## Form actions
 
-These are actions which displays a form and later process the form, like create or update. You must add two actions: one to display the form and another to process the from (like new and create actions). For displaying form action you can use the `_base_form` partial, and for processing form action you can use process_action_link_action again:
+These are actions which displays a form and later process the form, like create or update. You must add two actions: one to display the form and another to process the form (like new and create actions). For displaying form action you can use the `_base_form` partial, and for processing form action you can use process_action_link_action again:
 
 ```ruby
   class InvoicesController < ApplicationController
