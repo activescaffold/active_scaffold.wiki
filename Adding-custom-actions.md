@@ -96,6 +96,7 @@ These are actions which displays a form and later process the form, like create 
 
     def email
       @record = find_if_allowed(params[:id], :read)
+      @column = active_scaffold_config.columns[:email] 
       respond_to_action(:email)
     end
 
@@ -134,3 +135,14 @@ These are actions which displays a form and later process the form, like create 
 * `multipart` defaults to nil.
 * `columns` defaults to nil.
 * `url_options` defaults to `url_for(:action => form_action)`.
+
+The `_email_form` partial can be build of html form elements or you can reuse your controller AS config:
+
+```erb
+  # _email_form.html.erb
+<ol class="form">
+  <li class="form-element">
+    <%= :partial => 'form_attribute', :locals => { :column => @column, :scope => scope} %>
+  </li>
+</ol>
+```
