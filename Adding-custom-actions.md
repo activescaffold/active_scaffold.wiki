@@ -109,11 +109,12 @@ These are actions which displays a form and later process the form, like create 
       render :partial => 'email'
     end
   end
-
+```
+```erb
   # email.html.erb
   <div class="active-scaffold">
     <div class="email-view <%= "#{id_from_controller params[:controller]}-view" %> view">
-      <%= render :partial => '_email' -%>
+      <%= render :partial => 'email' -%>
     </div>
   </div>
 
@@ -121,7 +122,6 @@ These are actions which displays a form and later process the form, like create 
   <%= render :partial => "base_form", :locals => {:form_action => :send_email,
                                                 :body_partial => 'email_form',
                                                 :headline => ""} %>
-  
 ```
 
 `form_action` is the action to send the form and is used to generate the id attributes, `headline` is the title to display, and `body_partial` is the partial with your form content. It will pass :form_action and :columns to `body_partial`, and by default it will use `form` partial if you don't set, although it only works for actions which have active_scaffold configuration.
