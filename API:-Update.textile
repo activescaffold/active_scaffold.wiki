@@ -61,6 +61,8 @@ h2. persistent <small><em>global local 2.4+</em></small>
 
 A flag for whether the update form should be persistent or not. If persistent, then after a successful update it will stay open. Default is false.
 
+Since 3.2.15 you can set persistent to :optional, and you will get "Update" and "Apply" buttons.
+
 h2. refresh_list <small><em>global local</em></small>
 
 Enable this property to refresh list after successful update when form is sent with AJAX.
