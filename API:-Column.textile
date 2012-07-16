@@ -216,9 +216,15 @@ options[:format] can be set for:
 * date and time columns, and it will be used as the format argument of I18n.localize to format them.
 * number columns, it can be i18n_number (set by default), currency, percentage or size. i18n_number will use number_with_delimiter for integer columns and number_with_precision for other columns, other options will use number_to_currency, number_to_percentage or number_to_human_size. Options for these helpers can be set in options[:i18n_options].
 
+h2. placeholder
+
+Specifies a placeholder for HTML @input@ tag in create/update actions. Could replace or be used together with description.
+
+If you don't set a text, it will use the key @activerecord.placeholder.model_name.column_name@ to search a placeholder translation. Examples available on "appropriate pull request page":https://github.com/activescaffold/active_scaffold/pull/173 .
+
 h2. required
 
-A boolean for whether the column is required through already-existing validation. Currently used in Update/Create. Defaults to false, but if "validation reflection":http://github.com/redinger/validation_reflection is available it defaults to true for columns with validates_presence_of.
+A boolean for whether the column is required through already-existing validation. Currently used in Update/Create. Defaults to false, but if "validation reflection":http://github.com/redinger/validation_reflection is available it defaults to true for columns with validates_presence_of. If it's true, the @required@ attribute on HTML @input@ tag will be set and modern browsers won't allow user to send form unless this column is filled.
 
 h2. search_sql
 
