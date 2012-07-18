@@ -26,8 +26,8 @@ If you need to run some JS code on displaying a form, such as adding a icon to s
       createTooltipButtons(action_link.adapter);
     }
   });
-  $(document).on('as:element_updated', 'form.as_form', function(e) {
-    createTooltipButtons(this); // when validations fail form is updated
+  $(document).on('as:element_updated', function(e) {
+    createTooltipButtons(e.target); // when validations fail form is updated, form field is updated or ajax inplace edit is open
   });
   $(document).ready(function() {
     createTooltipButtons();
