@@ -153,7 +153,7 @@ end
 
 @:usa_state@ (accepts @:priority@ in the Column#options hash)
 
-Since 3.2.16 version, there are available some of the HTML5 form controls:
+Since 3.3.0 version, there are available some of the HTML5 form controls:
 
 @:email@ renders text input field, in which modern browsers will accept only well-formed email addresses (old browsers will treat it as simple text input).
 
