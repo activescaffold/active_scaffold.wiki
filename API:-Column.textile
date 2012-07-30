@@ -76,6 +76,8 @@ You may pick:
 
 @:checkbox@ renders a checkbox (default for boolean type columns which can't be null since v2.4+)
 
+@:chosen@ renders a select using "chosen":https://github.com/tsechingho/chosen-rails library. Accepts the same options as :select form_ui, except :draggable_lists
+
 @:country@ (accepts @:priority@ in the Column#options hash)
 
 @:datepicker@ (this requires the "unobtrusive date picker":http://github.com/scambra/unobtrusive_date_picker plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
@@ -94,6 +96,8 @@ Valid options:
 ```rb
 config.columns[:name].options = {:include_blank => 'some text'}
 ```
+** the :optgroup in options hash will be used to build a grouped options
+
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
 ```rb
