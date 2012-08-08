@@ -104,6 +104,10 @@ config.nested.formats << :pdf
 config.nested.formats = [:pdf]
 ```
 
+h2. ignore_order_from_association <small><em>v3.3+ global local</em></small>
+
+ActiveScaffold will sort the nested list using :order option from association if is set, ignoring list.sorting. Enabling this option will ignore :order option from association definition and will use list.sorting for nested scaffolds too, like it does for non-nested lists.
+
 h2. shallow_delete <small><em>v1.1 global local</em></small>
 
 Default value is false. If set to true, the delete action in a habtm association is replaced with delete existing.
