@@ -50,7 +50,7 @@ Defines whether the column initializes in a collapsed state. Currently collapsin
 
 h2. css_class
 
-An extra css class to apply to this column. Currently used in List and Create/Update forms. In lists is added to TD tag, and in forms is added to DL tag, so you can set css for labels and fields.
+An extra css class to apply to this column. Currently used in List and Create/Update forms. In lists is added to TD tag, and in forms is added to DL tag, so you can set css for labels and fields. You can set a proc, which will get 2 arguments, column_value and record, but proc only will be used in List.
 
 h2. description
 
