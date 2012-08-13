@@ -58,7 +58,7 @@ class PostController
 
   #index action
   def list_authorized?
-       @current_user.some_boolean_property
+       current_user.some_boolean_property
   end
 
 end
