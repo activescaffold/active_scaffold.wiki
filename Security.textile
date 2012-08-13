@@ -2,6 +2,8 @@ If you want to deploy ActiveScaffold in production and expose it to possibly unt
 
 p(notification corner). Disclaimer: The security layer in ActiveScaffold is _new_. Please, please, please test your security setup! If your data is critical and you want complete peace of mind, you must test it yourself. Make sure you have been as specific as possible, and that you have tested to make sure your security methods are being used.
 
+p(notification corner). Note about CanCan: If you install the [[CanCan|https://github.com/ryanb/cancan]] authorization package, ActiveScaffold will use the CanCan bridge and <em>not</em> the native ActiveScaffold security authorization methods described below. See [[CanCan]] in this wiki.
+
 h2. Settings
 
 h3. security.current_user_method <small><em>global</em></small>
