@@ -2,7 +2,9 @@ If you want to customize the presentation of a column, you can define a speciall
 
 p(warning corner). In v2.3 and previous versions format was only @#{column_name}_column@, so method was named @username_column@.
 
-This override method accepts one argument: the entire record object. It is your responsibility to retrieve the interesting value from the record.
+This override method accepts two arguments: the entire record object and the column. It is your responsibility to retrieve the interesting value from the record.
+
+p(warning corner). Before version 3.3, the override method accepted only a single method, the record object, so would be defined for example as "def phone_column(record)". Since version 3.3 this would be written "def phone_column(record, column)".
 
 This override method is used by List and Show.
 
@@ -16,7 +18,7 @@ end
 module UsersHelper
   # joins the first three roles with a hyphen instead of the normal comma.
   # ok, so this one isn't very original.
-  def user_roles_column(record)
+  def user_roles_column(record, column)
     if record.roles.any?
       record.roles.first(3).collect{|role| h(role)}.join(' - ')
     else
@@ -26,7 +28,7 @@ module UsersHelper
   end
 
   # creates a popup link to the associated division (belongs_to association)
-  def user_division_column(record)
+  def user_division_column(record, column)
     link_to(h(record.division.name), :action => :show, :controller => 'divisions', :id => record.division.id)
   end
 end
