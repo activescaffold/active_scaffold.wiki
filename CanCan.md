@@ -4,8 +4,6 @@ If you use [[CanCan|https://github.com/ryanb/cancan]] for authorization, the Act
 
 **Disclaimer: Test your security setup! If your data is critical and you want complete peace of mind, you must test it yourself. Make sure you have been as specific as possible, and that you have tested to make sure your security methods are being used.**
 
-p(notification corner). Note about CanCan: If you install CanCan, ActiveScaffold will use it alone, and not the native ActiveScaffold security authorization methods described in [[Security]].
-
 ### Features
 
 1. activates only when CanCan is installed via default bridges '@install_if = lambda { Object.const_defined?(name) }' functionality
