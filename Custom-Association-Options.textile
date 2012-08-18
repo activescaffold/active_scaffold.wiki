@@ -18,7 +18,7 @@ module UsersHelper
 end
 ```
 
-If you want to use scopes to get the associated records, you must override @association_options_find@ method in your controller’s helper file. This metod get the AssociationReflection object and a optional conditions argument. You can invoke super and pass a block, the parent method will invoke the block with the relation so you can invoke scope methods in it.
+If you want to use scopes to get the associated records, you must override @association_options_find@ method in your controller’s helper file. This method gets the AssociationReflection object and a optional conditions argument. You can invoke super and pass a block, the parent method will invoke the block with the relation so you can invoke scope methods in it.
 
 ```rb
 class User < ActiveRecord::Base
