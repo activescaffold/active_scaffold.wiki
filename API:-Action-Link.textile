@@ -54,6 +54,10 @@ When true, the link will open with an AJAX call, using the @:position@ option.
 
 Values: true, false
 
+h2. keep_open
+
+Enabling this option, the view won't be closed when other action links open a view.
+
 h2. label
 
 The visible text for the link.
@@ -87,6 +91,10 @@ For inline links, determines where the result goes. When set to false, then Acti
 Values:
 * for @:type => :collection@: :top, false.
 * for @:type => :member@: :replace, :after, :before, and false.
+
+h2. refresh_on_close
+
+After closing the view displayed with the action link, row will be refreshed. It's enabled by default on nested action links. It must be used on inline action links with position, it has no effect in page action links or action links without position.
 
 h2. security_method
 
