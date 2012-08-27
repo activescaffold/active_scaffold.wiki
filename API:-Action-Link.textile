@@ -34,6 +34,14 @@ h2. html_options
 
 Html attributes to render this action link
 
+h2. image
+
+Set a hash to display an image instead of text. The hash must have :name key with the file name and :size key with the geometry string:
+
+```ruby
+active_scaffold_config.action_links.add :mail, :image => {:name => '/assets/icons/mail.png', :size => '16x16'}, :type => :member, :position => false
+```
+
 h2. inline
 
 When true, the link will open with an AJAX call, using the @:position@ option.
