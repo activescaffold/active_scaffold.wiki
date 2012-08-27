@@ -34,6 +34,12 @@ h2. html_options
 
 Html attributes to render this action link
 
+h2. ignore_method
+
+Specifies a method on the controller that determines whether to show this link or not. Note that this does NOT prevent someone from URL hacking. Method needs to have record parameter (e.g. :logged_in?( record = nil ) ). The method must return false (or nil) to display the link, in other case link will be skipped.
+
+Values: a symbol naming the method (e.g. @:logged_in?@)
+
 h2. image
 
 Set a hash to display an image instead of text. The hash must have :name key with the file name and :size key with the geometry string:
@@ -84,7 +90,7 @@ Values:
 
 h2. security_method
 
-Specifies a method on the controller that determines whether to show this link or not. Note that this does NOT prevent someone from URL hacking. Method needs to have record parameter (e.g. :logged_in?( record = nil ) )
+Specifies a method on the controller that determines whether to disable this link or not. Note that this does NOT prevent someone from URL hacking. Method needs to have record parameter (e.g. :logged_in?( record = nil ) ). The method must return false (or nil) to disable the link.
 
 Values: a symbol naming the method (e.g. @:logged_in?@)
 
