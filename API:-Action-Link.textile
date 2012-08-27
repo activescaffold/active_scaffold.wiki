@@ -26,6 +26,10 @@ Set to a class instance implementing the dhtml confirmation. It must be a subcla
 config.delete.link.dhtml_confirm = ModalboxConfirm.new
 ```
 
+h2. dynamic_parameters
+
+A block to return miscellaneous parameters for the URL. In member action links the block must accept one argument and it will get the record. It must return a hash which will be used as url parameters.
+
 h2. html_options
 
 Html attributes to render this action link
