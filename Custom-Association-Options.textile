@@ -18,11 +18,7 @@ module UsersHelper
 end
 ```
 
-Remember that, since this method is a view helper, you can access all the associated controller and views associated methods and variables, including the params; given this, you can easily access the record being edited in the example above with something like the following:
-
-```
-user_being_edited = User.find(params[:id])
-```
+Remember that, since this method is a view helper, you can access all the associated controller and views associated methods and variables, including the params; given this, you can easily access the record being edited in the @@record@ variable.
 
 If you want to use scopes to get the associated records, you must override @association_options_find@ method in your controller’s helper file. This method gets the AssociationReflection object and a optional conditions argument. You can invoke super and pass a block, the parent method will invoke the block with the relation so you can invoke scope methods in it.
 
