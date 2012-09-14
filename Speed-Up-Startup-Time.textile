@@ -1,0 +1,69 @@
+Some of the startup time is passed parsing and creating routes. If you have a lot of controllers and add routes for all of them, router have to create a lot of routes and it can be slow. Also ActiveScaffold adds 13 new routes (or more if you use some extensions are "sortable":http://github.com/activescaffold/active_scaffold_sortable or "batch":http://github.com/activescaffold/active_scaffold_batch), so it can be slower.
+
+Maybe you don't need all default routes or ActiveScaffold's ones and you can improve it removing the unneeded routes, with @:except@ or @:only@ options, but you will have to add them if you need later, and maybe you can get crazy with RoutingError until you guess you enabled an ActiveScaffold feature which need a route which you disabled.
+
+You can get a great speed up using generic routes for every controller. You will lost named routes and creating url from objects, but ActiveScaffold doesn't use them, so if you don't use them in your custom code you will be ok without them. And you will have routes for all controllers, even controllers which don't use ActiveScaffold, but if you don't define the action neither view, you won't see any difference.
+
+A way to speed up is removing resources routes and add the default routes:
+
+```ruby
+match ':controller(/:action(/:id))(.:format)'
+```
+
+However, if you want to use RESTful routes in your controllers, you can define all the RESTful routes, default and ActiveScaffold's ones, for all controllers. It will be fast too, and you will keep using the same URLs:
+
+```ruby
+  # collection generic routes
+  post ':controller/mark(.:format)'
+  get ':controller/show_search(.:format)'
+  get ':controller/render_field(.:format)'
+  get ':controller/edit_associated(.:format)'
+  get ':controller/new_existing(.:format)'
+  post ':controller/add_existing(.:format)'
+  get ':controller(.:format)' => ':controller#index'
+  post ':controller(.:format)' => ':controller#create'
+  get ':controller/new(.:format)'
+
+  # member generic routes
+  post ':controller/:id/mark(.:format)' => ':controller#mark'
+  get ':controller/:id/row(.:format)' => ':controller#row'
+  post ':controller/:id/update_column(.:format)' => ':controller#update_column'
+  get ':controller/:id/render_field(.:format)' => ':controller#render_field'
+  get ':controller/:id/add_association(.:format)' => ':controller#add_association'
+  delete ':controller/:id/destroy_existing(.:format)' => ':controller#destroy_existing'
+  get ':controller/:id/edit_associated(.:format)' => ':controller#edit_associated'
+  get ':controller/:id/edit(.:format)' => ':controller#edit'
+  get ':controller/:id(.:format)' => ':controller#show'
+  put ':controller/:id(.:format)' => ':controller#update'
+  delete ':controller/:id(.:format)' => ':controller#destroy'
+```
+
+If you use sortable you will need this route:
+
+```ruby
+  # collection generic routes
+  post ':controller/reorder(.:format)'
+```
+
+Also, if you use batch you will need these routes:
+
+```ruby
+  # collection generic routes
+  post ':controller/batch_create(.:format)'
+  get ':controller/batch_add(.:format)'
+  get ':controller/batch_new(.:format)'
+  delete ':controller/batch_destroy(.:format)'
+  get ':controller/batch_edit(.:format)'
+  post ':controller/batch_update(.:format)'
+```
+
+And this ones for "RecordSelect":http://github.com/scambra/recordselect:
+
+```ruby
+  # collection generic routes
+  get ':controller/browse(.:format)'
+  # member generic routes
+  post ':controller/:id/select(.:format)' => ':controller#select'
+```
+
+Put collection generic routes for sortable, batch or recordselect before member ones, or show action will be rendered instead.
