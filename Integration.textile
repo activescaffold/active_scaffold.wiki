@@ -27,12 +27,39 @@ end
 </code></pre>
 
 * [[CanCan]] 
+With CanCan you can control most of AS behavior and appearance per user and/or role. Add [[cancan as instructed|https://github.com/ryanb/cancan]], setup your favourite current_user strategy (devise, or whatever), and add this to map AS calls (row, show_search, etc.) to basic ones (create, read, update, delete). Note: you can omit this if you want fine control of each action. 
 Ability#as_action_aliases should be called by the user in his ability class:
 <pre><code>class Ability < CanCan::Ability
-  def initialize(user)
+  def initialize(current_user)
     as_action_aliases
   end
 end
 </code></pre>
-* [[CanTango | https://github.com/kristianmandrup/cantango]]
+Set default permission rule for AS in ApplicationController:
+ <pre><code>ActiveScaffold.set_defaults do |conf|
+    conf.security.default_permission = false
+  end
+</code></pre>
+Then, add rules based on role, user, or any other user related method:
+<pre><code>def initialize(current_user)
+    as_action_aliases
+    current_user ? user_rules(current_user) : guest_user_rules
+    base_rules
+  end
+def user_rules(user)
+   user.roles.each do |role|
+      exec_role_rules(role)
+   end
+   default_user_rules
+end
+def exec_role_rules( role)
+    meth = :"#{role.name}_rules"
+    send(meth) if respond_to? meth
+  end
+def admin_rules
+  can :manage, [Article, Post, User, Role]
+end
+</code></pre>
+Currently not supported: beggining_of_chain (skips cancan filtering), base AS security as fallback.
+
 * [[Devise| https://github.com/plataformatec/devise]] 
