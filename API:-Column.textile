@@ -199,9 +199,9 @@ h2. inplace_edit_update <small><em>v3.3+</em></small>
 Enable updating columns, row or table after updating the column with in_place_editor. Default is nil, which will update only the column,
 
 Possible values are:
-* @:update_columns@ to update some columns, defined with @update_columns@ attribute. If some column has update_columns, they will be updated too, avoiding circular dependencies.
-* @:update_row@ to update the row. It must be used if action_links can change after updating the column, for example due to permission checks.
-* @:update_table@ to update the table.
+* @:columns@ to update some columns, defined with @update_columns@ attribute. If some column has update_columns, they will be updated too, avoiding circular dependencies.
+* @:row@ to update the row. It must be used if action_links can change after updating the column, for example due to permission checks.
+* @:table@ to update the table.
 
 h2. label
 
