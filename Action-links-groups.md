@@ -66,9 +66,7 @@ end
 
 As of September, 25th 2012, the master branch contains a commit by Sergio allowing to define different groups for nested links as well. Here an example of how to use it:
 
-```
-    conf.nested.action_group = 'member.ownlinksA'
-    conf.nested.action_group = 'member.ownlinksB'
+```ruby
     conf.nested.add_link(:nested_as, :action_group => 'member.ownlinksA')
     conf.nested.add_link(:nested_bs, :action_group => 'member.ownlinksA')
     conf.nested.add_scoped_link(:nested_cs, :action_group => 'member.ownlinksB')
