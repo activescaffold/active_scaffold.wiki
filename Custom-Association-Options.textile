@@ -48,7 +48,7 @@ class User < ActiveRecord::Base
 end
 
 module UsersHelper
-  def association_options_find(association)
+  def association_options_find(association, *args)
     if association.name == :role
       super { |relation| relation.with_role('admin') }
     else
