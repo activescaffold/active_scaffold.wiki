@@ -1,4 +1,5 @@
 * [[Custom Association Options]]: customizing drop downs to select associated records
+* [[Select Polymorphic Association]]: how to select records for a polymorphic association
 * [[Chaining Form Fields]]: updating a form field when another field changes
 * [[Enum Columns]]: DRY way to store a value in DB and show a text in list and drop down fields.
 * [[Localization Reference]]: how to localize or change ActiveScaffold's headers and links.
