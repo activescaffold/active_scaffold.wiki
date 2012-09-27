@@ -192,7 +192,7 @@ Enable in_place_editor for this column (true, :ajax or false). Defaults to false
 
 <em>Since v2.3:</em>
 * For columns with form_ui or form override, it will copy the fields from a hidden template in the column header instead of use the default InPlaceEditor.
-* If inplace_edit is set to :ajax, an AJAX request will be made to get the field, that option is needed for in place editing with RecordSelect.
+* If inplace_edit is set to :ajax, an AJAX request will be made to get the field, that option is needed for in place editing with some form_ui, such as :record_select or :chosen.
 
 h2. inplace_edit_update <small><em>v3.3+</em></small>
 
