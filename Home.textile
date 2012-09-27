@@ -12,7 +12,7 @@ h2. Pending pages
 
 This pages needs to be written:
 
-* [[has_many :through]]
+* [[has_many :through limitations]]
 
 
 h2. On other langauges
