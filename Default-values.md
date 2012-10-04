@@ -2,6 +2,13 @@
 
 Active Scaffold use default values in new records the same way any active record model does, that is, using defaults defined in database. However, sometimes you need something more flexible than altering database or add some logic to it. 
 
+There are 2 ways of setting initial values for records: the Active Scaffold way and the Rails way. Each one has different benefits:
+
+* Rails way: For general purpose. If you'll use it with or without AS. Model way.
+* AS way: Let's you reuse AS features like active_scaffold_config, params, etc. Controller way. 
+
+## Rails way
+
 By following advice from [Jeff Perrin at stackoverflow](http://stackoverflow.com/questions/328525/what-is-the-best-way-to-set-default-values-in-activerecord), you may use after_initialize from active record: 
 
 ```ruby
@@ -15,6 +22,8 @@ By following advice from [Jeff Perrin at stackoverflow](http://stackoverflow.com
         end
     end 
 ```
+
+## AS way
 
 If you need to use some request parameters or session info, or if you don't want to add after_initialize callback, you can override do_new method in the controller:
 
