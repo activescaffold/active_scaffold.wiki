@@ -12,7 +12,9 @@ class TeamsController < ApplicationController
     @record = find_if_allowed(params[:id], :read)
   end
 end
+```
 
+```erb
 # report.js.erb
 <%
   html = content_tag :ul do
