@@ -30,6 +30,29 @@ config.action_links << 'print_pdf'
 config.show.link.label = 'Display Record'
 ```
 
+h2. cache_action_link_urls <small><em>global local v3.3+</em></small>
+
+ActiveScaffold caches action link urls since v3.3. If you use nested resources routes to get pretty routes without query string, you will need to disable caching, or you will get longer urls because parameters will be added to query string anyway.
+
+Examples:
+```rb
+# config/routes.rb
+resources :customers do
+  as_nested_resources :invoices
+end
+
+# app/controllers/application_controller.rb
+ActiveScaffold.set_defaults do |config|
+  config.cache_action_link_urls = false
+end
+
+# or only in invoices controller
+# app/controllers/invoices_controller.rb
+active_scaffold do |conf|
+  conf.cache_action_link_urls = false
+end
+```
+
 h2. columns <small><em>local</em></small>
 
 The columns setting is a collection of metadata about attributes of your model. Columns in here may be simple attributes, virtual fields (fields with just an accessor on the model), or associations. See [[API: Column]] for details on per-column configuration.
