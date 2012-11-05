@@ -38,6 +38,12 @@ However, if you want to use RESTful routes in your controllers, you can define a
   delete ':controller/:id(.:format)' => ':controller#destroy'
 ```
 
+To get one-item lists, add this route:
+
+```ruby
+  get ':controller/list/:id' => ':controller#index'
+```
+
 If you use sortable you will need this route:
 
 ```ruby
