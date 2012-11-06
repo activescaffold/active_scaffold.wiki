@@ -41,7 +41,7 @@ However, if you want to use RESTful routes in your controllers, you can define a
 To get one-item lists, add this route:
 
 ```ruby
-  get ':controller/list/:id' => ':controller#index'
+  get ':controller/:id/list' => ':controller#index'
 ```
 
 If you use sortable you will need this route:
