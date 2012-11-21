@@ -9,7 +9,7 @@ Action links will be rendered inline by default, but you must remember to set :p
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :index, :label => 'Show paid', :params => {:paid => true}, :position => nil
+      config.action_links.add :index, :label => 'Show paid', :params => {:paid => true}, :position => false
       # it will fiter records with paid set to true
       [more configuration]
     end
@@ -21,7 +21,7 @@ Another way is using a custom action and calling list method after doing your pr
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :custom, :position => nil
+      config.action_links.add :custom, :position => false
       # it will fiter records with paid set to true
       [more configuration]
     end
@@ -49,7 +49,7 @@ Don't forget to set sucessful to true if all goes right.
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :paid, :type => :member, :crud_type => :update, :method => :put, :position => nil
+      config.action_links.add :paid, :type => :member, :crud_type => :update, :method => :put, :position => false
       [more configuration]
     end
 
@@ -70,7 +70,7 @@ If you want to process each record in last visited page you can use `each_record
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :paid, :type => :collection, :method => :put, :position => nil
+      config.action_links.add :paid, :type => :collection, :method => :put, :position => false
       [more configuration]
     end
 
