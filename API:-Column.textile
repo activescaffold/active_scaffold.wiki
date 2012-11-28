@@ -302,6 +302,7 @@ h2. send_form_on_update_column <small><em>global local v2.4+</em></small>
 
 Send all the form instead of single value when this column changes.
 You can set @options[:send_form_selector]@ to filter which fields are sent.
+Also, you can set to @:row@ and it will send only the row of the associated record instead of whole form, when column is in a subform.
 
 h2. set_link
 
