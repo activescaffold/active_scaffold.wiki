@@ -121,6 +121,13 @@ In your main.css (or other)
   background-color: red;
 }
 ```
+h2. messages_above_header <small><em>global local</em></small>
+
+Display messages above of columns header instead of below of it
+
+```rb
+config.list.messages_above_header = true
+```
 
 h2. nested_auto_open <small><em>local</em></small>
 
