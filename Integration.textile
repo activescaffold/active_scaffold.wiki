@@ -17,6 +17,13 @@ h2. User Interface
 * [[bitfields|https://github.com/grosser/bitfields]] Show check boxes for integer bitfields, grouped by bitfield.
 * [[tiny mce|https://github.com/spohlenz/tinymce-rails]] Formatted Text Editor
 
+h3. Some hints on using Record Select
+
+In general using Record Select is as straightforward as one might hope. The following is a list of reminders, what you should not forget (this is work in progress):
+* Don't forget to put
+    <pre><code>require record_select</code></pre>
+  into appropriate asset configuraton files (aka javascripts and stylesheets)
+
 h2. User & role management
 
 As global user & management integration notes, you need to know that Active Scaffold uses "current_user" method to refer to interacting user in controllers, methods, helpers and views. Devise use the same convention, so you don't have to do anything there. But in case you use another name, say account or just user, remember to set current_user_method in application_controller.rb:
