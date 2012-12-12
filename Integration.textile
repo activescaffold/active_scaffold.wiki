@@ -22,7 +22,7 @@ h3. Some hints on using Record Select
 In general using Record Select is as straightforward as one might hope. The following is a list of reminders, what you should not forget (this is work in progress):
 * Don't forget to put
     <pre><code>require record_select</code></pre>
-  into appropriate asset configuraton files (aka javascripts and stylesheets)
+  into appropriate asset configuraton files (aka javascripts and stylesheets). Esp. in javascripts you might want to check the order of inclusion: including record_select after active_scaffold seems to be necessary.
 
 h2. User & role management
 
