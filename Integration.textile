@@ -22,7 +22,8 @@ h3. Some hints on using Record Select
 In general using Record Select is as straightforward as one might hope. The following is a list of reminders, what you should not forget (this is work in progress):
 * Don't forget to put
     <pre><code>require record_select</code></pre>
-  into appropriate asset configuraton files (aka javascripts and stylesheets). Esp. in javascripts you might want to check the order of inclusion: including record_select after active_scaffold seems to be necessary.
+  into appropriate asset configuraton files (aka javascripts and stylesheets). Esp. in javascripts you might want to check the order of inclusion: including record_select after active_scaffold seems to be necessary (version: masters from December 2012).
+* If you want to use association's attributes for looking up stuff, using the <code>:include => ...</code> config as described in recordselect's google-wiki is not enough when integrating with active scaffold. You have to overwrite the controller method <code>record_select_include</code>, which returns an array of associations to be included (version: masters from December 2012).
 
 h2. User & role management
 
