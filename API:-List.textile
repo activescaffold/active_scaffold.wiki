@@ -121,6 +121,7 @@ In your main.css (or other)
   background-color: red;
 }
 ```
+
 h2. messages_above_header <small><em>global local</em></small>
 
 Display messages above of columns header instead of below of it
