@@ -91,3 +91,19 @@ Sometimes you may wish to access the active scaffold configuration in your parti
   </dd>
 </dl>
 ```
+
+h2. Adding html classes which changes on render field action
+
+css_class column's attribute can be used to add classes to field and li tag, but class cannot be changed when field is rendered again because some field changed. If you want to add some attributes to dl tag, which can change everytime field is updated, you can override field_attributes method. This method accepts two arguments: the column and the entire record object, and must return a hash with html attributes, as used in rails helpers.
+
+```ruby
+module UsersHelper
+  def field_attributes(column, record)
+    if column.name == :ring_2 && record.ring_type != 'ring1&2'
+      {:style => "display: none;"}
+    else
+      super
+    end
+  end
+end
+```
