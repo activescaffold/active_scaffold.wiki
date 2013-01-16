@@ -11,19 +11,11 @@ h2. Data handling
 
 h2. User Interface
 
-* [[Record Select|https://github.com/scambra/recordselect ]] Fancy select box alternative, with ajax autocomplete. Very suitable for long datasets
+* [[Record Select|Record Select Integration]] Fancy select box alternative, with ajax autocomplete. Very suitable for long datasets
 * [[ancestry|https://github.com/stefankroes/ancestry]] Tree structured associations support
 * [[active scaffold sortable|https://github.com/activescaffold/active_scaffold_sortable]] Drag and drop sorting
 * [[bitfields|https://github.com/grosser/bitfields]] Show check boxes for integer bitfields, grouped by bitfield.
 * [[tiny mce|https://github.com/spohlenz/tinymce-rails]] Formatted Text Editor
-
-h3. Some hints on using Record Select
-
-In general using Record Select is as straightforward as one might hope. The following is a list of reminders, what you should not forget (this is work in progress):
-* Don't forget to put
-    <pre><code>require record_select</code></pre>
-  into appropriate asset configuraton files (aka javascripts and stylesheets). Esp. in javascripts you might want to check the order of inclusion: including record_select after active_scaffold seems to be necessary (version: masters from December 2012).
-* If you want to use association's attributes for looking up stuff, using the <code>:include => ...</code> config as described in recordselect's google-wiki is not enough when integrating with active scaffold. You have to overwrite the controller method <code>record_select_include</code>, which returns an array of associations to be included (version: masters from December 2012).
 
 h2. User & role management
 
