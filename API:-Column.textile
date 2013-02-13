@@ -239,6 +239,8 @@ h2. required
 
 A boolean for whether the column is required through already-existing validation. Currently used in Update/Create. Defaults to false, but if "validation reflection":http://github.com/redinger/validation_reflection is available it defaults to true for columns with validates_presence_of. If it's true, the @required@ attribute on HTML @input@ tag will be set and modern browsers won't allow user to send form unless this column is filled.
 
+*WARNING :* Since Rails 3 validation reflection is included directly in ActiveModel, which makes the @required@ option default to true. If you have conditional validations you'll have to manually disable it for each relevant column since validation conditions are not evaluated when generating the create/update form.
+
 h2. search_sql
 
 The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function. Since 3.2.13 you can set an array with multiple left sides, and conditions will be OR'ed.
