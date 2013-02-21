@@ -25,6 +25,17 @@ h2. association.reverse
 
 For association columns, lets you specify the reverse association name in case ActiveScaffold is unable to guess itself. For more information see the [[API: Nested]].
 
+h2. auto_select_columns <small><em>local v3.3</em></small>
+
+What columns load from main table when auto_select is enabled. By default is the own column for real columns and foreign key for belongs_to associations. Must be an array or nil.
+
+```ruby
+# Turn off column selection
+config.columns[:association_column].auto_select_columns = nil
+# Select two columns
+config.columns[:association_column]. auto_select_columns = ['name, surname']
+```
+
 h2. calculate
 
 Defines a calculation on the column. Anything that ActiveRecord::Calculations::ClassMethods#calculate accepts will do. Only works on real columns. 
