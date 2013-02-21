@@ -22,6 +22,10 @@ h2. association_join_text <small><em>global local v2.4+</em></small>
 
 Defines what string to use to join records from plural associations. Defaults to @", "@.
 
+h2. auto_select_columns <small><em>global local v3.3</em></small>
+
+Enable it to automatically select only columns included in list. It uses [API: Column]#auto_select_columns for every included column, so virtual columns or columns with field overrides must set auto_select_columns to work. Defaults to false.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the List action.  By default, all but :id, foreign keys, updated/created_on/at columns are inherited from @config.columns@.  You can mandate which columns to inherit from @config.columns@, and also tell active scaffold which order to display the columns in:
