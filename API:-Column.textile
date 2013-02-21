@@ -25,17 +25,6 @@ h2. association.reverse
 
 For association columns, lets you specify the reverse association name in case ActiveScaffold is unable to guess itself. For more information see the [[API: Nested]].
 
-h2. auto_select_columns <small><em>local v3.3</em></small>
-
-What columns load from main table when auto_select is enabled. By default is the own column for real columns and foreign key for belongs_to associations. Must be an array or nil.
-
-```ruby
-# Turn off column selection
-config.columns[:association_column].auto_select_columns = nil
-# Select two columns
-config.columns[:association_column]. auto_select_columns = ['name, surname']
-```
-
 h2. calculate
 
 Defines a calculation on the column. Anything that ActiveRecord::Calculations::ClassMethods#calculate accepts will do. Only works on real columns. 
@@ -298,7 +287,9 @@ For all other columns, you may pick:
 
 Association columns can use search ui from above to search in some field (setting search_sql)
 
-h2. select_columns <small><em>local v2.3</em></small>
+h2. select_associated_columns <small><em>local v3.2.20</em></small>
+
+*WARNING* Before v3.2.20 this method was named select_columns, added on v2.3
 
 What columns load from association table when eager loading is disabled. It's only used when includes is nil.
 
@@ -306,7 +297,18 @@ What columns load from association table when eager loading is disabled. It's on
 # Turn off eager loading
 config.columns[:association_column].includes = nil
 # Select only the name
-config.columns[:association_column].select_columns = [:name]
+config.columns[:association_column]. select_associated_columns = [:name]
+```
+
+h2. select_columns <small><em>local v3.3</em></small>
+
+What columns load from main table when [API: List]#auto_select_columns is enabled. By default is the own column for real columns and foreign key for belongs_to associations. Must be an array or nil.
+
+```ruby
+# Turn off column selection
+config.columns[:association_column].select_columns = nil
+# Select two columns
+config.columns[:association_column].select_columns = ['name, surname']
 ```
 
 h2. send_form_on_update_column <small><em>global local v2.4+</em></small>
