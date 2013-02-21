@@ -24,7 +24,7 @@ Defines what string to use to join records from plural associations. Defaults to
 
 h2. auto_select_columns <small><em>global local v3.3</em></small>
 
-Enable it to automatically select only columns included in list. It uses [API: Column]#auto_select_columns for every included column, so virtual columns or columns with field overrides must set auto_select_columns to work. Defaults to false.
+Enable it to automatically select only columns included in list. It uses [API: Column]#select_columns for every included column, so virtual columns or columns with field overrides must set select_columns to work. Defaults to false.
 
 h2. columns <small><em>local</em></small>
 
