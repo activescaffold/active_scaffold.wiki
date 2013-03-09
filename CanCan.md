@@ -6,7 +6,7 @@ If you use [[CanCan|https://github.com/ryanb/cancan]] for authorization, the Act
 
 ### Features
 
-1. activates only when CanCan is installed via default bridges '@install_if = lambda { Object.const_defined?(name) }' functionality
+1. activates only when CanCan is installed via default bridges `@install_if = lambda { Object.const_defined?(name) }` functionality
 2. delegates to [[default AS security|https://github.com/activescaffold/active_scaffold/wiki/Security]] in case CanCan says "no"
 3. integrates with `beginning_of_chain` both in "list" and "nested" via `CanCan#accessible_by`, feature more known as `load_and_authorize_resources`. This means that the index action will select from the database only allowed records for the current user, and the creation of a record is done on the allowed scope (ie.: `Model.where(restrictions_from_cancan).new`). Note that you must test this, because on some cases, when using MetaWhere or Squeel or scope-based conditions in CanCan rules, not all conditions can be used for creation.
 
