@@ -22,6 +22,8 @@ By following advice from [Jeff Perrin at stackoverflow](http://stackoverflow.com
         end
     end 
 ```
+**CAREFUL** with the method above: AS uses Model.new in many ways, to draw how an object looks, to auto-configure list views, for example. So, if you have complex processing here, or using live data to build the object, choose the AS way below. 
+
 
 ## AS way
 
