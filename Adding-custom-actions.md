@@ -142,7 +142,9 @@ The `_email_form` partial can be build of html form elements or you can reuse yo
   # _email_form.html.erb
 <ol class="form">
   <li class="form-element">
-    <%= :partial => 'form_attribute', :locals => { :column => @column, :scope => scope} %>
+    <%= form_attribute(@column, @record, scope) %>
+    <%# for ActiveScaffold 3.2.x %>
+    <%#= render :partial => 'form_attribute', :locals => { :column => @column, :scope => scope} %>
   </li>
 </ol>
 ```
