@@ -2,7 +2,7 @@
 
 Set this property so link is included in a group of links.
 
-## columns local
+## columns <small><em>local</em></small>
 The set of columns used in the Show view. The columns themselves are not editable here – only their presence in the Show view.
 
 ## formats
