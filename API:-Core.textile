@@ -53,6 +53,24 @@ active_scaffold do |conf|
 end
 ```
 
+h2. cache_association_options <small><em>global local v3.3.1+</em></small>
+
+ActiveScaffold caches cache_association_options since v3.3.1. It is useful for has_many associations rendered as subform. Association name, class owner of the association, associated class (for polymorphic associations), and conditions returned by options_for_association_conditions must be equal to reuse cached result. If association_options_find gets a block (due to some overrided methods), or default class is overrided (e.g. overriding method to use a scope), cache is skipped. Anyway, if cache is causing problems to you, it can be disabled with this option.
+
+Example:
+```rb
+# app/controllers/application_controller.rb
+ActiveScaffold.set_defaults do |config|
+  config.cache_association_options = false
+end
+
+# or only in invoices controller
+# app/controllers/invoices_controller.rb
+active_scaffold do |conf|
+  conf.cache_association_options = false
+end
+```
+
 h2. columns <small><em>local</em></small>
 
 The columns setting is a collection of metadata about attributes of your model. Columns in here may be simple attributes, virtual fields (fields with just an accessor on the model), or associations. See [[API: Column]] for details on per-column configuration.
