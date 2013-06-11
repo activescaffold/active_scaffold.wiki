@@ -218,6 +218,12 @@ h2. sti_create_links <small><em>global local v2.3</em></small>
 
 It's only used when sti_children is used. Enabling it, create link will be changed with multiple create links for each subclass from sti_children. Also type column will be hidden in create and update forms.
 
+h2. store_user_settings <small><em>global local v3.3.1</em></small>
+
+Enable saving user settings in session (per_page, limit, page, sort, search params). It's enabled by default becuase it was the previous behaviour.
+
+When it's disabled search params will be send in every sorting and pagination request, and sort params will be send in every pagination request, instead of getting them from session. Also, closing and opening search form won't display previous search params.
+
 h2. timestamped_messages <small><em>global local v3.2.12</em></small>
 
 Prefix flash messages with current timestamp. You can set true and :short format will be used, or set the format to display, either a string format or a I18n format key.
