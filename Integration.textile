@@ -14,6 +14,7 @@ h2. User Interface
 * [[Record Select|Record Select Integration]] Fancy select box alternative, with ajax autocomplete. Very suitable for long datasets
 * [[ancestry|https://github.com/stefankroes/ancestry]] Tree structured associations support
 * [[active scaffold sortable|https://github.com/activescaffold/active_scaffold_sortable]] Drag and drop sorting
+* [[active scaffold config list|https://github.com/activescaffold/active_scaffold_config_list]] Adds UI for columns list configuration per user/session
 * [[bitfields|https://github.com/grosser/bitfields]] Show check boxes for integer bitfields, grouped by bitfield.
 * [[tiny mce|https://github.com/spohlenz/tinymce-rails]] Formatted Text Editor
 
