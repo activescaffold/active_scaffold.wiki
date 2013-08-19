@@ -23,5 +23,5 @@ end
     end.join(''.html_safe)
   end
 %>
-ActiveScaffold.display_action_link_group('<%= get_action_link_id active_scaffold_config.action_links[:report], @record %>', '<%= escape_javascript html %>');
+ActiveScaffold.display_dynamic_action_group('<%= get_action_link_id active_scaffold_config.action_links[:report], @record %>', '<%= escape_javascript html %>');
 ```
