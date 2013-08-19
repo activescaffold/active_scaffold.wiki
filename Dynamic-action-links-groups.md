@@ -18,9 +18,9 @@ end
 # report.js.erb
 <%
   html = content_tag :ul do
-    @record.report_types.each do |report_type|
+    @record.report_types.map do |report_type|
       content_tag :li, link_to(report_type.to_label, report_path(@record, report_type))
-    end.join(''.html_safe)
+    end.join('').html_safe
   end
 %>
 ActiveScaffold.display_dynamic_action_group('<%= get_action_link_id active_scaffold_config.action_links[:report], @record %>', '<%= escape_javascript html %>');
