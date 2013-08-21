@@ -21,6 +21,7 @@ If you need to run some JS code on displaying a form, such as adding a icon to s
     e.preventDefault();
     $(this).next('.description').toggle();
   });
+  // as:action_success => action link is clicked and form is open (form is in action_link.adapter)
   $(document).on('as:action_success', 'a.as_action', function(e, action_link) {
     if (action_link.adapter) {
       createTooltipButtons(action_link.adapter);
