@@ -115,6 +115,18 @@ Values: :collection, :member
 
 Before v2.3, values: :table, :record
 
+h2. weight <em>v3.4+</em>
+
+Add a weight to the action link to override default sorting. Action links are sorted from lowest weight to highest one, and action links with same weight will be displayed in creation order. A default weight can be set for default links:
+
+```ruby
+  ActiveScaffold.set_defaults do |config|
+    config.delete.link.weight = 100
+  end
+```
+
+See [Action Links Order] for more details.
+
 h2. Examples:
 
 ```ruby
@@ -174,3 +186,5 @@ To the controller add the following:
 ```
 
 Then use something like prawn_rails and create a to_pdf.pdf.prawn view to render your PDF output.
+
+p(warning corner) It's better to use show view with :pdf format (/orders/:id.pdf route in the example). Add :action => :show to action link options
