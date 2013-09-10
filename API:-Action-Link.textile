@@ -125,7 +125,7 @@ Add a weight to the action link to override default sorting. Action links are so
   end
 ```
 
-See [Action Links Order] for more details.
+See [[Action Links Order]] for more details.
 
 h2. Examples:
 
@@ -187,4 +187,4 @@ To the controller add the following:
 
 Then use something like prawn_rails and create a to_pdf.pdf.prawn view to render your PDF output.
 
-p(warning corner) It's better to use show view with :pdf format (/orders/:id.pdf route in the example). Add :action => :show to action link options
+p(warning corner). It's better to use show view with :pdf format (/orders/:id.pdf route in the example). Add :action => :show to action link options
