@@ -18,7 +18,7 @@ h2. User Interface
 * [[bitfields|https://github.com/grosser/bitfields]] Show check boxes for integer bitfields, grouped by bitfield.
 * [[tiny mce|https://github.com/spohlenz/tinymce-rails]] Formatted Text Editor
 
-h2. User & role management
+h2. User & role management / Security
 
 As global user & management integration notes, you need to know that Active Scaffold uses "current_user" method to refer to interacting user in controllers, methods, helpers and views. Devise use the same convention, so you don't have to do anything there. But in case you use another name, say account or just user, remember to set current_user_method in application_controller.rb:
 
@@ -30,5 +30,7 @@ end
 
 * [[CanCan]] 
 With CanCan you can control most of AS behavior and appearance per user and/or role. Add [[cancan as instructed|https://github.com/ryanb/cancan]]
+
+* [[Declarative Authorization|Security: declarative authorization]]
 
 * [[Devise| https://github.com/plataformatec/devise]] 
