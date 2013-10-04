@@ -99,6 +99,10 @@ active_scaffold_config.list.columns = active_scaffold_config.columns._inheritabl
 
 This solution of resetting columns prior to additions and exclusions is preferred since it supports class caching being enabled or disabled. For more information, please read <a href="http://code.google.com/p/activescaffold/issues/detail?id=732">issue 732</a> and <a href="http://stufftohelpyouout.blogspot.com/2010/03/activescaffold-and-column-order.html">this post</a>.
 
+h2. conditional_get_support <small><em>global local v3.4+</em></small>
+
+Enable setting @Etag@ and @LastModified@ on responses and using fresh_when/stale? to respond with 304 and avoid rendering views. Etag is calculated only for get requests and based on @record or @records. To change records used to calculate etag, override @objects_for_etag@ in your controller.
+
 h3. config.list.columns, config.create.columns, config.update.columns inherit from config.columns
 
 By default, @config.columns@ contains all of the columns for your model, including primary key, foreign key identifiers, created/updated_on/at, etc.  These other fields
@@ -238,10 +242,6 @@ Examples:
 config.theme = :default
 config.theme = :blue # AjaxScaffold look with a blue header
 ```
-
-h2. use_etag <small><em>global local v3.4+</em></small>
-
-Enable setting etag on responses and using fresh_when/stale? to avoid rendering views. Etag is calculated only for get requests and based on @record or @records. To change records used to calculate etag, override @objects_for_etag@ in your controller.
 
 h2. active_scaffold_controller_for <small><em>override method</em></small>
 
