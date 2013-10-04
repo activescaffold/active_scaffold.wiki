@@ -239,6 +239,10 @@ config.theme = :default
 config.theme = :blue # AjaxScaffold look with a blue header
 ```
 
+h2. use_etag <small><em>global local v3.4+</em></small>
+
+Enable setting etag on responses and using fresh_when/stale? to avoid rendering views. Etag is calculated only for get requests and based on @record or @records. To change records used to calculate etag, override @objects_for_etag@ in your controller.
+
 h2. active_scaffold_controller_for <small><em>override method</em></small>
 
 This _class_ method accepts an ActiveRecord::Base klass and returns an ActionController::base klass (a constant, not a string). We use the method to link controllers together (like for [[API: Nested]]), and to find configuration of associated models (like for [[API: Subform]]). The default behavior is to try and search for a singular or plural version of #{model}Controller within the namespace of the current controller. If this doesn't work for you, maybe because you have your own convention or because you have one controller that doesn't match up, you can override active_scaffold_controller_for to define your own search pattern.
