@@ -26,6 +26,10 @@ h2. auto_select_columns <small><em>global local v3.3</em></small>
 
 Enable it to automatically select only columns included in list. It uses [API: Column]#select_columns for every included column, so virtual columns or columns with field overrides must set select_columns to work. Defaults to false.
 
+h2. calculate_etag <small><em>global local v3.4</em></small>
+
+Enable ETag calculation (when conditional_get_support is enabled), it requires to load records for page, when is disabled query can be avoided when page is cached in browser.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the List action.  By default, all but :id, foreign keys, updated/created_on/at columns are inherited from @config.columns@.  You can mandate which columns to inherit from @config.columns@, and also tell active scaffold which order to display the columns in:
