@@ -2,7 +2,7 @@ Some of the startup time is passed parsing and creating routes. If you have a lo
 
 Maybe you don't need all default routes or ActiveScaffold's ones and you can improve it removing the unneeded routes, with @:except@ or @:only@ options, but you will have to add them if you need later, and maybe you can get crazy with RoutingError until you guess you enabled an ActiveScaffold feature which need a route which you disabled.
 
-You can get a great speed up using generic routes for every controller. You will lost named routes and creating url from objects, but ActiveScaffold doesn't use them, so if you don't use them in your custom code you will be ok without them. And you will have routes for all controllers, even controllers which don't use ActiveScaffold, but if you don't define the action neither view, you won't see any difference.
+But if you have many controllers, with all or most of ActiveScaffold actions, you can get a great speed up using generic routes for every controller. You will lost named routes and creating url from objects, but ActiveScaffold doesn't use them, so if you don't use them in your custom code you will be ok without them. Also, you will have routes for all controllers, even controllers which don't use ActiveScaffold, but if you don't define the action neither view, you won't see any difference.
 
 A way to speed up is removing resources routes and add the default routes:
 
@@ -10,7 +10,7 @@ A way to speed up is removing resources routes and add the default routes:
 match ':controller(/:action(/:id))', :to => :action, :controller => /[a-z_0-9\/]+/, :via => :any
 ```
 
-However, if you want to use RESTful routes in your controllers, you can define all the RESTful routes, default and ActiveScaffold's ones, for all controllers. It will be fast too, and you will keep using the same URLs:
+However, if you want to use RESTful routes in your controllers, you can define all the RESTful routes, default and ActiveScaffold's ones, for all controllers. It will be fast too, and you will keep using the same URL schema:
 
 ```ruby
   controller_regexp = /[a-z_0-9\/]+/
@@ -29,8 +29,7 @@ However, if you want to use RESTful routes in your controllers, you can define a
   post ':controller/:id/mark', :to => :mark, :controller => controller_regexp
   get ':controller/:id/row', :to => :row, :controller => controller_regexp
   post ':controller/:id/update_column', :to => :update_column, :controller => controller_regexp
-  get ':controller/:id/render_field', :to => :render_field, :controller => controller_regexp
-  post ':controller/:id/render_field', :to => :render_field, :controller => controller_regexp
+  match ':controller/:id/render_field', :to => :render_field, :controller => controller_regexp, :via => [:get, :post]
   get ':controller/:id/add_association', :to => :add_association, :controller => controller_regexp
   delete ':controller/:id/destroy_existing', :to => :destroy_existing, :controller => controller_regexp
   get ':controller/:id/edit_associated', :to => :edit_associated, :controller => controller_regexp
