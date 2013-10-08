@@ -7,69 +7,79 @@ You can get a great speed up using generic routes for every controller. You will
 A way to speed up is removing resources routes and add the default routes:
 
 ```ruby
-match ':controller(/:action(/:id))(.:format)'
+match ':controller(/:action(/:id))', :to => :action, :controller => /[a-z_0-9\/]+/, :via => :any
 ```
 
 However, if you want to use RESTful routes in your controllers, you can define all the RESTful routes, default and ActiveScaffold's ones, for all controllers. It will be fast too, and you will keep using the same URLs:
 
 ```ruby
+  controller_regexp = /[a-z_0-9\/]+/
   # collection generic routes
-  post ':controller/mark(.:format)'
-  get ':controller/show_search(.:format)'
-  get ':controller/render_field(.:format)'
-  get ':controller/edit_associated(.:format)'
-  get ':controller/new_existing(.:format)'
-  post ':controller/add_existing(.:format)'
-  get ':controller(.:format)' => ':controller#index'
-  post ':controller(.:format)' => ':controller#create'
-  get ':controller/new(.:format)'
+  post ':controller/mark', :to => :mark, :controller => controller_regexp
+  get ':controller/show_search', :to => :show_search, :controller => controller_regexp
+  post ':controller/render_field', :to => :render_field, :controller => controller_regexp
+  get ':controller/edit_associated', :to => :edit_associated, :controller => controller_regexp
+  get ':controller/new_existing', :to => :new_existing, :controller => controller_regexp
+  post ':controller/add_existing', :to => :add_existing, :controller => controller_regexp
+  get ':controller/new', :to => :new, :controller => controller_regexp
+  get ':controller', :to => :index, :controller => controller_regexp
+  post ':controller', :to => :create, :controller => controller_regexp
 
   # member generic routes
-  post ':controller/:id/mark(.:format)' => ':controller#mark'
-  get ':controller/:id/row(.:format)' => ':controller#row'
-  post ':controller/:id/update_column(.:format)' => ':controller#update_column'
-  get ':controller/:id/render_field(.:format)' => ':controller#render_field'
-  get ':controller/:id/add_association(.:format)' => ':controller#add_association'
-  delete ':controller/:id/destroy_existing(.:format)' => ':controller#destroy_existing'
-  get ':controller/:id/edit_associated(.:format)' => ':controller#edit_associated'
-  get ':controller/:id/edit(.:format)' => ':controller#edit'
-  get ':controller/:id(.:format)' => ':controller#show'
-  put ':controller/:id(.:format)' => ':controller#update'
-  delete ':controller/:id(.:format)' => ':controller#destroy'
+  post ':controller/:id/mark', :to => :mark, :controller => controller_regexp
+  get ':controller/:id/row', :to => :row, :controller => controller_regexp
+  post ':controller/:id/update_column', :to => :update_column, :controller => controller_regexp
+  get ':controller/:id/render_field', :to => :render_field, :controller => controller_regexp
+  post ':controller/:id/render_field', :to => :render_field, :controller => controller_regexp
+  get ':controller/:id/add_association', :to => :add_association, :controller => controller_regexp
+  delete ':controller/:id/destroy_existing', :to => :destroy_existing, :controller => controller_regexp
+  get ':controller/:id/edit_associated', :to => :edit_associated, :controller => controller_regexp
+  get ':controller/:id/edit', :to => :edit, :controller => controller_regexp
+  get ':controller/:id', :to => :show, :controller => controller_regexp
+  put ':controller/:id', :to => :update, :controller => controller_regexp
+  delete ':controller/:id', :to => :destroy, :controller => controller_regexp
 ```
 
 To get one-item lists, add this route:
 
 ```ruby
-  get ':controller/:id/list' => ':controller#index'
+  get ':controller/:id/list', :to => :index, :controller => controller_regexp
 ```
 
 If you use sortable you will need this route:
 
 ```ruby
   # collection generic routes
-  post ':controller/reorder(.:format)'
+  post ':controller/reorder', :to => :reorder, :controller => controller_regexp
+```
+
+And if you use duplicate add these routes to member generic block:
+
+```ruby
+  # member generic routes
+  get ':controller/:id/duplicate', :to => :duplicate, :controller => controller_regexp
+  post ':controller/:id/duplicate', :to => :duplicate, :controller => controller
 ```
 
 Also, if you use batch you will need these routes:
 
 ```ruby
   # collection generic routes
-  post ':controller/batch_create(.:format)'
-  get ':controller/batch_add(.:format)'
-  get ':controller/batch_new(.:format)'
-  delete ':controller/batch_destroy(.:format)'
-  get ':controller/batch_edit(.:format)'
-  post ':controller/batch_update(.:format)'
+  post ':controller/batch_create', :to => :batch_create, :controller => controller_regexp
+  get ':controller/batch_add', :to => :batch_add, :controller => controller_regexp
+  get ':controller/batch_new', :to => :batch_new, :controller => controller_regexp
+  delete':controller/batch_destroy', :to => :batch_destroy, :controller => controller_regexp
+  get ':controller/batch_edit', :to => :batch_edit, :controller => controller_regexp
+  post ':controller/batch_update', :to => :batch_update, :controller => controller_regexp
 ```
 
 And this ones for "RecordSelect":http://github.com/scambra/recordselect:
 
 ```ruby
   # collection generic routes
-  get ':controller/browse(.:format)'
+  get ':controller/browse', :to => :browse, :controller => controller_regexp
   # member generic routes
-  post ':controller/:id/select(.:format)' => ':controller#select'
+  post ':controller/:id/select', :to => :select, :controller => controller_regexp
 ```
 
 Put collection generic routes for sortable, batch or recordselect before member ones, or show action will be rendered instead.
