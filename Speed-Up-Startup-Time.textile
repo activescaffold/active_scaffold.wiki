@@ -27,7 +27,6 @@ However, if you want to use RESTful routes in your controllers, you can define a
 
   # member generic routes
   post ':controller/:id/mark', :to => :mark, :controller => controller_regexp
-  get ':controller/:id/row', :to => :row, :controller => controller_regexp
   post ':controller/:id/update_column', :to => :update_column, :controller => controller_regexp
   match ':controller/:id/render_field', :to => :render_field, :controller => controller_regexp, :via => [:get, :post]
   get ':controller/:id/add_association', :to => :add_association, :controller => controller_regexp
