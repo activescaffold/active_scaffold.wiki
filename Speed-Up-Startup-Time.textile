@@ -1,4 +1,8 @@
-Some of the startup time is passed parsing and creating routes. If you have a lot of controllers and add routes for all of them, router have to create a lot of routes and it can be slow. Also ActiveScaffold adds 13 new routes (or more if you use some extensions are "sortable":http://github.com/activescaffold/active_scaffold_sortable or "batch":http://github.com/activescaffold/active_scaffold_batch), so it can be slower.
+ActiveScaffold setup can be delayed until is required, that is when active_scaffold_config is called or an action is requested to that controller. ActiveScaffold setup is not very slow but can be long if you have many controllers using ActiveScaffold. Enabling delayed setup, config block won't run and actions modules won't be included until is needed, speeding up the booting of your app, mainly when there are many controllers using ActiveScaffold. To enable this, add an initializer to config/initializers with this line:
+
+    ActiveScaffold.delayed_setup = true
+
+Some of the startup time is passed parsing and creating routes. If you add RESTful routes to many controllers, router have to create a lot of routes and it can be slow. Also ActiveScaffold adds 13 new routes (or more if you use some extensions are "sortable":http://github.com/activescaffold/active_scaffold_sortable or "batch":http://github.com/activescaffold/active_scaffold_batch), so it can be slower.
 
 Maybe you don't need all default routes or ActiveScaffold's ones and you can improve it removing the unneeded routes, with @:except@ or @:only@ options, but you will have to add them if you need later, and maybe you can get crazy with RoutingError until you guess you enabled an ActiveScaffold feature which need a route which you disabled.
 
