@@ -11,7 +11,7 @@ h2. Subform Helper Override
 The following differences exist between overriding the form interface helper for a subform column that for a normal form column:
 
 # If you add @clear_helpers@ to your ApplicationController, so you don't use all helpers in all controllers, you must include the helper of the subform in the parent controller with @helper :associated_model@. Or you can define the form overrides in UserHelper instead of including the helper in UsersController.
-# You must use the @options@ parameter to set the NAME and ID form parameters, otherwise ActiveScaffold will not be able to save the data from your overridden column correctly. Although it's recommended for normal forms too.
+# You must use the @options@ parameter to set the NAME and ID form parameters, otherwise ActiveScaffold will not be able to save the data from your overridden column correctly, and other record can be used to render the field instead of @options[:object]@. Although it's recommended for normal forms too.
 
 Below is an example of overriding the @state_id@ column in the ContactInformation subform that is called via the User controller. In this case we want to display a list of names of States, instead of their IDs.
 
@@ -63,7 +63,7 @@ class UsersController < ApplicationController
 end
 ```
 
-Notice the use of @options@ in the code above. This is used to set the name of the column correctly in your form element to be @record[association_name][column_name]@. Without this the NAME and ID for your column would be set to the current context, and that would of course belong to User (E.g. @record[column_name]@). In such a case ActiveScaffold would try to save the @state_id@ form element data to User, and this would fail because @state_id@ belongs to ContactInformation.
+Notice the use of @options@ in the code above. This is used so right record is used and the name of the column is set correctly in your form element as @record[association_name][column_name]@. Without this the NAME and ID for your column would be set to the current context, and that would of course belong to User (E.g. @record[column_name]@). In such a case ActiveScaffold would try to save the @state_id@ form element data to User, and this would fail because @state_id@ belongs to ContactInformation.
 
 p(warning corner). Until v2.3 the second argument was only the input name instead of a full options hash. See example below:
 
@@ -80,6 +80,6 @@ end
 
 h2. Subform Partial Override (overriding the form element and the label)
 
-The partial override is responsible for displaying the field label, element, description, etc.. It should be named @_#{column_name}_form_column.html.erb@ and be placed in the controller's views folder. E.g. In the example above you would place your overriden form partial in @app/views/contact_information/@. In this partial you can put all the custom code you want to use to display the form input element for this column.
+The partial override is responsible for displaying the field label, element, description, etc.. It should be named @_#{column_name}_form_column.html.erb@ and be placed in the controller's views folder. E.g. In the example above you would place your overriden form partial in @app/views/contact_information/@. In this partial you can put all the custom code you want to use to display the form input element for this column. Follow instructions for usual form partial overrides.
 
 p(warning corner). Until v2.3 the partial override must be placed in the views folder belonging to the controller that called the subform. E.g. In the example above you would place your overriden form partial in @app/views/user/@ and not in @app/views/contact_information/@.
