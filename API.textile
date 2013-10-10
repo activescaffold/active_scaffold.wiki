@@ -31,7 +31,7 @@ h3. Deprecated
 
 h2. View Customization (Overrides)
 
-* [[Field Overrides]]
+* [[Column Overrides (List)]]
 * [[Form Overrides]]
 * [[Show Overrides]]
 * [[Subform Layout Overrides]]
