@@ -76,7 +76,12 @@ You may pick:
 
 @:checkbox@ renders a checkbox (default for boolean type columns which can't be null since v2.4+)
 
-@:chosen@ renders a select using "chosen":https://github.com/tsechingho/chosen-rails library. Accepts the same options as :select form_ui, except :draggable_lists
+@:chosen@ renders a select using "chosen":https://github.com/tsechingho/chosen-rails library. Accepts the same options as :select form_ui, except :draggable_lists  
+To use @:chosen@ in your app, you have to install it first:
+* bundle gem 'chosen-rails'
+* add @//= require chosen-jquery@ to js manifest (application.js usually) _BEFORE_ active_scaffold
+* add @//= require jquery/active_scaffold_chosen@ _AFTER_ active_scaffold
+* add  @*= require chosen@ to your css manifest
 
 @:country@ (accepts @:priority@ in the Column#options hash)
 
