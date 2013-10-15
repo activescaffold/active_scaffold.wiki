@@ -70,8 +70,18 @@ In rails 4, if you use a string condition and you use includes, don't forget to 
 def conditions_for_collection
   if params[:admin]
     # user has_and_belongs_to_many user_types
-    self.active_scaffold_outer_joins << :user_types # we don't need user_types columns, only join to use in where clause
+    self.active_scaffold_includes << :user_types
     self.active_scaffold_references << :user_types
+    ['user_types.name IN (?)', ['admin', 'sysop']]
+  end
+end
+```
+
+```rb
+def conditions_for_collection
+  if params[:admin]
+    # we don't need user_types columns, only join to use in where clause
+    self.active_scaffold_outer_joins << :user_types
     ['user_types.name IN (?)', ['admin', 'sysop']]
   end
 end
