@@ -52,13 +52,28 @@ If a link is set to a column using [[API: Column]]#set_link, automatic linking w
 
 h2. conditions_for_collection <small><em>controller method</em></small>
 
-If you want to add custom conditions to the find(:all) used by List, then define this method. It may return conditions in string or array syntax. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
+If you want to add custom conditions to the find query used by List, then define this method. It may return conditions in string or array syntax. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
 
 Example:
 
 ```rb
 def conditions_for_collection
   ['user_type IN (?)', ['admin', 'sysop']]
+end
+```
+
+If you want to add custom conditions in some columns from associations, you can use conditions_for_collection and you must enable join with the association. You can set includes in the association column (although it's enabled by default) if it's included in list columns, or you can add the assocation to @active_scaffold_includes@, @active_scaffold_outer_joins@, or override @joins_for_collection@ for a INNER JOIN.
+
+In rails 4, if you use a string condition and you use includes, don't forget to add the association to @active_scaffold_references@.
+
+```rb
+def conditions_for_collection
+  if params[:admin]
+    # user has_and_belongs_to_many user_types
+    self.active_scaffold_outer_joins << :user_types # we don't need user_types columns, only join to use in where clause
+    self.active_scaffold_references << :user_types
+    ['user_types.name IN (?)', ['admin', 'sysop']]
+  end
 end
 ```
 
@@ -101,6 +116,16 @@ config.list.formats = [:pdf]
 h2. hide_nested_column <small><em>local</em></small>
 
 ActiveScaffold doesn't display parent column in nested scaffolds. Enable this property so parent column will be displayed when you open a nested scaffold.
+
+h2. joins_for_collection <small><em>controller method</em></small>
+
+You can override this method to add some joins to the list query. It must return an array of symbols, hashes of symbols (which must be associations and you will get a inner join) or join strings, the same arguments accepted by joins method from ActiveRecord.
+
+```ruby
+def joins_for_collection
+  [:user_types, 'LEFT JOIN customers ON customers.sales_rep_id = users.id']
+end
+```
 
 h2. label <small><em>local</em></small>
 
