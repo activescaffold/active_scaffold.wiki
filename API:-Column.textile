@@ -97,6 +97,9 @@ To use @:chosen@ in your app, you have to install it first:
 
 @:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
 Valid options:
+* For associations:
+** :label_method with method name (as symbol) to use instead of :to_label
+
 * For singular associations:
 ** a hash with html options, all keys will be added as tag attributes
 ** a hash with options for the select rails method:
