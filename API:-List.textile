@@ -22,6 +22,10 @@ h2. association_join_text <small><em>global local v2.4+</em></small>
 
 Defines what string to use to join records from plural associations. Defaults to @", "@.
 
+h2. auto_pagination <small><em>global local v3.4</em></small>
+
+When enabled, first page is loaded in first request, then all pages are loaded and displayed by ajax automatically.
+
 h2. auto_select_columns <small><em>global local v3.3</em></small>
 
 Enable it to automatically select only columns included in list. It uses [API: Column]#select_columns for every included column, so virtual columns or columns with field overrides must set select_columns to work. Defaults to false.
@@ -206,7 +210,7 @@ h2. pagination <small><em>global local v2.3+</em></small>
 What kind of pagination to use:
 
 * @true@: The usual pagination
-* @:infinite@: Treat the source as having an infinite number of pages (i.e. don't count the records; useful for large t
+* @:infinite@: Treat the source as having an infinite number of pages (i.e. don't count the records; useful for large tables)
 * @false@: Disable pagination
 
 h2. per_page <small><em>global local</em></small>
