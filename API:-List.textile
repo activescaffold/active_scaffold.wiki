@@ -10,12 +10,20 @@ config.list.always_show_create = true
 
 h2. always_show_search <small><em>global local</em></small>
 
-The always show search option always show the search form while on the list view.  This option has no affect if the search action is excluded.  It will in turn display the corresponding search view, regular search, field search, or live search.  This option does not display the search action link, and removes the close option from the search container because the search is always showing.
+The always show search option always show the search form while on the list view.  This option has no affect if the search and field_search action is excluded.  It will in turn display the corresponding search view, regular search or field search.  This option does not display the search action link, and removes the close option from the search container because the search is always showing.
+
+It can be set to :search or :field_search, so that kind of search is always displayed when both searches, search and field_search, are enabled.
 
 Examples:
 
 ```rb
 config.list.always_show_search = true
+```
+
+```rb
+config.actions.swap :search, :field_search
+config.actions << :search
+config.list.always_show_search = :search
 ```
 
 h2. association_join_text <small><em>global local v2.4+</em></small>
