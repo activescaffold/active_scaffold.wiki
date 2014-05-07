@@ -33,7 +33,7 @@ Examples:
 
 ```ruby
 config.columns[:price].calculate = :sum
-config.columns[:price].calculate = :avg
+config.columns[:price].calculate = :average
 ```
 
 h2. clear_link <small><em>v1.1</em></small>
