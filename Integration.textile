@@ -18,6 +18,7 @@ h2. User Interface
 * [[active scaffold config list|https://github.com/activescaffold/active_scaffold_config_list]] Adds UI for columns list configuration per user/session
 * [[bitfields|https://github.com/grosser/bitfields]] Show check boxes for integer bitfields, grouped by bitfield.
 * [[tiny mce|https://github.com/spohlenz/tinymce-rails]] Formatted Text Editor
+* [[chosen|https://github.com/tsechingho/chosen-rails]] Make long, unwieldy select boxes more user friendly
 
 h2. User & role management / Security
 
