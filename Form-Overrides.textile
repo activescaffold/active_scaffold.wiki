@@ -69,7 +69,7 @@ Example:
 <%= text_area :record, :description, :cols => 25, :rows => 10 %>
 ```
 
-Partial gets some local variables, _column_, _only_value_, _scope_, _col_class_, _record_. Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the current column is sent in the variable @column@ ([[API: Column]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access configuration of other columns by using @active_scaffold_config.columns[:column_name]@.
+Partial gets some local variables, __column__, __only_value__, __scope__, __col_class__, __record__. Sometimes you may wish to access the active scaffold configuration in your partial override.  By default, the current column is sent in the variable @column@ ([[API: Column]]).  The column variable has 3 important attributes: @column.name@, @column.label@, and @column.description@.  You can access configuration of other columns by using @active_scaffold_config.columns[:column_name]@.
 
 @only_value@ indicates if record shouldn't be editable, @scope@ is needed for overrides in subforms, @col_class@ are HTML classes added usually in dl tag, usually in subgrops inside subforms.
 
@@ -94,6 +94,8 @@ Partial gets some local variables, _column_, _only_value_, _scope_, _col_class_,
   </dd>
 </dl>
 ```
+
+In this example, @state@ and @zip@ columns should be present in create/update columns and have a @:hidden@ form_ui or an empty partial override, so they are not displayed twice.
 
 h2. Adding html classes which changes on render field action
 
