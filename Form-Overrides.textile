@@ -98,7 +98,7 @@ Partial gets some local variables, __column__, __only_value__, __scope__, __col_
 In this example, @state@ and @zip@ columns should be added to city column's params:
 
 ```ruby
-conf.columns[:city].params.merge [:state, :zip]
+conf.columns[:city].params.add :state, :zip
 ```
 
 h2. Adding html classes which changes on render field action
