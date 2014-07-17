@@ -95,7 +95,11 @@ Partial gets some local variables, __column__, __only_value__, __scope__, __col_
 </dl>
 ```
 
-In this example, @state@ and @zip@ columns should be present in create/update columns and have a @:hidden@ form_ui or an empty partial override, so they are not displayed twice.
+In this example, @state@ and @zip@ columns should be added to city column's params:
+
+```ruby
+conf.columns[:city].params.merge [:state, :zip]
+```
 
 h2. Adding html classes which changes on render field action
 
