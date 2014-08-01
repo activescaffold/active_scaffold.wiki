@@ -232,7 +232,7 @@ Html options for text input fields, and options for some form interfaces (see Co
 
 options[:format] can be set for:
 * date and time columns, and it will be used as the format argument of I18n.localize to format them.
-* number columns, it can be i18n_number (set by default), currency, percentage or size. i18n_number will use number_with_delimiter for integer columns and number_with_precision for other columns, other options will use number_to_currency, number_to_percentage or number_to_human_size. Options for these helpers can be set in options[:i18n_options].
+* number columns, it can be i18n_number (set by default), currency, percentage or size. i18n_number will use number_with_delimiter, other options will use number_to_currency, number_to_percentage or number_to_human_size. Options for these helpers can be set in options[:i18n_options].
 
 h2. placeholder <small><em>v3.3</em></small>
 
