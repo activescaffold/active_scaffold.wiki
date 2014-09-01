@@ -21,7 +21,7 @@ If you need to run some JS code on displaying a form, such as adding a icon to s
     e.preventDefault();
     $(this).next('.description').toggle();
   });
-  // as:action_success => action link is clicked and form is open (form is in action_link.adapter)
+  // as:action_success => action link is clicked and form/nested list is open (form is in action_link.adapter)
   $(document).on('as:action_success', 'a.as_action', function(e, action_link) {
     if (action_link.adapter) {
       createTooltipButtons(action_link.adapter);
@@ -33,6 +33,7 @@ If you need to run some JS code on displaying a form, such as adding a icon to s
   //                       singular subform is replaced
   //                       list is refreshed
   // as:element_created => subform record in a plural subform is added
+  //                       new record row added to list
   $(document).on('as:element_updated as:element_created', function(e) {
     createTooltipButtons(e.target); 
   });
