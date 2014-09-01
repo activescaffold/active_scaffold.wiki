@@ -185,16 +185,6 @@ Display messages above of columns header instead of below of it
 config.list.messages_above_header = true
 ```
 
-h2. nested_auto_open <small><em>local</em></small>
-
-Auto open a nested scaffolds when there are few records in the list. You have to set a hash, using the nested link as a key and the maximum records number to be in list so nested scaffold is open.
-
-```ruby
-config.list.nested_auto_open = {:players => 1}
-```
-
-Players scaffold will be open automatically when there is only one record in the list, for example after a search.
-
 h2. no_entries_message <small><em>local</em></small>
 
 You can set the message displayed when no items can be found. Default value is @:no_entries@. You can set a different message symbol to get translated with I18n, or set a text with won't be translated. Also, you can change text in your locale file.
