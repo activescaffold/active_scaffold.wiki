@@ -9,6 +9,7 @@ h2. Data handling
 * [[file_column|https://github.com/tekin/file_column]] Images & files support
 * [[active scaffold batch | https://github.com/activescaffold/active_scaffold_batch]] Mass data handling
 * [[active scaffold duplicate | https://github.com/activescaffold/active_scaffold_duplicate]] Clone record gem for Activescaffold
+* [[paper_trail]] Track versions and changes
 
 h2. User Interface
 
