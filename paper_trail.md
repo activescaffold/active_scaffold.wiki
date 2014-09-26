@@ -1,4 +1,4 @@
-PaperTrail bridge adds:
+[PaperTrail](https://github.com/airblade/paper_trail) bridge adds:
 
 - a collection link to deleted action which display deleted_records
 - a member link to PaperTrail::VersionsController which display changes for current record. PaperTrail::VersionsController must be added, not included with ActiveScaffold.
