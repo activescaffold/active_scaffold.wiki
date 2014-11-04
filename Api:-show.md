@@ -21,6 +21,20 @@ The heading used for the Show view. Normally this heading is based on the coreâ€
 ## link <small><em>global local</small></em>
 The action link used to tie the Show view to the List table. See API: Action Link for the options on this setting.
 
+Examples:
+```rb
+# set link label 
+config.show.link.label = "show user"
+    
+# set link title  
+config.show.link.html_options = { :title => "show user details..." }
+
+# render an image as link label  
+config.show.link.label = helpers.image_tag( "show_user_24x32.png", 
+                                            :title => "show user deatils", 
+                                            :alt => "show user", 
+                                            :size => "24x32").html_safe
+```
 ## Overrides
 Need to modify the show command, for example to allow a file download
 
