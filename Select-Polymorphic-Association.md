@@ -22,3 +22,19 @@ class CommentsController < ApplicationController
   end
 end
 ```
+
+In some cases, _send_form_on_update_column_ needs to be enabled, so options for select can be restricted by other column. In that case, when no value is selected on polymorphic association, type column will be nullified, and after_render_field needs to be added to set type column:
+
+```ruby
+class CommentsController < ApplicationController
+  active_scaffold do |conf|
+    [...]
+    conf.columns[:comment_type].send_form_on_update_column = true
+  end
+
+  protected
+  def after_render_field(record, column)
+    record.commentable_type = params[:record][:commentable_type] if record.commentable.nil?
+  end
+end
+```
