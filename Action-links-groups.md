@@ -35,6 +35,7 @@ class TeamsController < ApplicationController
   active_scaffold :team do |conf|
     ....
     conf.action_links.collection.custom do |group| 
+      group.name = I18n.t( '<...>.custom' ) # set the group's name    
       group.add 'dummy1', :confirm => 'are_you_sure', :type => :collection, :method => :put, :position => false
       group.level_2 do |group| 
         group.add 'dummy2', :confirm => 'are_you_sure', :type => :collection, :method => :put, :position => false 
