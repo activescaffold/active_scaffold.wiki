@@ -17,6 +17,7 @@ h2. User Interface
 * [[ancestry|https://github.com/stefankroes/ancestry]] Tree structured associations support
 * [[active scaffold sortable|https://github.com/activescaffold/active_scaffold_sortable]] Drag and drop sorting
 * [[active scaffold config list|https://github.com/activescaffold/active_scaffold_config_list]] Adds UI for columns list configuration per user/session
+* [[active scaffold signaturepad|https://github.com/activescaffold/active_scaffold_signaturepad]] Adds UI for signature on touch devices, using "jquery.signaturepad":https://github.com/thomasjbradley/signature-pad
 * [[bitfields|https://github.com/grosser/bitfields]] Show check boxes for integer bitfields, grouped by bitfield.
 * [[tiny mce|https://github.com/spohlenz/tinymce-rails]] Formatted Text Editor
 * [[chosen|https://github.com/tsechingho/chosen-rails]] Make long, unwieldy select boxes more user friendly
