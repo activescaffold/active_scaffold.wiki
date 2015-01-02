@@ -80,9 +80,9 @@ You may pick:
 
 @:country@ (accepts @:priority@ in the Column#options hash)
 
-@:datepicker@ (this requires the "unobtrusive date picker":http://github.com/scambra/unobtrusive_date_picker plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default). To format input use locale: date.formats.default
+@:date_picker@ (this requires the jquery datepicker, again datepicker specific options can be passed via the Column#options hash, when jquery-ui-rails is installed is used for date and datetime columns by default). To format input use locale: date.formats.default
 
-@datetime_picker@ same as datepicker, but with time controls. Format input with locale time.formats.picker
+@datetime_picker@ same as date_picker, but with time controls. Format input with locale time.formats.picker
 
 @:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem; when gem is installed, it is used for paperclip columns by default)
 
