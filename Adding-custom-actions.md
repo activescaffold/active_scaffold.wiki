@@ -16,12 +16,12 @@ When you add custom actions to a controller which uses ActiveScaffold, probably 
 
 One of the easiest actions you can add, is an action which refreshes the list. It could be an action which changes some filtering, for example.
 
-Action links will be rendered inline by default, but you must remember to set :position to false, because your action won't return html code. You can use `:index` action setting a label and some params. You can set some conditions in conditions from collection when some params are present, or maybe you can set some columns in the params and conditions will be added automatically.
+Action links will be rendered inline by default, but you must remember to set :position to false, because your action won't return html code. You can use `:index` action setting a label and some parameters. You can set some conditions in conditions from collection when some parameters are present, or maybe you can set some columns in the parameters and conditions will be added automatically.
 
 ```ruby
   class InvoicesController < ApplicationController
     active_scaffold do |config|
-      config.action_links.add :index, :label => 'Show paid', :params => {:paid => true}, :position => false
+      config.action_links.add :index, :label => 'Show paid', :parameters => {:paid => true}, :position => false
       # it will fiter records with paid set to true
       [more configuration]
     end
