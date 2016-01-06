@@ -53,7 +53,7 @@ Here's a walkthrough:
           . . .
         end
 
-5. In the child controller’s ActiveScaffold config block, add a column to your ActiveScaffold columns array that will display the related data from the parent class/table. The name of this column **must** be the name of the foreign key column in the child table, minus the _id at the end (which ends up being the name of the related table). In our example, this leads to the addition of `:customer` in the columns array:
+5. In the child controller’s ActiveScaffold config block, add a column to your ActiveScaffold columns array that will display the related data from the parent class/table. The name of this column **must** be the name of the foreign key column in the child table, minus the _id at the end (which ends up being the name of the related table). (*edit: I have no idea how you can add multiple columns from the related table with these naming requirements*)  In our example, this leads to the addition of `:customer` in the columns array:
 
         class OrdersController < ApplicationController
           active_scaffold :order do |config|
@@ -65,8 +65,6 @@ Here's a walkthrough:
 
           end
         end
-
-Just in case the question occurs to you: no, I have no idea how you would add multiple columns from a single related table given these naming requirements. Someone more knowledgeable will need to edit this with the answer.
 
 6. To speed things up a bit, tell ActiveScaffold to load parent table data as soon as possible. In our example, this leads to the following addition to the child controller's ActiveScaffold config area:
 
