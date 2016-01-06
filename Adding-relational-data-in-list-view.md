@@ -21,7 +21,7 @@ Here's a walkthrough:
 
 1. Verify you’ve got a straightforward ActiveScaffold view working for the child. That process is outside the scope of this answer, but see [the Getting Started page](https://github.com/activescaffold/active_scaffold/wiki/Getting-Started) for some straightforward instructions.
 
-2. Add a foreign key in the **child** table. In Rails Migration-speak, this requires the creation of the tables, with the foreign ID field in the child table, and then “add_foreign_key [*child table symbol*], [*parent table symbol*]”  In my case here’s the full migration:
+2. Add a foreign key in the **child** table. This requires the creation of the parent and child tables. For everything to work well, the foreign key field in the child table must be named as the singular form of the parent table with _id tacked on the end. To complete this, your migration also needs “add_foreign_key [*child table symbol*], [*parent table symbol*]”  In the example's case, here’s the full migration:
 
         class CustomerOrderAdd < ActiveRecord::Migration
           def change
@@ -51,7 +51,7 @@ Here's a walkthrough:
           . . .
         end
 
-5. In the child controller’s ActiveScaffold config block, add a column to your ActiveScaffold columns array that will display the related data from the parent class/table. Name this whatever you’d like to name it. Keep in mind you’ll need to use this in the remaining steps. In our example, this leads to the addition of `:customer_name` in the columns array:
+5. In the child controller’s ActiveScaffold config block, add a column to your ActiveScaffold columns array that will display the related data from the parent class/table. The name of this column **must** be the name of the id column in the child table, minus the _id at the end. In our example, this leads to the addition of `:customer_name` in the columns array:
 
         class OrdersController < ApplicationController
           active_scaffold :order do |config|
