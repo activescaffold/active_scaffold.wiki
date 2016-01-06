@@ -1,4 +1,6 @@
-While there is a lot of documentation in the wiki on ActiveScaffold API functions having to do with associations, I couldn't find anything about the basics of showing relational data. After my question on this sat unnoticed for two days on StackOverflow while I was puzzling it out, I thought I'd post this in case it's helpful to others.
+While there is a lot of documentation in the wiki on ActiveScaffold API functions having to do with associations, I couldn't find anything about the basics of showing relational data and enabling creation/editing. After my question on this sat unnoticed for two days on StackOverflow while I was puzzling it out, I thought I'd post this in case it's helpful to others.
+
+In case it makes a difference, this is specifically for ActiveScaffold version 3.3.0.
 
 I'll be using a Customer and Order example below (i.e. a Customer can have multiple Orders, and we want the Customer's name to show in the Order's ActiveScaffold view). The data structure is deliberately kept very simple. Also, I took the "tell them everything" approach with this documentation, so feel free to skip ahead to what you actually need.
 
@@ -14,14 +16,14 @@ There are four basic steps to this process.
 1. Set up the relationship in the database.
 2. Set up the relationship in Rails.
 3. Configure ActiveScaffold so it knows what you want to do.
-4. Add a property to the child model that returns the data you want to display.
+4. Add a property to the child model that returns the data you want to display in list view.
 
 
 Here's a walkthrough:
 
 1. Verify you’ve got a straightforward ActiveScaffold view working for the child. That process is outside the scope of this answer, but see [the Getting Started page](https://github.com/activescaffold/active_scaffold/wiki/Getting-Started) for some straightforward instructions.
 
-2. Add a foreign key in the **child** table. This requires the creation of the parent and child tables. For everything to work well, the foreign key field in the child table must be named as the singular form of the parent table with _id tacked on the end. To complete this, your migration also needs “add_foreign_key [*child table symbol*], [*parent table symbol*]”  In the example's case, here’s the full migration:
+2. Add a foreign key in the **child** table. This requires the creation of the parent and child tables. For editing and creating to work, the foreign key field in the child table **must** be named as the singular form of the parent table with _id tacked on the end. To complete this, your migration also needs “add_foreign_key [*child table symbol*], [*parent table symbol*]”  In the example's case, here’s the full migration:
 
         class CustomerOrderAdd < ActiveRecord::Migration
           def change
@@ -51,7 +53,7 @@ Here's a walkthrough:
           . . .
         end
 
-5. In the child controller’s ActiveScaffold config block, add a column to your ActiveScaffold columns array that will display the related data from the parent class/table. The name of this column **must** be the name of the id column in the child table, minus the _id at the end. In our example, this leads to the addition of `:customer_name` in the columns array:
+5. In the child controller’s ActiveScaffold config block, add a column to your ActiveScaffold columns array that will display the related data from the parent class/table. The name of this column **must** be the name of the foreign key column in the child table, minus the _id at the end (which ends up being the name of the related table). In our example, this leads to the addition of `:customer` in the columns array:
 
         class OrdersController < ApplicationController
           active_scaffold :order do |config|
@@ -59,10 +61,12 @@ Here's a walkthrough:
             config.list.sorting = [{customer_id: :asc}]
             config.list.per_page = 30
 
-            config.columns = [:id, :order_desc, :customer_name]
+            config.columns = [:id, :order_desc, :customer]
 
           end
         end
+
+Just in case the question occurs to you: no, I have no idea how you would add multiple columns from a single related table given these naming requirements. Someone more knowledgeable will need to edit this with the answer.
 
 6. To speed things up a bit, tell ActiveScaffold to load parent table data as soon as possible. In our example, this leads to the following addition to the child controller's ActiveScaffold config area:
 
