@@ -111,7 +111,7 @@ Example:
 
 ```rb
 def custom_finder_options
-  {:order => "some_field = #{some_magic_value} DESC, another_field ASC NULLS LAST"}
+  {:reorder => "some_field = #{some_magic_value} DESC, another_field ASC NULLS LAST"}
 end
 ```
 
@@ -255,7 +255,7 @@ If you need more complicated sorting, try to use @custom_finder_options@ control
 protected
 
   def custom_finder_options
-    {:order => "some_field = #{some_magic_value} DESC, another_field ASC NULLS LAST"}
+    {:reorder => "some_field = #{some_magic_value} DESC, another_field ASC NULLS LAST"}
   end
 ```
 
