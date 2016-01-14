@@ -105,7 +105,7 @@ Overrides default includes used for count sql query. Use to speed up query to co
 
 h2. custom_finder_options <small><em>controller method</em></small>
 
-If you want to add custom options, e.g. grouping or sorting to the find(:all) used by List, then define this method. It may return hash with symbol keys, such as @:order@ (or @:reorder@), @:group@, @:having@, etc. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
+If you want to add custom options, e.g. grouping or sorting to the find(:all) used by List, then define this method. It may return hash with symbol keys, such as @:reorder@, @:group@, @:having@, etc. And as an instance method on the controller, it has access to params and session and all the standard good stuff.
 
 Example:
 
