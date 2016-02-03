@@ -1,6 +1,6 @@
 When ActiveScaffold displays a dropdown on the form of records to associate with the current record (the one being edited or created), it has to decide which records should be present. The default behavior is to display “orphaned” (unassociated) records for :has_one and :has_many associations, and to display all records for :belongs_to and :has_and_belongs_to_many, sorted by to_label method.
 
-You may want to display all records every time, or you may want to impose extra conditions. The solution is to create a method called @options_for_association_conditions@ in your controller’s helper file. This method accepts an AssociationReflection object and returns SQL conditions (in any of the common formats).
+You may want to display all records every time, or you may want to impose extra conditions. The solution is to create a method called @options_for_association_conditions@ in your controller’s helper file. This method accepts an AssociationReflection object and current record, and returns SQL conditions (in any of the common formats).
 
 This method is used in association columns with :select form_ui too.
 
@@ -8,7 +8,7 @@ For example, let’s say that you have a UsersController, and that a User has_an
 
 ```rb
 module UsersHelper
-  def options_for_association_conditions(association)
+  def options_for_association_conditions(association, record)
     if association.name == :role
       ['roles.id != ?', Role.find_by_name('admin').id] unless current_user.admin?
     else
@@ -40,7 +40,7 @@ module UsersHelper
 end
 ```
 
-If you want to use scopes to get the associated records, you must override @association_options_find@ method in your controller’s helper file. This method gets the AssociationReflection object and a optional conditions argument. You can invoke super and pass a block, the parent method will invoke the block with the relation so you can invoke scope methods in it.
+If you want to use scopes to get the associated records, you must override @association_klass_scoped@ method in your controller’s helper file. This method gets the AssociationReflection object, association class (or selected class for polymorphic associations) and current record. You can invoke super wich return model class or relation, and you can invoke scope methods on it.
 
 ```rb
 class User < ActiveRecord::Base
@@ -48,9 +48,9 @@ class User < ActiveRecord::Base
 end
 
 module UsersHelper
-  def association_options_find(association, *args)
+  def association_klass_scoped(association, klass, record)
     if association.name == :role
-      super { |relation| relation.with_role('admin') }
+      super.with_role('admin')
     else
       super
     end
