@@ -109,6 +109,8 @@ By default, @config.columns@ contains all of the columns for your model, includi
 
 @config.list.columns@, @config.create.columns@, and @config.update.columns@ inherit their columns from config.columns.  However, some columns are excluded by default: foreign key identifiers such as @`user_id`@, the @`id`@ column, and the @`created/updated_at/on`@  fields.
 
+After v3.4.33 config.update.columns are inherited from config.create.columns, if not defined.
+
 h3. Real, Association, and Virtual Columns
 
 The minimum requirement for an ActiveScaffold column is an accessor on the model. If the accessor is named the same as a database attribute, then it's a "real" column. If the accessor is named the same as an association, then it's an "association" column (these accessors are a special type of virtual column created and managed by ActiveRecord, e.g. @@user.user_group@). Otherwise it's a "virtual" column.
