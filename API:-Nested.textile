@@ -34,13 +34,13 @@ end
 
 # app/controllers/contacts_controller.rb
 class ContactsController < ApplicationController
-  active_scaffold :contacts do | config |
+  active_scaffold :contact do | config |
   end
 end
 
 # app/controllers/companies_controller.rb
 class CompaniesController < ApplicationController
-  active_scaffold :companies do |config|
+  active_scaffold :company do |config|
     config.nested.add_link(:contacts)
   end
 end
