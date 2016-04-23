@@ -4,7 +4,7 @@ p(warning corner). In v2.3 and previous versions format was only @#{column_name}
 
 This override method accepts two arguments: the entire record object and the column. It is your responsibility to retrieve the interesting value from the record.
 
-p(warning corner). Before version 3.3, the override method accepted only a single method, the record object, so would be defined for example as "def phone_column(record)". Since version 3.3 this would be written "def phone_column(record, column)".
+p(warning corner). Before version 3.3, the override method accepted only a single argument, the record object, so would be defined for example as "def phone_column(record)". Since version 3.3 this would be written "def phone_column(record, column)".
 
 This override method is used by List and Show.
 
