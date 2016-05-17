@@ -14,5 +14,5 @@
 * [[Look and Feel Customization]]
 * [[Default values]]: How to set default values for new records in forms or even add logic 
 * [[Adding Custom Actions]]: Bits from ActiveScaffold which you can use to add custom actions
-* [[Customizing with Javascript]]: How to add some JS behavior to your forms in an unobtrusive way.
+* [[Javascript Events and Customization]]: How to add some JS behavior to your forms in an unobtrusive way.
 * [[Speed Up Startup Time]]: How to speed up starting an app with many controllers
