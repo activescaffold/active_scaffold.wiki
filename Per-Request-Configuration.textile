@@ -3,7 +3,7 @@ This is an advanced and experimental technique. It may have unknown quirks.
 Sometimes you need to configure your scaffold differently for each request. At some level you can do this with the security layer, e.g. authorizing/forbidding the update action. But if you need to fiddle with things not covered by the security layer, you can use a before_filter to modify the configuration per-request. The basic setup is like this:
 
 ```rb
-before_filter :update_table_config
+before_action :update_table_config
 
 def update_table_config         
   if current_user
