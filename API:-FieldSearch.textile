@@ -61,7 +61,7 @@ When a drop down (select) is used, the "false" option will use LIKE with no wild
 config.field_search.text_search = false
 ```
 
-h1. [[API: Column|Column]] related methods
+h1. [[API: Column]] related methods
 
 h2. search_ui <small><em>local</em></small>
 
