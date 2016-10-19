@@ -28,3 +28,18 @@ class PeopleController < ApplicationController
   end
 end
 ```
+
+Setting options in config block works for static options. If different options must be used in different requests, because they depend on signed in user or other record's columns, active_scaffold_enum_options helper may be overrided:
+
+```rb
+# app/helpers/people_helper.rb
+module PeopleHelper
+  def active_scaffold_enum_options(column, record)
+    if column == :sex
+      # return array of value, text arrays, or array of symbols
+    else
+      super
+    end
+  end
+end
+
