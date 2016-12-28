@@ -95,6 +95,21 @@ Most methods are defined on the instance level (e.g. @def authorized_for_update?
 
 @self.authorized_for_create?@ is used for both the create action and action links with create crud type, so it must be used to disallow creating a record, because it will disallow access to new and create actions.
 
+Instance methods can return a string with reason for disallowing action, if string is returning to disallow actions, config.security.not_authorized_reason must be enabled in ActiveScaffold.set_defaults block:
+
+```ruby
+# application_controller or initializer
+ActiveScaffold.set_defaults do |config|
+    config.security.not_authorized_reason = true
+end
+
+# model
+def authorized_for_update?
+  return 'reason for not authorized' unless authorized
+  true
+end
+```
+
 h3. Tips for Defining Model Security Methods
 
 ActiveScaffold's permissions system actually makes the current user available to your records via the @:current_user@ method. This lets you actually pay attention to who's logged in and what their roles/permissions are. You should still be prepared to handle the current_user.nil? scenario, though. The current_user may not exist for anonymous users, during cron scripts, or if the model is accessed outside of a request/response cycle.
