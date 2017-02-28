@@ -213,7 +213,7 @@ What kind of pagination to use:
 
 h2. per_page <small><em>global local</em></small>
 
-How many records to show on each page. Set to something ridiculously high to effectively disable pagination. Default is 15.
+How many records to show on each page. Default is 15.
 
 h2. refresh_with_header <small><em>global local v3.3+</em></small>
 
