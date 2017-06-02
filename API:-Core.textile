@@ -252,7 +252,7 @@ This _class_ method accepts an ActiveRecord::Base klass and returns an ActionCon
 Example:
 
 ```rb
-class class Admin::Scaffold::ScaffoldTableController < Admin::Scaffold::BaseController
+class Admin::Scaffold::ScaffoldTableController < Admin::Scaffold::BaseController
   protected
 
   def self.active_scaffold_controller_for(klass)
