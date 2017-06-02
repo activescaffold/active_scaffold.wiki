@@ -257,7 +257,7 @@ class Admin::Scaffold::ScaffoldTableController < Admin::Scaffold::BaseController
 
   def self.active_scaffold_controller_for(klass)
     return FooController if klass == Bar
-    return "#{klass}ScaffoldController".constantize rescue super
+    super
   end
 end
 ```
