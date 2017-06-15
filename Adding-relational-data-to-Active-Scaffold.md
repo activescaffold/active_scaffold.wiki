@@ -25,6 +25,7 @@ Here's a walkthrough:
 
 2. Add a foreign key in the **child** table. This requires the creation of the parent and child tables. For editing and creating to work, the foreign key field in the child table **must** be named as the singular form of the parent table with _id tacked on the end. To complete this, your migration also needs “add_foreign_key [*child table symbol*], [*parent table symbol*]”  In the example's case, here’s the full migration:
 
+    ```ruby
         class CustomerOrderAdd < ActiveRecord::Migration
           def change
             create_table(:customers, primary: :target_group_id) do |t|
@@ -39,22 +40,28 @@ Here's a walkthrough:
             add_foreign_key :orders, :customers
           end
         end
+    ```
 
 3. In the parent class, add `has_many *child object symbol plural form*`  In our example, this would be:
 
+    ```ruby
         class Customer < ActiveRecord::Base
           has_many :orders
         end
+    ```
 
 4. In the child class, add `belongs_to *parent object symbol singular form*`  Again in our example, this leads to:
 
+    ```ruby
         class Order < ActiveRecord::Base
           belongs_to :target_group
           . . .
         end
+    ```
 
 5. In the child controller’s ActiveScaffold config block, add a column to your ActiveScaffold columns array that will display the related data from the parent class/table. The name of this column **must** be the name of the foreign key column in the child table, minus the _id at the end (which ends up being the name of the related table). (*edit: I have no idea how you can add multiple columns from the related table with these naming requirements*)  In our example, this leads to the addition of `:customer` in the columns array:
 
+    ```ruby
         class OrdersController < ApplicationController
           active_scaffold :order do |config|
             config.label = 'Customer Orders'
@@ -65,15 +72,20 @@ Here's a walkthrough:
 
           end
         end
+    ```
 
 6. To speed things up a bit, tell ActiveScaffold to load parent table data as soon as possible. In our example, this leads to the following addition to the child controller's ActiveScaffold config area:
 
+    ```ruby
         config.columns[:customer_name].includes = :customer]
+    ```
 
 7. Add a function in your child model named exactly the same as the new column name you added to the ActiveScaffold columns array. In this function, type out the related class/table name with a dot at the end, then the property/column name you want to actually show. In the example, this looks like:
 
+    ```ruby
         def customer_name
           customer.full_name
         end
+    ```
 
 8. Hit your ActiveScaffold index view for the child class/table. Your value should now be in place.
