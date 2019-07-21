@@ -11,6 +11,13 @@ The set of searchable columns. This list defaults to the textual database fields
 config.field_search.columns = :user_type, :widget_id, :name, :owner, :status
 ```
 
+For virtual columns you must also set the "search_sql" option or the field will not appear on the search form.
+
+```rb
+config.columns[:admin_roles].search_sql = 'users.role_id'
+```
+The value of "search_sql" will also be available in the [[Search Overrides]] condition_for_x method in case you need to customize the search SQL.
+
 h2. default_params <small><em>local</em></small>
 
 Set the default params for some fields.
