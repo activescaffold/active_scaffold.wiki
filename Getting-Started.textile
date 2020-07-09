@@ -14,7 +14,7 @@ gem 'active_scaffold'
 
 Then you need to add active_scaffold to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files:
 
-in @Rails.root/app/assets/stylesheets/application.css@
+in @Rails.root/app/assets/stylesheets/application.css (or application.scss)@
 ```css
 *= require active_scaffold
 ```
