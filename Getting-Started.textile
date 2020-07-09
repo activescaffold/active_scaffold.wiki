@@ -43,7 +43,7 @@ First let's introduce the *global* config block. You probably noticed that the a
 
 ```rb
 # config/initializers/active_scaffold.rb
-ActiveScaffold.set_defaults do |config| 
+ActiveScaffold.defaults do |config| 
   config.ignore_columns.add [:created_at, :updated_at, :lock_version]
 end
 ```
