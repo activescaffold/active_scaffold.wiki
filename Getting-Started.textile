@@ -24,6 +24,12 @@ in @Rails.root/app/assets/javascripts/application.js@
 //= require active_scaffold
 ```
 
+Finally, install the routes:
+
+```sh
+rails g active_scaffold:install
+```
+
 h2. Your First ActiveScaffold
 
 Use @active_scaffold@ or @active_scaffold_controller@ generators instead of resource or controller generators in rails 3. They will create controllers with active_scaffold enabled, as well as active_scaffold routes:
