@@ -14,6 +14,10 @@ class UsersController < ActionController::Base
     config.columns[:roles].search_sql = 'roles.name'
     config.search.columns << :roles
     config.columns[:user_type].search_ui = :select
+
+    #to swap field_search and search
+    config.actions.swap :search, :field_search
+    config.field_search.link.parameters = {:kind => :field_search}
   end
 end
 ```
