@@ -52,5 +52,16 @@ gem 'caxlsx_rails'
 #run Bundle install
 bundle install
 ```
-
-
+### Create app/assets/javascripts/application.js, 
+The new architecture has moved the javascript folder and renamed it!
+```
+//= require jquery
+//= require jquery_ujs
+//= require_tree .
+//= require active_scaffold
+```
+### Precompile the application.js
+config/initializers/assets.rb
+```
+Rails.application.config.assets.precompile += %w( application.js )
+```
