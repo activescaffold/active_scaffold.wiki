@@ -53,7 +53,7 @@ gem 'caxlsx_rails'
 bundle install
 ```
 ### Create app/assets/javascripts/application.js, 
-The new architecture has moved the javascript folder and renamed it!
+The new Rails 6 architecture has moved the javascript folder and renamed it!
 ```
 //= require jquery
 //= require jquery_ujs
@@ -64,4 +64,48 @@ The new architecture has moved the javascript folder and renamed it!
 config/initializers/assets.rb
 ```
 Rails.application.config.assets.precompile += %w( application.js )
+```
+### Add this javascript include to main layout
+```
+<%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+```
+
+### Setup your rails app for Active Scaffold
+```
+bundle exec rails g active_scaffold:install
+```
+
+### Create a resource (use a generator to make life easy!)
+```
+rails g active_scaffold:resource vehicle m_id:integer chassis:string type:string yr_made:string yr_ended:string doors:string drive_train:string e_mnt:string hp:integer trq:integer e_id:integer trans:string
+```
+### Run the migration created to build the new resource
+```
+bundle exec rails db:migrate
+```
+
+### Modify controller to setup for both search and field search and Export
+```
+conf.actions << :field_search
+conf.field_search.link.parameters = {:kind => :field_search}
+conf.field_search.link.label = 'Field Search'
+
+#For excel export
+conf.actions << :export
+conf.export.default_file_format = 'xslx'
+```
+### Add Stylesheets for Active Scaffold and Active Scaffold Export
+app/assets/stylesheets/application.css
+```
+*= require active_scaffold
+*= require active_scaffold_export
+```
+### Start the Rails Server
+```
+bundle exec rails s
+```
+
+### Navigate to newly created resource
+```
+http://localhost:3000/vehicles
 ```
