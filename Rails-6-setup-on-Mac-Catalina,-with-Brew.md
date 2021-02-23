@@ -31,7 +31,14 @@ This may be necessary to not use an old/default version of bundler.  It was for 
 ```
 gem update --system
 ```
-###Create the Rails app
+### Create the Rails app
+setup for mysql, and with a specified version of Rails (Must be Pre 6.1)
+```
+#create the new Rails app
+rails _6.0.3.5_ new myapp -d mysql
+```
+
+### setup the application for Active Scaffold
 ```
 #Add to Gemfile
 gem 'active_scaffold', '3.6.0.rc2'
