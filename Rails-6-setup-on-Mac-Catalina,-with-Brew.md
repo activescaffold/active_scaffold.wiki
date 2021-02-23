@@ -20,8 +20,30 @@ gem install mysql2  -v '0.5.3' -- \
 --with-ldflags=-L/usr/local/opt/openssl@1.1/lib
 ```
 
-### Create a folder for your application
+Create a folder for your application
 ```
 mkdir rails6app
 cd rails6app/
 ```
+
+### Fix Default version of bundler
+This may be necessary to not use an old/default version of bundler.  It was for me.
+```
+gem update --system
+```
+###Create the Rails app
+```
+#Add to Gemfile
+gem 'active_scaffold', '3.6.0.rc2'
+gem 'jquery-rails'
+
+#For Export to excel, add these
+gem "active_scaffold_export"
+gem 'caxlsx'
+gem 'caxlsx_rails'
+
+#run Bundle install
+bundle install
+```
+
+
