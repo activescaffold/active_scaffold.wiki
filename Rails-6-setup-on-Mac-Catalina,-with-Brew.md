@@ -1,6 +1,6 @@
 These notes should work to build a new Rails6 project, using Active Scaffold, on a Mac.  Tested by D. Bulgatz using Catalina, 10.15.7 with mysql 5.7, using Brew to install Ruby, mysql, and dependencies
 
-Basic setup of Brew and Bundler
+### Basic setup of Brew and Bundler
 ```
 git -C /usr/local/Homebrew/Library/Taps/homebrew/homebrew-cask fetch --unshallow
 brew update
@@ -12,4 +12,16 @@ rbenv install 2.7.1
 gem install bundler
 Successfully installed bundler-2.2.11gem install rails -v 6.0.3.5
 ```
+### Installing mysql2 Gem
+```
+gem install mysql2  -v '0.5.3' -- \
+--with-mysql-config /usr/local/Cellar/mysql@5.7/5.7.29/bin/mysql_config \
+--with-cppflags=-I/usr/local/opt/openssl@1.1/include \
+--with-ldflags=-L/usr/local/opt/openssl@1.1/lib
+```
 
+### Create a folder for your application
+```
+mkdir rails6app
+cd rails6app/
+```
