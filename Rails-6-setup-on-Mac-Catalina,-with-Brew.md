@@ -43,6 +43,7 @@ rails _6.0.3.5_ new myapp -d mysql
 #Add to Gemfile
 gem 'active_scaffold', '3.6.0.rc2'
 gem 'jquery-rails'
+gem 'jquery-ui-rails' #needed for Date field searches to work
 
 #For Export to excel, add these
 gem "active_scaffold_export"
