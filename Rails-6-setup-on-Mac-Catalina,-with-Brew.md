@@ -50,7 +50,7 @@ rails _6.0.3.5_ new myapp -d mysql
 ### setup the application for Active Scaffold
 ```
 #Add to Gemfile
-gem 'active_scaffold', '3.6.0.rc2'
+gem 'active_scaffold', '3.6.0'
 gem 'jquery-rails'
 gem 'jquery-ui-rails' #needed for Date field searches to work
 
