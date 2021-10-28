@@ -12,12 +12,21 @@ rbenv install 2.7.1
 gem install bundler
 Successfully installed bundler-2.2.11gem install rails -v 6.0.3.5
 ```
-### Installing mysql2 Gem
+### Installing mysql2 Gem for mysql 5.7
 ```
 gem install mysql2  -v '0.5.3' -- \
 --with-mysql-config /usr/local/Cellar/mysql@5.7/5.7.29/bin/mysql_config \
 --with-cppflags=-I/usr/local/opt/openssl@1.1/include \
 --with-ldflags=-L/usr/local/opt/openssl@1.1/lib
+```
+
+### Installing mysql2 Gem for mysql 8.0
+```
+gem install mysql2 -v '0.5.3' -- \
+ --with-mysql-lib=/opt/homebrew/Cellar/mysql/8.0.27/lib \
+ --with-mysql-dir=/opt/homebrew/Cellar/mysql/8.0.27 \
+ --with-mysql-config=/opt/homebrew/Cellar/mysql/8.0.27/bin/mysql_config \
+ --with-mysql-include=/opt/homebrew/Cellar/mysql/8.0.27/include
 ```
 
 Create a folder for your application
