@@ -13,7 +13,7 @@ Names a method on the controller that should return the current_user object, whe
 ```rb
 class ApplicationController < ActionController::Base
 
-  ActiveScaffold.set_defaults do |config|
+  ActiveScaffold.defaults do |config|
     config.security.current_user_method = :current_login
   end
 
