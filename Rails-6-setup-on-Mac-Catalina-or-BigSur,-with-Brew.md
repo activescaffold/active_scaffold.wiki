@@ -2,7 +2,7 @@ These notes should work to build a new Rails6 project, using Active Scaffold, on
 
 ### Basic setup of Brew and Bundler
 ```
-git -C /usr/local/Homebrew/Library/Taps/homebrew/homebrew-cask fetch --unshallow
+# skip this git -C /usr/local/Homebrew/Library/Taps/homebrew/homebrew-cask fetch --unshallow
 brew update
 brew install node
 brew install yarn
