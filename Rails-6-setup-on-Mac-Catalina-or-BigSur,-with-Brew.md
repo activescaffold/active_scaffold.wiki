@@ -119,3 +119,6 @@ bundle exec rails s
 ```
 http://localhost:3000/vehicles
 ```
+
+### Notes on Active Scaffold Export
+be sure to define a to_s (to string) method in each model that will never return nil.  There is a bug in the caxlxs gem that tries to determine the cell type, and it gets handed the active record object, which must respond to to_s or you will get an unhandled exception.
