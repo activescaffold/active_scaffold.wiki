@@ -13,6 +13,9 @@ brew install mysql@5.7
 gem install bundler
 Successfully installed bundler-2.2.11
 gem install rails -v 6.0.3.5
+
+MySQL data directory located at:
+/usr/local/var/mysql
 ```
 ### Installing mysql2 Gem for mysql 5.7
 ```
