@@ -10,12 +10,21 @@ brew install yarn
 brew install rbenv
 rbenv install 2.7.1
 brew install mysql@5.7
-gem install bundler
-gem install rails -v 6.0.3.5
 
 MySQL data directory located at:
 /usr/local/var/mysql
 ```
+
+Create a folder for your application and install gems
+```
+mkdir rails6app
+cd rails6app/
+
+rbenv local 2.7.1
+gem install bundler
+gem install rails -v 6.0.3.5
+```
+
 ### Installing mysql2 Gem for mysql 5.7
 ```
 gem install mysql2  -v '0.5.3' -- \
@@ -31,12 +40,6 @@ gem install mysql2 -v '0.5.3' -- \
  --with-mysql-dir=/opt/homebrew/Cellar/mysql/8.0.27 \
  --with-mysql-config=/opt/homebrew/Cellar/mysql/8.0.27/bin/mysql_config \
  --with-mysql-include=/opt/homebrew/Cellar/mysql/8.0.27/include
-```
-
-Create a folder for your application
-```
-mkdir rails6app
-cd rails6app/
 ```
 
 ### Fix Default version of bundler
