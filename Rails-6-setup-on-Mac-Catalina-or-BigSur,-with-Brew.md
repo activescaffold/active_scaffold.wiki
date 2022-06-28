@@ -1,4 +1,4 @@
-These notes should work to build a new Rails6 project, using Active Scaffold, on a Mac.  Tested by D. Bulgatz using Catalina, 10.15.7 with mysql 5.7, using Brew to install Ruby, mysql, and dependencies
+These notes should work to build a new Rails6 project, using Active Scaffold, on a Mac.  Tested by D. Bulgatz using Catalina, 10.15.7 with mysql 5.7, using Brew to install Ruby, mysql, and dependencies. Updated by Brian Xu using Big Sur 11.6.7.
 
 ### Basic setup of Brew and Bundler
 ```
