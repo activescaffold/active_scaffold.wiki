@@ -9,6 +9,7 @@ brew install yarn
 
 brew install rbenv
 rbenv install 2.7.1
+brew install mysql
 gem install bundler
 Successfully installed bundler-2.2.11gem install rails -v 6.0.3.5
 ```
