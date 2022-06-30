@@ -6,6 +6,7 @@ These notes should work to build a new Rails6 project, using Active Scaffold, on
 brew update
 brew install node
 brew install yarn
+yarn add @rails/webpacker
 
 brew install rbenv
 rbenv install 2.7.4
@@ -119,6 +120,7 @@ app/assets/stylesheets/application.css
 ```
 ### Start the Rails Server
 ```
+bundle update webpacker
 bundle exec rails s
 ```
 
