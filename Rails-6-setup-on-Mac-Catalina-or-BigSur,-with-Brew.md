@@ -102,6 +102,7 @@ bundle exec rails db:migrate
 
 ### Modify controller to setup for both search and field search and Export
 ```
+app/controller/vehicles_controller.rb
 conf.actions << :field_search
 conf.field_search.link.parameters = {:kind => :field_search}
 conf.field_search.link.label = 'Field Search'
