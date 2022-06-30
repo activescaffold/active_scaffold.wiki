@@ -84,6 +84,7 @@ config/initializers/assets.rb
 Rails.application.config.assets.precompile += %w( application.js )
 ```
 ### Add this javascript include to main layout
+app/views/layouts/application.html.erb
 ```
 <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
 ```
