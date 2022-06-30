@@ -66,6 +66,10 @@ gem 'caxlsx_rails'
 #run Bundle install
 bundle install
 ```
+### Setup your rails app for Active Scaffold
+```
+bundle exec rails g active_scaffold:install
+```
 ### Create app/assets/javascripts/application.js, 
 The new Rails 6 architecture has moved the javascript folder and renamed it!
 ```
@@ -83,12 +87,6 @@ Rails.application.config.assets.precompile += %w( application.js )
 ```
 <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
 ```
-
-### Setup your rails app for Active Scaffold
-```
-bundle exec rails g active_scaffold:install
-```
-
 ### Create a resource (use a generator to make life easy!)
 ```
 rails g active_scaffold:resource vehicle m_id:integer chassis:string type:string yr_made:string yr_ended:string doors:string drive_train:string e_mnt:string hp:integer trq:integer e_id:integer trans:string
