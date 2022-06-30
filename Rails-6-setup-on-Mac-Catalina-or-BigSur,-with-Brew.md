@@ -95,6 +95,7 @@ rails g active_scaffold:resource vehicle m_id:integer chassis:string type:string
 ```
 ### Run the migration created to build the new resource
 ```
+If mysql is not currentl running, type mysql.server start in terminal
 bundle exec rails db:migrate
 ```
 
