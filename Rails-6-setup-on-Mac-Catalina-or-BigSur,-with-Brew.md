@@ -87,6 +87,7 @@ Rails.application.config.assets.precompile += %w( application.js )
 app/views/layouts/application.html.erb
 ```
 <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+Ensure this tag exists. 
 ```
 ### Create a resource (use a generator to make life easy!)
 ```
