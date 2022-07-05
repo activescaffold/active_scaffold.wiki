@@ -43,6 +43,12 @@ rails g active_scaffold Model attr1:type attr2:type
 rake db:migrate
 ```
 
+*Note*: On ruby 4+ you should use
+```sh
+rails g active_scaffold:resource Model attr1:type attr2:type
+rake db:migrate
+```
+
 That’s it! Your first ActiveScaffold is up and running.
 
 h2. Starting to Configure
