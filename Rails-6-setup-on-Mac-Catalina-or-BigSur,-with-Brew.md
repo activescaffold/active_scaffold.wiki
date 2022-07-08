@@ -8,7 +8,7 @@ brew install node
 brew install yarn
 
 brew install rbenv
-rbenv install 2.7.`
+rbenv install 2.7.1
 brew install mysql@5.7
 ```
 
