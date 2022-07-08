@@ -31,6 +31,8 @@ gem install mysql2  -v '0.5.3' -- \
 --with-mysql-config /usr/local/Cellar/mysql@5.7/5.7.29/bin/mysql_config \
 --with-cppflags=-I/usr/local/opt/openssl@1.1/include \
 --with-ldflags=-L/usr/local/opt/openssl@1.1/lib
+
+mysql and openssl paths may be different
 ```
 
 ### Installing mysql2 Gem for mysql 8.0 with BigSur (new Cellar location)
