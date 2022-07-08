@@ -10,6 +10,7 @@ brew install yarn
 brew install rbenv
 rbenv install 2.7.1
 brew install mysql@5.7
+brew install shared-mime-info
 ```
 
 Create a folder for your application and install gems
