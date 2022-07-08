@@ -124,7 +124,7 @@ app/assets/stylesheets/application.css
 ```
 ### Start the Rails Server
 ```
-bundle update webpacker
+rails webpacker:install  or  bundle update webpacker
 bundle exec rails s
 ```
 
