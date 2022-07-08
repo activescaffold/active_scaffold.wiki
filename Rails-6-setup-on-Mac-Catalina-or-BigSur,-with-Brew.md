@@ -6,10 +6,9 @@ These notes should work to build a new Rails6 project, using Active Scaffold, on
 brew update
 brew install node
 brew install yarn
-yarn add @rails/webpacker
 
 brew install rbenv
-rbenv install 2.7.4
+rbenv install 2.7.`
 brew install mysql@5.7
 ```
 
@@ -18,7 +17,9 @@ Create a folder for your application and install gems
 mkdir rails6app
 cd rails6app/
 
+rbenv init
 rbenv local 2.7.1
+yarn add @rails/webpacker
 gem install bundler
 gem install rails -v 6.0.3.5
 ```
