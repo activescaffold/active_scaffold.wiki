@@ -8,7 +8,7 @@ brew install node
 brew install yarn
 
 brew install rbenv
-rbenv install 2.7.1
+rbenv install 2.7.6
 brew install mysql@5.7
 brew install shared-mime-info
 ```
@@ -19,10 +19,12 @@ mkdir rails6app
 cd rails6app/
 
 rbenv init
-rbenv local 2.7.1
-yarn add @rails/webpacker
+rbenv local 2.7.6
+
 gem install bundler
-gem install rails -v 6.0.3.5
+gem install webpacker
+yarn add @rails/webpacker
+gem install rails -v 6.1.7.2
 ```
 
 ### Installing mysql2 Gem for mysql 5.7
@@ -53,13 +55,13 @@ gem update --system
 setup for mysql, and with a specified version of Rails (Must be Pre 6.1)
 ```
 #create the new Rails app
-rails _6.0.3.5_ new myapp -d mysql
+rails _6.1.7.2_ new myapp -d mysql
 ```
 
 ### setup the application for Active Scaffold
 ```
 #Add to Gemfile
-gem 'active_scaffold', '3.6.10'
+gem 'active_scaffold', '~>3.6.10'
 gem 'jquery-rails'
 gem 'jquery-ui-rails' #needed for Date field searches to work
 
