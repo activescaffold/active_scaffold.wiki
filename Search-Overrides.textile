@@ -61,3 +61,81 @@ class ApplicationController < ActionController::Base
   end
 end
 ```
+
+Here is an example with a few "virtual" searches setup.  In other words, search on a specific combination of conditions.
+For your virtual search to "show up" takes a bit, best show by example
+
+```rb
+class CachedLinksController < ApplicationController
+  active_scaffold do |config|
+    config.actions = [:list, :show, :field_search, :nested]
+    config.list.columns = [:src_cradle_id, :src_pduid, :src_version, :tgt_cradle_id, :tgt_pduid, :tgt_version, :lnk_type,
+                           :lnk_class, :source_item, :target_item]
+    config.list.per_page = 20
+    config.field_search.columns = [:src_cradle_id, :src_version, :tgt_cradle_id, :tgt_version,
+                                   :lnk_type, :lnk_class, :mod_date, :src_note_type, :tgt_note_type,
+                                   :src_or_tgt_pduid, :dig_it_latest, :src_pduid, :tgt_pduid]
+    config.columns[:src_cradle_id].label = "SRC Cradle ID"
+    config.columns[:tgt_cradle_id].label = "TGT Cradle ID"
+    config.field_search.human_conditions = true
+
+    config.columns.add :src_or_tgt_pduid
+    config.columns[:src_or_tgt_pduid].search_sql = ''
+    config.show.columns.exclude :src_or_tgt_pduid
+
+    config.columns.add :dig_it_latest
+    config.columns[:dig_it_latest].search_ui = :select
+    config.columns[:dig_it_latest].search_sql = ''
+    config.show.columns.exclude :dig_it_latest
+
+  end
+
+  def self.condition_for_src_or_tgt_pduid_column(column, value,like_pattern)
+    ["src_pduid LIKE ? OR tgt_Pduid LIKE ?", value,value] if value != ''
+  end
+
+  def self.condition_for_dig_it_latest_column(column, value, like_pattern)
+    if value == '0'
+      [" (src_latest_budo ='F' OR src_soft_deleted = 'T' OR tgt_soft_deleted ='T' OR tgt_latest_budo ='F') "]
+    elsif value == '1'
+      [" (src_latest_budo ='T' AND src_soft_deleted = 'F' AND tgt_soft_deleted ='F' AND tgt_latest_budo ='T') "]
+    end
+  end
+
+end
+```
+
+```rb
+module CachedLinksHelper
+
+  ...
+
+  def src_or_tgt_pduid_human_condition_column(value, options)
+    "#{CachedLink.human_attribute_name(:src_or_tgt_pduid)} LIKE #{value}"
+  end
+
+  def dig_it_latest_search_column(record, input_name)
+    select :record, :dig_it_latest, options_for_select([["False",0],["True",1]]), {:include_blank => as_('- select -')}, input_name
+  end
+
+  def dig_it_latest_human_condition_column(value, options)
+    if value == '0'
+     return "#{CachedLink.human_attribute_name(:dig_it_latest)}: 
+       (src_latest_budo ='F' OR src_soft_deleted = 'T' OR tgt_soft_deleted ='T' OR tgt_latest_budo ='F') " 
+    elsif value == '1'
+     return  "#{CachedLink.human_attribute_name(:dig_it_latest)}: 
+      (src_latest_budo ='T' AND src_soft_deleted = 'F' AND tgt_soft_deleted ='F' AND tgt_latest_budo ='T') "
+    end
+  end
+
+end
+```
+
+```rb
+class CachedLink < ActiveRecord::Base
+
+  # Define an attribute to "set" from the select UI on the search page
+  attribute :dig_it_latest
+
+end
+```
