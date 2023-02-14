@@ -62,9 +62,12 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-# Searches on Combinations of attributes 
+h2. Searches on Combinations of attributes
+
 Here is an example with a few "virtual" searches setup.  In other words, search on a specific combination of conditions.
-For your virtual search to "show up" takes a bit, best show by example
+For your virtual search to "show up" takes a bit, best shown by example.  
+
+p(warning corner). Note the seemingly un-needed config.columns[:src_or_tgt_pduid].search_sql = '' is needed for the condition/virtual-column to show up on the search form.
 
 ```rb
 class CachedLinksController < ApplicationController
