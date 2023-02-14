@@ -62,7 +62,7 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-## Searches on Combinations of attributes 
+# Searches on Combinations of attributes 
 Here is an example with a few "virtual" searches setup.  In other words, search on a specific combination of conditions.
 For your virtual search to "show up" takes a bit, best show by example
 
