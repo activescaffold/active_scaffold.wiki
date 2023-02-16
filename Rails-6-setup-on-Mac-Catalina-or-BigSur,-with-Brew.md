@@ -88,7 +88,7 @@ The new Rails 6 architecture has moved the javascript folder and renamed it!
 ### Precompile the application.js
 config/initializers/assets.rb
 ```
-Rails.application.config.assets.precompile += %w( application.js )
+bundle exec rails assets:precompile
 ```
 ### Add this javascript include to main layout
 app/views/layouts/application.html.erb
