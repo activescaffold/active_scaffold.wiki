@@ -135,6 +135,8 @@ app/assets/stylesheets/application.css
 rails webpacker:install  or  bundle update webpacker
 bundle exec rails s
 ```
+### Show Routes
+bundle exec rails routes
 
 ### Navigate to newly created resource
 ```
