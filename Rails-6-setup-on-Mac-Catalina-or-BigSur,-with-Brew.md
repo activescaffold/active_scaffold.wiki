@@ -8,7 +8,7 @@ brew install node
 brew install yarn
 
 brew install rbenv
-rbenv install 2.7.6
+rbenv install 2.7.7
 brew install mysql@5.7
 brew install shared-mime-info
 ```
@@ -19,7 +19,7 @@ mkdir rails6app
 cd rails6app/
 
 rbenv init
-rbenv local 2.7.6
+rbenv local 2.7.7
 
 gem install bundler
 gem install webpacker
@@ -29,7 +29,7 @@ gem install rails -v 6.1.7.2
 
 ### Installing mysql2 Gem for mysql 5.7
 ```
-gem install mysql2  -v '0.5.3' -- \
+gem install mysql2  -v '0.5.5' -- \
 --with-mysql-config /usr/local/Cellar/mysql@5.7/5.7.29/bin/mysql_config \
 --with-cppflags=-I/usr/local/opt/openssl@1.1/include \
 --with-ldflags=-L/usr/local/opt/openssl@1.1/lib
@@ -99,6 +99,12 @@ Ensure this tag exists.
 ### Create a resource (use a generator to make life easy!)
 ```
 rails g active_scaffold:resource vehicle m_id:integer chassis:string type:string yr_made:string yr_ended:string doors:string drive_train:string e_mnt:string hp:integer trq:integer e_id:integer trans:string
+
+rails g active_scaffold:resource user auid:string first_name:string last_name:string email:string \
+  encrypted_password:string sign_in_count:integer current_sign_in_at:datetime last_sign_in_at:datetime \
+  current_sign_in_ip:string reset_password_token:string reset_password_sent_at:datetime remember_created_at:datetime \
+  approved:integer 
+
 ```
 ### Run the migration created to build the new resource
 ```
