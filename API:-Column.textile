@@ -151,7 +151,7 @@ active_scaffold :product do |conf|
   conf.columns[:description_html].form_ui = :text_editor
   conf.columns[:description_html].options = {
     :tinymce => { 
-      :theme => 'advanced',
+      :theme => '<theme_name>',
       :editor_css => '/product_editor.css'
     }
   }
