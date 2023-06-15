@@ -1,3 +1,0 @@
-In general using Record Select is as straightforward as one might hope. The following is a list of tips (work in progress):
-
-* :include => ... config option described in recordselect's google-wiki only works to eager loading some associations, but won't be used when counting. So if you want to use association's attributes for looking up stuff you have to overwrite the controller method <code>record_select_include</code>, which returns an array of associations to be included.
