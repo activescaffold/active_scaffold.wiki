@@ -15,9 +15,9 @@ class UsersController < ApplicationController
 end
 
 module UsersHelper
-  def options_for_association_conditions(association)
+  def options_for_association_conditions(association, record)
     if association.name == :book
-      {'books.author_id' => @record.author_id}
+      {'books.author_id' => record.author_id}
     else
       super
     end
