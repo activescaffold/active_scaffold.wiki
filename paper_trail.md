@@ -26,4 +26,18 @@ end
 #app/views/paper_trail/versions/_show.html.erb 
 <% extend "#{@record.class.name.pluralize}Helper".constantize rescue nil %>
 <%= render :super %>
+
+#config/routes.rb
+  namespace :paper_trail do
+     resources :versions, concerns: :active_scaffold
+  end
+```
+For controllers that use paper_trail, 
+for a collection link:  
+```ruby
+  conf.actions = [... :deleted_records ...]
+```
+for a member_link
+```ruby
+  conf.nested.add_link :versions
 ```
