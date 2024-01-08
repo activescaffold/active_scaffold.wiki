@@ -199,6 +199,13 @@ Enable in_place_editor for this column (true, :ajax or false). Defaults to false
 * For columns with form_ui or form override, it will copy the fields from a hidden template in the column header instead of use the default InPlaceEditor.
 * If inplace_edit is set to :ajax, an AJAX request will be made to get the field, that option is needed for in place editing with some form_ui, such as :record_select or :chosen.
 
+```ruby
+active_scaffold :users do | config |
+  config.columns[:title].inplace_edit = true # uses JS to show string field, or copy from UI from list header, same UI for each row, no AJAX request
+  config.columns[:title].inplace_edit = :ajax # uses JS request to render UI in the server
+end
+```
+
 h2. inplace_edit_update <small><em>v3.3+</em></small>
 
 Enable updating columns, row or table after updating the column with in_place_editor. Default is nil, which will update only the column,
@@ -207,6 +214,15 @@ Possible values are:
 * @:columns@ to update some columns, defined with @update_columns@ attribute. If some column has update_columns, they will be updated too, avoiding circular dependencies.
 * @:row@ to update the row. It must be used if action_links can change after updating the column, for example due to permission checks.
 * @:table@ to update the table.
+
+```ruby
+active_scaffold :users do | config |
+  config.columns[:status].inplace_edit_update = :row # refreshes the whole row
+  config.columns[:favorite].inplace_edit_update = :table # refreshes the whole table
+  config.columns[:approve_reason].inplace_edit_update = :columns # refreshes the columns defined in next line
+  config.columns[:approve_reason].update_columns = [:approved_at] # refreshes the columns defined in next line
+end
+```
 
 h2. label
 
