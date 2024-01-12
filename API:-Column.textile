@@ -70,7 +70,7 @@ Association columns, by default renders the whole subform that lets you actually
 
 You may pick:
 
-@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns)
+@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns), and @- select -@ option (or the label set in options[:include_blank]) if the column can be null.
 
 @:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
 
@@ -82,7 +82,9 @@ You may pick:
 
 @:date_picker@ (this requires the jquery datepicker, again datepicker specific options can be passed via the Column#options hash, when jquery-ui-rails is installed is used for date and datetime columns by default). To format input use locale: date.formats.default
 
-@datetime_picker@ same as date_picker, but with time controls. Format input with locale time.formats.picker
+@:datetime_picker@ same as date_picker, but with time controls. Format input with locale time.formats.picker
+
+@:draggable@ same as @:select@ with @:draggable_lists@ option, see explanation below.
 
 @:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem; when gem is installed, it is used for paperclip columns by default)
 
