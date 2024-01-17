@@ -101,14 +101,14 @@ Valid options:
 ** a hash with html options, all keys will be added as tag attributes
 ** a hash with options for the select rails method:
 ```rb
-config.columns[:name].options = {:include_blank => 'some text'}
+config.columns[:role].options = {:include_blank => 'some text'}
 ```
 ** the :optgroup in options hash will be used to build a grouped options
 
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
 ```rb
-config.columns[:name].options = {:draggable_lists => true}
+config.columns[:roles].options = {:draggable_lists => true}
 ```
 
 * For other columns:
@@ -119,7 +119,7 @@ config.columns[:name].options = {:options => [['some text', 'some value'], ['ano
 ```
 *** options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
 ```ruby
-config.columns[:name].options = {:options => [:some_value, :another value]}
+config.columns[:name].options = {:options => [:some_value, :another_value]}
 ```
 ```yaml
 #translation
@@ -160,7 +160,7 @@ active_scaffold :product do |conf|
 end
 ```
 
-@:textarea@ (accepts @:cols@ and @:rows@ in the Column#options hash)
+@:textarea@ (accepts @:cols@, @:rows@ and @:size@ in the Column#options hash)
 
 @:usa_state@ (accepts @:priority@ in the Column#options hash)
 
@@ -177,6 +177,14 @@ Since 3.3.0 version, there are available some of the HTML5 form controls:
 @:slider@ is same as @:number@, but will be rendered as a slider control.
 
 Some examples and screenshots available on "appropriate pull request page":https://github.com/activescaffold/active_scaffold/pull/173 .
+
+The options for the form_ui can be provided next to the form_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the form_ui from other column's options not related to the form_ui, which may pollute the html tag.
+
+```rb
+config.columns[:roles].form_ui = :select, {label_method: :human_label, draggable_lists: true}
+```
+
+These options can be read with @form_ui_options@ method if needed: @config.columns[:roles].form_ui_options@
 
 h2. includes
 
