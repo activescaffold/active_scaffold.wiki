@@ -178,7 +178,7 @@ Since 3.3.0 version, there are available some of the HTML5 form controls:
 
 Some examples and screenshots available on "appropriate pull request page":https://github.com/activescaffold/active_scaffold/pull/173 .
 
-The options for the form_ui can be provided next to the form_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the form_ui from other column's options not related to the form_ui, which may pollute the html tag.
+Since v3.7, the options for the form_ui can be provided next to the form_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the form_ui from other column's options not related to the form_ui, which may pollute the html tag.
 
 ```rb
 config.columns[:roles].form_ui = :select, {label_method: :human_label, draggable_lists: true}
@@ -252,6 +252,16 @@ If a column has a special presentation you may pick an option here. Form_ui is u
 
 @:text@ (used automatically in text type columns, accepts @:truncate@ in the Column#options hash to set truncate length, default is 50)
 
+Since v3.7, the options for the list_ui can be provided next to the list_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the list_ui from other column's options not related to the list_ui, which may pollute the html tag.
+
+```rb
+config.columns[:description].list_ui = :text, {truncate: 30}
+```
+
+These options can be read with @list_ui_options@ method if needed: @config.columns[:description].list_ui_options@
+If no list_ui is defined, and form_ui is defined with options, list_ui_options will return the form_ui_options too, but if list_ui is defined without options, list_ui_options will never return form_ui_options.
+
+
 h2. options
 
 Html options for text input fields, and options for some form interfaces (see Column#form_ui and Column#list_ui methods).
@@ -318,6 +328,15 @@ For all other columns, you may pick:
 
 Association columns can use search ui from above to search in some field (setting search_sql)
 
+Since v3.7, the options for the search_ui can be provided next to the search_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the search_ui from other column's options not related to the search_ui, which may pollute the html tag.
+
+```rb
+config.columns[:role].search_ui = :select, {multiple: true}
+```
+
+These options can be read with @search_ui_options@ method if needed: @config.columns[:description].search_ui_options@
+If no search_ui is defined, and form_ui is defined with options, search_ui_options will return the form_ui_options too, but if search_ui is defined without options, search_ui_options will never return form_ui_options.
+
 h2. select_associated_columns <small><em>local v3.2.20</em></small>
 
 *WARNING* Before v3.2.20 this method was named select_columns, added on v2.3
@@ -328,15 +347,15 @@ What columns load from association table when eager loading is disabled. It's on
 # Turn off eager loading
 config.columns[:association_column].includes = nil
 # Select only the name
-config.columns[:association_column]. select_associated_columns = [:name]
+config.columns[:association_column].select_associated_columns = [:name]
 ```
 
 h2. select_columns <small><em>local v3.3</em></small>
 
-What columns load from main table when [API: List]#auto_select_columns is enabled. By default is the own column for real columns and foreign key for belongs_to associations. Must be an array or nil.
+What columns load from main table when [API: List]#auto_select_columns is enabled. By default is the own column for real columns and foreign key for belongs_to associations. Must be an array or nil.
 
 ```ruby
-# Turn off column selection
+# Turn off column selection
 config.columns[:association_column].select_columns = nil
 # Select two columns
 config.columns[:association_column].select_columns = ['name, surname']
@@ -362,6 +381,25 @@ ActiveScaffold::DataStructures::Column.show_blank_record = false
 # And enable blank record to role column
 config.columns[:role].show_blank_record = true
 ```
+
+h2. show_ui
+
+If a column has a special presentation you may pick an option here. List_ui is used if show_ui is not specified and it exists such show_ui. You may pick:
+
+@:horizontal@ (only for associations, to display show columns of the associated records, instead of list values with to_label, columns are displayed horizontally, as a table)
+
+@:text@ (used automatically in text type columns, display the whole value without truncating, using simple_format method from rails, options[:html_options] are passed as html_options argument, and options are passed as options argument too)
+
+@:vertical@ (only for associations, to display show columns of the associated records, instead of list values with to_label, columns are displayed vertically)
+
+Since v3.7, the options for the show_ui can be provided next to the show_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the show_ui from other column's options not related to the show_ui, which may pollute the html tag.
+
+```rb
+config.columns[:description].show_ui = :text, {html_options: {class: 'description'}, wrapper_tag: :div}
+```
+
+These options can be read with @show_ui_options@ method if needed: @config.columns[:description].show_ui_options@
+If no show_ui is defined, and list_ui is defined with options, show_ui_options will return the list_ui_options too, but if show_ui is defined without options, show_ui_options will never return list_ui_options.
 
 h2. sort
 
