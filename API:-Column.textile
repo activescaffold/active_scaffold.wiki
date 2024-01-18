@@ -97,7 +97,7 @@ It supports the option @:add_new@ for singular associations, to add a hidden sub
 @:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
 Valid options:
 * For every column:
-** refresh_link: Adds a refresh link which triggers render_field request, just as changing an option does when update_columns is enabled.
+** :refresh_link adds a refresh link which triggers render_field request, just as changing an option does when update_columns is enabled. It can be a Hash with :text option to change the label of the link (although the default CSS hide text and show an icon), and html options for the link.
 * For associations:
 ** :label_method with method name (as symbol) to use instead of :to_label
 
