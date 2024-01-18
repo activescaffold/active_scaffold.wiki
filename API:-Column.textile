@@ -92,8 +92,12 @@ You may pick:
 
 @:record_select@ for associations only, renders a text box to search.
 
+It supports the option @:add_new@ for singular associations, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
+
 @:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
 Valid options:
+* For every column:
+** refresh_link: Adds a refresh link which triggers render_field request, just as changing an option does when update_columns is enabled.
 * For associations:
 ** :label_method with method name (as symbol) to use instead of :to_label
 
@@ -104,6 +108,7 @@ Valid options:
 config.columns[:role].options = {:include_blank => 'some text'}
 ```
 ** the :optgroup in options hash will be used to build a grouped options
+** :add_new to add a hidden subform to create a new record, and a link to hide select and display the subform
 
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
@@ -144,6 +149,9 @@ config.columns[:name].options = {:include_blank => 'some text'}
 ```
 
 @:radio@ You can define options the same way as @:select@
+
+It supports the option @:add_new@, to add a hidden subform to create a new record, when the radio button to create new is selected.
+
 
 @:text_editor@ (this requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1)
 
