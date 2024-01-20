@@ -1,6 +1,23 @@
 There are different form_ui types in ActiveScaffold, some may be useful for some column types only.
 
-@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns), and @- select -@ option (or the label set in options[:include_blank]) if the column can be null.
+@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns). If the column can be null, will have @- select -@ option (or the label set in options[:include_blank]) if the column can be null.
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/4d324cdd-6327-4d03-b46c-93a1d02063f2!
+
+```rb
+conf.columns[:approved] = :boolean, {include_blank: 'Not Set'}
+```
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/49672a8a-af1f-48be-8077-02be62bb45ac!
+
+Column's options, or options set next to :boolean, are used for @select@ rails helper method. Html options are set under :html_options key.
+
+```rb
+conf.columns[:is_approved].form_ui =  :boolean, {html_options: {title: 'Help on hover'}}
+```
+```html
+<select name="record[is_approved]" class="is_approved-input" id="record_is_approved_2" title="Help on hover">
+```
 
 @:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
 
