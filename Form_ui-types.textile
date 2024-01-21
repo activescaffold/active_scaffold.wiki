@@ -1,4 +1,4 @@
-There are different form_ui types in ActiveScaffold, some may be useful for some column types only.
+There are different form_ui types in ActiveScaffold, some may be useful for some column types only. The form ui types may use options from column's options hash (@conf.columns[:xxx].options = {...}@), or an options hash set next to the type (@conf.columns[:xxx].form_ui = :yyy, {...}@).
 
 h2. Basic types
 
@@ -14,7 +14,7 @@ conf.columns[:approved] = :boolean, {include_blank: 'Not Set'}
 
 !https://github.com/activescaffold/active_scaffold/assets/20515/49672a8a-af1f-48be-8077-02be62bb45ac!
 
-Column's options, or options set next to :boolean, are used for @select@ rails helper method. Html options are set under :html_options key.
+The options are used for the options argument in @select@ rails helper method. Html options argument is read from :html_options key in the options hash.
 
 ```rb
 conf.columns[:is_approved].form_ui = :boolean, {html_options: {title: 'Help on hover'}}
@@ -27,7 +27,7 @@ h3. :checkbox
 
 It renders a checkbox (default for boolean columns which can't be null since v2.4+)
 
-Column's options, or options set next to :checkbox, are used for @check_box@ rails helper method, to set html options in input tag.
+The options are used for the options argument in @check_box@ rails helper method, to set html options in the input tag.
 
 ```rb
 conf.columns[:is_approved].form_ui = :checkbox, {title: 'Help on hover'}
@@ -36,10 +36,31 @@ conf.columns[:is_approved].form_ui = :checkbox, {title: 'Help on hover'}
 <input type="checkbox" name="record[is_approved]" class="is_approved-input" id="record_is_approved_2" title="Help on hover" value="1" />
 ```
 
+h3. :date
 
-@:draggable@ same as @:select@ with @:draggable_lists@ option, see explanation below.
+It renders an input with type date. The options are used as the options argument in @date_field@ rails helper method.
 
-@:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem; when gem is installed, it is used for paperclip columns by default)
+```rb
+conf.columns[:due_on].form_ui = :date, {max: 1.week.since.end_of_week}
+```
+```html
+<input type="date" name="record[due_on]" class="due_on-input text-input" id="record_due_on_2" max="2024-01-28" />
+```
+
+h3. :datetime
+
+It renders an input with type datetime-local. The options are used as the options argument in @datetime_local_field@ rails helper method.
+
+```rb
+conf.columns[:due_at].form_ui = :datetime, {max: 1.week.since.end_of_week}
+```
+```html
+<input type="datetime-local" name="record[due_at]" class="due_at-input text-input" id="record_due_at_2" max="2024-01-28T23:59:59" />
+```
+
+h3. :draggable
+
+It's the same as @:select@ with @:draggable_lists@ option, see explanation at [[select|form_ui types#select]].
 
 @:password@ 
 
@@ -103,6 +124,17 @@ It supports the option @:add_new@, to add a hidden subform to create a new recor
 
 @:textarea@ (accepts @:cols@, @:rows@ and @:size@ in the Column#options hash)
 
+h3. :time
+
+It renders an input with type time. The options are used as the options argument in @time_field@ rails helper method.
+
+```rb
+conf.columns[:due_at].form_ui = :time, {max: 3.hours.since}
+```
+```html
+<input type="time" name="record[due_at]" class="due_at-input text-input" id="record_due_at_2" max="max="11:10:12.317"" />
+```
+
 Since 3.3.0 version, there are available some of the HTML5 form controls:
 
 @:email@ renders text input field, in which modern browsers will accept only well-formed email addresses (old browsers will treat it as simple text input).
@@ -128,6 +160,8 @@ h2. Bridge types
 @:date_picker@ (this requires the jquery datepicker, again datepicker specific options can be passed via the Column#options hash, when jquery-ui-rails is installed is used for date and datetime columns by default). To format input use locale: date.formats.default
 
 @:datetime_picker@ same as date_picker, but with time controls. Format input with locale time.formats.picker
+
+@:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem; when gem is installed, it is used for paperclip columns by default)
 
 @:record_select@ for associations only, renders a text box to search.
 
