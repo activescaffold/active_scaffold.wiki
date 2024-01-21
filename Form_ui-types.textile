@@ -60,7 +60,7 @@ conf.columns[:due_at].form_ui = :datetime, {max: 1.week.since.end_of_week}
 
 h3. :draggable
 
-It's the same as @:select@ with @:draggable_lists@ option, see explanation at [[select|form_ui types#select]].
+It's the same as @:select@ with @:draggable_lists@ option, for plural associations, see explanation at [[select|form_ui types#select]].
 
 h3. :password
 
@@ -122,6 +122,7 @@ conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true, layout: :
 ```rb
 config.columns[:roles].options = {:draggable_lists => true}
 ```
+!https://github.com/activescaffold/active_scaffold/assets/20515/df7dfb6c-a849-4b06-a87f-2aeafd72eba8!
 * For other columns:
 ** a hash with:
 *** options hash or nested array under options key
@@ -164,9 +165,28 @@ conf.columns[:skill_sub_discipline].form_ui = :select, {refresh_link: {title: 'C
 
 h3. :radio
 
-You can define options in the same way as @:select@
+Options can be defined in the same way as @:select@, for singular associations or non-association columns. It will use radio buttons instead of select tag.
+
+```rb
+conf.columns[:level].form_ui =  :radio, {include_blank: 'Not Set', options: ['None', 'Low', 'Medium', 'High', 'Very High']}
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/6b1a62b9-19d4-47b1-b1cf-578de7a31801!
+
+
+```rb
+conf.columns[:skill_sub_discipline].form_ui = :radio
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/82951183-dad8-4a7e-942c-29e72015a3cc!
 
 For singular associations, it supports the option @:add_new@, to add a hidden subform to create a new record, when the radio button to create new is selected (it uses a radio button instead of 'Create New' link).
+
+```rb
+conf.columns[:skill_sub_discipline].form_ui = :radio, {add_new: true}
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/2d1bf4c6-227b-4711-8c24-5b67047dddc8!
+
+@:layout@ and @:hide_subgroups@ are supported in the same way as in @:select@.
+
 
 h3. :textarea
 
