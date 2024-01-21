@@ -62,35 +62,69 @@ h3. :draggable
 
 It's the same as @:select@ with @:draggable_lists@ option, see explanation at [[select|form_ui types#select]].
 
-@:password@ 
+h3. :password
 
-@:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
+It renders an input with type password. Options are passed as options argument in @password_field@ rails helper method, autocomplete defaults to new-password if not set in options hash.
+
+```rb
+conf.columns[:password].form_ui = :password, {size: 20}
+```
+```html
+<input type="password" name="record[password]" class="password-input text-input" id="record_password_2" size="20" autocomplete="new-password" />
+```
+
+h3. :select
+
+For association columns, it renders a select tag (singular associations) or a collection of checkboxes (plural associations), for other columns, it renders a select tag.
+
 Valid options:
-* For every column:
-** :refresh_link adds a refresh link which triggers render_field request, just as changing an option does when update_columns is enabled. It can be a Hash with :text option to change the label of the link (although the default CSS hide text and show an icon), and html options for the link.
+* For columns rendering select tag (singular associations and non-association columns):
+** options for the select rails method.
+```rb
+conf.columns[:skill].form_ui = :select, {include_blank: 'Pick one'}
+```
+```html
+<select name="record[skill]" class="skill-input" id="record_skill_">
+<option value="">Pick one</option>
+</select>
+```
+** html options hash under html_options key
+```rb
+config.columns[:category].options = {html_options: {title: 'Select a category to filter skills'}}
+```
+```html
+<select name="record[category]" class="category-input" id="record_category_" title="Select a category to filter skills">
+```
 * For associations:
 ** :label_method with method name (as symbol) to use instead of :to_label
-
-* For singular associations:
-** a hash with html options, all keys will be added as tag attributes
-** a hash with options for the select rails method:
 ```rb
-config.columns[:role].options = {:include_blank => 'some text'}
+conf.columns[:skill].form_ui = :select, {label_method: :long_label} # Will call long_label on Skill records for the text of each option.
 ```
+* For singular associations:
 ** the :optgroup in options hash will be used to build a grouped options
-** :add_new to add a hidden subform to create a new record, and a link to hide select and display the subform
-
+** :add_new to add a hidden subform to create a new record, and a link 'Create New' to hide the select and display the subform. The subform has a link 'Add Existing' to hide the subform and display the select again.
+```rb
+conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true}
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/5444bd8b-9ed2-4643-b3f6-14f214658a15!
+!https://github.com/activescaffold/active_scaffold/assets/20515/56a1e7f2-a7a8-4fbc-a230-04fa3d02bc89!
+For polymorphic belongs_to, :add_new may be an array with model names which will get the 'Create New' link when is selected in the foreign_type column.
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
 ```rb
 config.columns[:roles].options = {:draggable_lists => true}
 ```
-
 * For other columns:
 ** a hash with:
 *** options hash or nested array under options key
 ```rb
 config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}
+```
+```html
+<select name="record[name]" class="name-input" id="record_name_">
+<option value="some value">some text</option>
+<option value="another value">another text</option>
+</select>
 ```
 *** options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
 ```ruby
@@ -109,14 +143,16 @@ en:
 <option value="some_value">Some translated value</option>
 <option value="another_value">Another translated value</option>
 ```
-*** html options hash under html_options key
+* For every column
+** :refresh_link adds a refresh link, with text refresh and CSS to show an icon, hiding the text. The refresh link triggers render_field request, just as changing an option does when update_columns is enabled. The value can be true, or a Hash with :text option to change the label of the link (although the default CSS hide text and show an icon), and html options for the link.
 ```rb
-config.columns[:name].options = {:html_options => {:onchange => 'some javascript code'}}
+conf.columns[:skill_sub_discipline].form_ui = :select, {refresh_link: {title: 'Click to reload', text: 'Reload'}}
 ```
-*** options for the select rails method
-```rb
-config.columns[:name].options = {:include_blank => 'some text'}
+```html
+<select name="record[skill_sub_discipline]" class="skill_sub_discipline-input" id="record_skill_sub_discipline_"><option value="">- select -</option></select>
+<a class="refresh-link" title="Click to reload" href="/controller/render_field?column=skill_sub_discipline">Reload</a>
 ```
+!https://github.com/activescaffold/active_scaffold/assets/20515/61eaa5e7-4024-45e9-bce6-09be1a2ea325!
 
 @:radio@ You can define options the same way as @:select@
 
