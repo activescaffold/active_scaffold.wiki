@@ -1,6 +1,10 @@
 There are different form_ui types in ActiveScaffold, some may be useful for some column types only.
 
-@:boolean@ renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns). If the column can be null, will have @- select -@ option (or the label set in options[:include_blank]) if the column can be null.
+h2. Basic types
+
+h3. :boolean
+
+It renders a select box with @true@ and @false@ options (default for boolean type columns which can be null since v2.4+, previously default for all boolean type columns). If the column can be null, will have @- select -@ option (or the label set in options[:include_blank]) if the column can be null.
 
 !https://github.com/activescaffold/active_scaffold/assets/20515/4d324cdd-6327-4d03-b46c-93a1d02063f2!
 
@@ -13,33 +17,31 @@ conf.columns[:approved] = :boolean, {include_blank: 'Not Set'}
 Column's options, or options set next to :boolean, are used for @select@ rails helper method. Html options are set under :html_options key.
 
 ```rb
-conf.columns[:is_approved].form_ui =  :boolean, {html_options: {title: 'Help on hover'}}
+conf.columns[:is_approved].form_ui = :boolean, {html_options: {title: 'Help on hover'}}
 ```
 ```html
 <select name="record[is_approved]" class="is_approved-input" id="record_is_approved_2" title="Help on hover">
 ```
 
-@:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
+h3. :checkbox
 
-@:checkbox@ renders a checkbox (default for boolean type columns which can't be null since v2.4+)
+It renders a checkbox (default for boolean columns which can't be null since v2.4+)
 
-@:chosen@ renders a select using "chosen":https://github.com/tsechingho/chosen-rails library. Accepts the same options as :select form_ui, except :draggable_lists. You need to add chosen to Gemfile, assets will be added by ActiveScaffold.
+Column's options, or options set next to :checkbox, are used for @check_box@ rails helper method, to set html options in input tag.
 
-@:country@ (accepts @:priority@ in the Column#options hash)
+```rb
+conf.columns[:is_approved].form_ui = :checkbox, {title: 'Help on hover'}
+```
+```html
+<input type="checkbox" name="record[is_approved]" class="is_approved-input" id="record_is_approved_2" title="Help on hover" value="1" />
+```
 
-@:date_picker@ (this requires the jquery datepicker, again datepicker specific options can be passed via the Column#options hash, when jquery-ui-rails is installed is used for date and datetime columns by default). To format input use locale: date.formats.default
-
-@:datetime_picker@ same as date_picker, but with time controls. Format input with locale time.formats.picker
 
 @:draggable@ same as @:select@ with @:draggable_lists@ option, see explanation below.
 
 @:paperclip@ (this requires the "paperclip":http://github.com/thoughtbot/paperclip gem; when gem is installed, it is used for paperclip columns by default)
 
 @:password@ 
-
-@:record_select@ for associations only, renders a text box to search.
-
-It supports the option @:add_new@ for singular associations, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
 
 @:select@ for associations renders a select box (singular associations) or a collection of checkboxes (plural associations), for other columns renders a select box.
 Valid options:
@@ -99,6 +101,37 @@ config.columns[:name].options = {:include_blank => 'some text'}
 
 It supports the option @:add_new@, to add a hidden subform to create a new record, when the radio button to create new is selected.
 
+@:textarea@ (accepts @:cols@, @:rows@ and @:size@ in the Column#options hash)
+
+Since 3.3.0 version, there are available some of the HTML5 form controls:
+
+@:email@ renders text input field, in which modern browsers will accept only well-formed email addresses (old browsers will treat it as simple text input).
+
+@:url@ renders text input field, in which modern browsers will accept only well-formed URLs.
+
+@:telephone@ renders text input field, in which modern browsers will accept only well-formed phone numbers.
+
+@:number@ in modern browsers will be rendered as spinbox control, that allows only numbers. If there is numericality validators in model for that column, the @max@, @min@ and @step@ attributes will be set automatically, according to them (They can be overriden or manually set in the Column#options hash). In old browsers will be treated as usual text input.
+
+@:slider@ is same as @:number@, but will be rendered as a slider control.
+
+Some examples and screenshots available on "appropriate pull request page":https://github.com/activescaffold/active_scaffold/pull/173 .
+
+h2. Bridge types
+
+@:calendar_date_select@ (this requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin, again plugin specifics can be passed via the Column#options hash, when plugin is installed is used for date and datetime columns by default)
+
+@:chosen@ renders a select using "chosen":https://github.com/tsechingho/chosen-rails library. Accepts the same options as :select form_ui, except :draggable_lists. You need to add chosen to Gemfile, assets will be added by ActiveScaffold.
+
+@:country@ (accepts @:priority@ in the Column#options hash)
+
+@:date_picker@ (this requires the jquery datepicker, again datepicker specific options can be passed via the Column#options hash, when jquery-ui-rails is installed is used for date and datetime columns by default). To format input use locale: date.formats.default
+
+@:datetime_picker@ same as date_picker, but with time controls. Format input with locale time.formats.picker
+
+@:record_select@ for associations only, renders a text box to search.
+
+It supports the option @:add_new@ for singular associations, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
 
 @:text_editor@ (this requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1)
 
@@ -115,20 +148,4 @@ active_scaffold :product do |conf|
 end
 ```
 
-@:textarea@ (accepts @:cols@, @:rows@ and @:size@ in the Column#options hash)
-
 @:usa_state@ (accepts @:priority@ in the Column#options hash)
-
-Since 3.3.0 version, there are available some of the HTML5 form controls:
-
-@:email@ renders text input field, in which modern browsers will accept only well-formed email addresses (old browsers will treat it as simple text input).
-
-@:url@ renders text input field, in which modern browsers will accept only well-formed URLs.
-
-@:telephone@ renders text input field, in which modern browsers will accept only well-formed phone numbers.
-
-@:number@ in modern browsers will be rendered as spinbox control, that allows only numbers. If there is numericality validators in model for that column, the @max@, @min@ and @step@ attributes will be set automatically, according to them (They can be overriden or manually set in the Column#options hash). In old browsers will be treated as usual text input.
-
-@:slider@ is same as @:number@, but will be rendered as a slider control.
-
-Some examples and screenshots available on "appropriate pull request page":https://github.com/activescaffold/active_scaffold/pull/173 .
