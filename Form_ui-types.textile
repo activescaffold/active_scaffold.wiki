@@ -109,6 +109,14 @@ conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true}
 !https://github.com/activescaffold/active_scaffold/assets/20515/5444bd8b-9ed2-4643-b3f6-14f214658a15!
 !https://github.com/activescaffold/active_scaffold/assets/20515/56a1e7f2-a7a8-4fbc-a230-04fa3d02bc89!
 For polymorphic belongs_to, :add_new may be an array with model names which will get the 'Create New' link when is selected in the foreign_type column.
+** :layout, when using add_new, the layout for the subform can be set with this option, instead of using the layout set in subform.layout of the associated controller.
+```rb
+conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true, layout: :vertical}
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/014de5de-6862-4dac-97d3-d11ba462fe16!
+** :hide_subgroups, when using add_new, the column subgroups of the subform can be hidden. By default, subgroups are visible, with no link to hide, but with this option the subgroups will be hidden and there will be a link to show them.
+!https://github.com/activescaffold/active_scaffold/assets/20515/0c7794de-e983-40bf-8f35-fac67426c570!
+!https://github.com/activescaffold/active_scaffold/assets/20515/d1f01772-24ea-4f6f-8928-dfb6c66db7bf!
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
 ```rb
@@ -154,11 +162,15 @@ conf.columns[:skill_sub_discipline].form_ui = :select, {refresh_link: {title: 'C
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/61eaa5e7-4024-45e9-bce6-09be1a2ea325!
 
-@:radio@ You can define options the same way as @:select@
+h3. :radio
 
-It supports the option @:add_new@, to add a hidden subform to create a new record, when the radio button to create new is selected.
+You can define options in the same way as @:select@
 
-@:textarea@ (accepts @:cols@, @:rows@ and @:size@ in the Column#options hash)
+For singular associations, it supports the option @:add_new@, to add a hidden subform to create a new record, when the radio button to create new is selected (it uses a radio button instead of 'Create New' link).
+
+h3. :textarea
+
+It accepts @:cols@, @:rows@ and @:size@ options, for the @text_area@ rails helper method.
 
 h3. :time
 
