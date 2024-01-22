@@ -36,6 +36,17 @@ conf.columns[:is_approved].form_ui = :checkbox, {title: 'Help on hover'}
 <input type="checkbox" name="record[is_approved]" class="is_approved-input" id="record_is_approved_2" title="Help on hover" value="1" />
 ```
 
+h3. :color
+
+It renders an input with type color, to pick a color. If the column can be null, it renders a checkbox for 'No color' before the input with type color, the text can be changed with :no_color option. Other options are passed to the @color_field@ rails helper method.
+
+```rb
+conf.columns[:background_color].form_ui :color, {no_color: 'Transparent'}
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/27b14ad4-eb72-4135-8062-3f2de6137fb4!
+!https://github.com/activescaffold/active_scaffold/assets/20515/a7e554ee-84c9-47a1-9c9d-ff86fda6c2f0!
+
+
 h3. :date
 
 It renders an input with type date. The options are used as the options argument in @date_field@ rails helper method.
