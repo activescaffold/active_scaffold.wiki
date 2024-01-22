@@ -270,7 +270,7 @@ It works like @:select, {html_options: {multiple: true}}@, to render a select ta
 
 h3. :telephone
 
-It renders input field with type telephone, in which modern browsers will accept only well-formed phone numbers (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
+It renders input field with type tel, in which modern browsers will accept only well-formed phone numbers (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
 
 h3. :textarea
 
