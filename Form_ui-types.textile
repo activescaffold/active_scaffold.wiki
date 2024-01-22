@@ -78,7 +78,7 @@ h3. :select
 For association columns, it renders a select tag (singular associations) or a collection of checkboxes (plural associations), for other columns, it renders a select tag.
 
 Valid options:
-* For columns rendering select tag (singular associations and non-association columns):
+* For columns rendering select tag (singular associations, plural associations when html_options has :multiple key, and non-association columns):
 ** options for the select rails method.
 ```rb
 conf.columns[:skill].form_ui = :select, {include_blank: 'Pick one'}
@@ -98,14 +98,14 @@ config.columns[:category].options = {html_options: {title: 'Select a category to
 * For associations:
 ** :label_method with method name (as symbol) of the model to use instead of :to_label
 ```rb
-class User < Application record
+class User < ApplicationRecord
   belongs_to :skill
   det long_label
     [name, description].compact.join ': '
   end
 end
 
-class Users controller < ApplicationController
+class UsersController < ApplicationController
   active_scaffold :user do |conf|
     conf.columns[:skill].form_ui = :select, {label_method: :long_label} # Will call long_label on Skill records for the text of each option.
 ```
@@ -129,12 +129,21 @@ conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true, layout: :
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
 ```rb
-config.columns[:roles].options = {:draggable_lists => true}
+conf.columns[:roles].options = {:draggable_lists => true}
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/df7dfb6c-a849-4b06-a87f-2aeafd72eba8!
-* For other columns:
-** a hash with:
-*** options hash or nested array under options key
+** :multiple can be set in :html_options, changing to render as select with multiple attribute. It will add @[]@ to the select tag name. In this case, plural associations may have options for @select@ rails helper method, and html_options, as any column rendering @select@ tag.
+```rb
+class User < ApplicationRecord
+  has_many :skills
+end
+class UsersController < ApplicationController
+  active_scaffold :user do |conf|
+    conf.columns[:skills].options = :select, {html_options: {html: true}}
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/9ac3ba32-ed8d-4b26-8a42-b95d06dd8585!
+* For non-association columns:
+** :options hash or nested array under options key
 ```rb
 config.columns[:name].options = {:options => [['some text', 'some value'], ['another text', 'another value']]}
 ```
@@ -144,7 +153,7 @@ config.columns[:name].options = {:options => [['some text', 'some value'], ['ano
 <option value="another value">another text</option>
 </select>
 ```
-*** options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
+** :options array under options key, array elements will be used as values and texts, symbols will be translated to use as texts:
 ```ruby
 config.columns[:name].options = {:options => [:some_value, :another_value]}
 ```
@@ -160,6 +169,15 @@ en:
 ```html
 <option value="some_value">Some translated value</option>
 <option value="another_value">Another translated value</option>
+```
+** using :multiple in :html_options, adds multiple attribute to the select tag, as in plural associations. The column must support saving an array, e.g. using serialize in the model.
+```rb
+class User < ApplicationRecord
+  serialize :skills
+end
+class UsersController < ApplicationController
+  active_scaffold :user do |conf|
+    conf.columns[:skills].options = :select, {options: ['skill 1', 'skill 2', 'skill 3'], html_options: {html: true}}
 ```
 * For every column
 ** :refresh_link adds a refresh link, with text refresh and CSS to show an icon, hiding the text. The refresh link triggers render_field request, just as changing an option does when update_columns is enabled. The value can be true, or a Hash with :text option to change the label of the link (although the default CSS hide text and show an icon), and html options for the link.
