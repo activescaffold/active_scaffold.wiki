@@ -96,9 +96,18 @@ config.columns[:category].options = {html_options: {title: 'Select a category to
 <select name="record[category]" class="category-input" id="record_category_" title="Select a category to filter skills">
 ```
 * For associations:
-** :label_method with method name (as symbol) to use instead of :to_label
+** :label_method with method name (as symbol) of the model to use instead of :to_label
 ```rb
-conf.columns[:skill].form_ui = :select, {label_method: :long_label} # Will call long_label on Skill records for the text of each option.
+class User < Application record
+  belongs_to :skill
+  det long_label
+    [name, description].compact.join ': '
+  end
+end
+
+class Users controller < ApplicationController
+  active_scaffold :user do |conf|
+    conf.columns[:skill].form_ui = :select, {label_method: :long_label} # Will call long_label on Skill records for the text of each option.
 ```
 * For singular associations:
 ** the :optgroup in options hash will be used to build a grouped options
