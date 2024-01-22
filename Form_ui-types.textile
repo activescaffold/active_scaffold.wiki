@@ -62,6 +62,21 @@ h3. :draggable
 
 It's the same as @:select, {draggable_lists: true}@, for plural associations, see explanation at [[select|form_ui types#select]].
 
+h3. :email
+
+It renders input field with type email, in which modern browsers will accept only well-formed email addresses (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
+
+h3. :number
+
+It renders input field with type number, in modern browsers will be rendered as spinbox control, that allows only numbers (old browsers will treat it as simple text input). If there is numericality validators in model for that column, the @max@, @min@ and @step@ attributes will be set automatically, according to them (They can be overriden or manually set in the Column#options hash or ui options hash set next to :number)
+
+```rb
+conf.columns[:age].form_ui = :number, {min: 18}
+```
+```html
+<input type="number" name="record[age]" class="age-input numeric-input text-input" id="record_age_" min="18" />
+```
+
 h3. :password
 
 It renders an input with type password. Options are passed as options argument in @password_field@ rails helper method, autocomplete defaults to new-password if not set in options hash.
@@ -96,6 +111,25 @@ conf.columns[:skill_sub_discipline].form_ui = :radio, {add_new: true}
 !https://github.com/activescaffold/active_scaffold/assets/20515/2d1bf4c6-227b-4711-8c24-5b67047dddc8!
 
 @:layout@ and @:hide_subgroups@ are supported in the same way as in @:select@.
+
+h3. :range
+
+It's the same as @:number@, but will be rendered as a slider control.
+It renders input field with type range, in modern browsers will be rendered as slider control, that allows only numbers. It works like @:number@, getting options from numericality validators, and accept the same options.
+
+```rb
+class User < ApplicationRecord
+  validates :age, numericality: {greater_than_or_equal_to: 18}
+end
+class UsersController < ApplicationController
+  active_scaffold :user do |conf|
+    conf.columns[:age].form_ui = :number, {max: 65}
+```
+```html
+<input type="range" name="record[age]" class="age-input numeric-input text-input" id="record_age_" min="18" max="65" />
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/c385de82-b5ca-4659-8447-93d603f5b0ac!
+
 
 h3. :select
 
@@ -218,6 +252,10 @@ h3. :select_multiple
 
 It works like @:select, {html_options: {multiple: true}}@, to render a select tag with multiple attribute. See explanation at [[select|form_ui types#select]]
 
+h3. :telephone
+
+It renders input field with type telephone, in which modern browsers will accept only well-formed phone numbers (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
+
 h3. :textarea
 
 It accepts @:cols@, @:rows@ and @:size@ options, for the @text_area@ rails helper method.
@@ -230,22 +268,12 @@ It renders an input with type time. The options are used as the options argument
 conf.columns[:due_at].form_ui = :time, {max: 3.hours.since}
 ```
 ```html
-<input type="time" name="record[due_at]" class="due_at-input text-input" id="record_due_at_2" max="max="11:10:12.317"" />
+<input type="time" name="record[due_at]" class="due_at-input text-input" id="record_due_at_2" max="11:10:12.317" />
 ```
 
-Since 3.3.0 version, there are available some of the HTML5 form controls:
+h3 :url
 
-@:email@ renders text input field, in which modern browsers will accept only well-formed email addresses (old browsers will treat it as simple text input).
-
-@:url@ renders text input field, in which modern browsers will accept only well-formed URLs.
-
-@:telephone@ renders text input field, in which modern browsers will accept only well-formed phone numbers.
-
-@:number@ in modern browsers will be rendered as spinbox control, that allows only numbers. If there is numericality validators in model for that column, the @max@, @min@ and @step@ attributes will be set automatically, according to them (They can be overriden or manually set in the Column#options hash). In old browsers will be treated as usual text input.
-
-@:slider@ is same as @:number@, but will be rendered as a slider control.
-
-Some examples and screenshots available on "appropriate pull request page":https://github.com/activescaffold/active_scaffold/pull/173 .
+It renders input field with type url, in which modern browsers will accept only well-formed URLs (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
 
 h2. Bridge types
 
