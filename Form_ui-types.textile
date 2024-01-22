@@ -77,6 +77,12 @@ h3. :email
 
 It renders input field with type email, in which modern browsers will accept only well-formed email addresses (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
 
+h3. :month
+
+It renders input field with type month, which modern browsers will render as month picker (old browsers will treat it as simple text input). Options are passed as options argument to month_field.
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/afe80c1b-9c7f-4ad3-b213-77757f2e9623!
+
 h3. :number
 
 It renders input field with type number, in modern browsers will be rendered as spinbox control, that allows only numbers (old browsers will treat it as simple text input). If there is numericality validators in model for that column, the @max@, @min@ and @step@ attributes will be set automatically, according to them (They can be overriden or manually set in the Column#options hash or ui options hash set next to :number)
@@ -140,7 +146,6 @@ class UsersController < ApplicationController
 <input type="range" name="record[age]" class="age-input numeric-input text-input" id="record_age_" min="18" max="65" />
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/c385de82-b5ca-4659-8447-93d603f5b0ac!
-
 
 h3. :select
 
@@ -285,6 +290,13 @@ conf.columns[:due_at].form_ui = :time, {max: 3.hours.since}
 h3 :url
 
 It renders input field with type url, in which modern browsers will accept only well-formed URLs (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
+
+h3. :week
+
+It renders input field with type week, which modern browsers will render as week picker (old browsers will treat it as simple text input). Options are passed as options argument to week_field.
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/cbe1ef6b-af26-4d1c-8303-5f262e59f80b!
+
 
 h2. Bridge types
 
