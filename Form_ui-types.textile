@@ -408,14 +408,13 @@ h3. :text_editor, aliased as :tinymce
 
 This requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1
 
-* The default TinyMCE configuration can be modified via the @:tinymce@ Column#options hash. Any "configuration options":http://www.tinymce.com/wiki.php/Configuration that can be passed via the Javascript @tinyMCE.init({ ... })@ may be passed as options
+* The default TinyMCE configuration can be modified via the @:tinymce@ option hash. Any "configuration options":http://www.tinymce.com/wiki.php/Configuration that can be passed via the Javascript @tinyMCE.init({ ... })@ may be passed as options
 ```rb
 active_scaffold :product do |conf|
-  conf.columns[:description_html].form_ui = :text_editor
-  conf.columns[:description_html].options = {
-    :tinymce => { 
-      :theme => '<theme_name>',
-      :editor_css => '/product_editor.css'
+  conf.columns[:description_html].form_ui = :text_editor, {
+    tinymce: {
+      theme: '<theme_name>',
+      editor_css: '/product_editor.css'
     }
   }
 end
