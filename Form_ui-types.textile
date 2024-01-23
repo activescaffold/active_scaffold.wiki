@@ -291,6 +291,16 @@ h3 :url
 
 It renders input field with type url, in which modern browsers will accept only well-formed URLs (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
 
+h3. :usa_state
+
+It renders select field to choose a USA state. It accepts @:priority@ in the options to put at the top some states, and other options accepted by @content_tag@ rails helper method.
+
+```rb
+conf.columns[:state].form_ui = :usa_state, {priority: [%w[Alabama AL], %w[Virginia VA]], title: 'Select a state'}
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/5ad3d937-3281-44ff-88c8-a9933dde34e5)
+
 h3. :week
 
 It renders input field with type week, which modern browsers will render as week picker (old browsers will treat it as simple text input). Options are passed as options argument to week_field.
@@ -354,7 +364,19 @@ conf.columns[:level].form_ui =  :chosen, {options: ['Not Set', 'None', 'Low', 'M
 
 h3. :country
 
-It accepts @:priority@ in the Column#options hash.
+It requires "country_select":https://github.com/countries/country_select gem. It accepts @:priority@ in the options to set :priority_countries option of @country_select@ helper, and @:format@, other options are passed to html_options of @country_select@ helper.
+
+```rb
+    CountrySelect::FORMATS[:with_alpha2] = lambda do |country|
+      "#{country.iso_short_name} (#{country.alpha2})"
+    end
+```
+```rb
+conf.columns[:country].form_ui = :country, {priority: ['US'], format: :with_alpha2, title: 'Select a country'}
+```
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/0230fdb1-1fe9-4739-9fdb-77b1924e0d2b!
+!https://github.com/activescaffold/active_scaffold/assets/20515/ac6e05a6-6dcf-4791-8c30-96600b4a64d1!
 
 h3. :date_picker
 
@@ -394,7 +416,3 @@ active_scaffold :product do |conf|
   }
 end
 ```
-
-h3. :usa_state
-
-It accepts @:priority@ in the Column#options hash.
