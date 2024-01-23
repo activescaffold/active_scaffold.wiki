@@ -388,7 +388,11 @@ The same as date_picker, but with time controls. When jquery-ui-rails is install
 
 h3. :dragonfly
 
+It requires the "dragonfly":https://github.com/markevans/dragonfly gem, when the gem is installed, it's used for columns using file_column by default.
+
 h3. :file_column
+
+This requires the "file_column":https://github.com/tekin/file_column gem, when the gem is installed, it's used for paperclip columns by default.
 
 h3. :paperclip
 
