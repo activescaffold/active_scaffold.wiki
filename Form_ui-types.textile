@@ -404,9 +404,9 @@ For associations only, renders a text box to search.
 
 It supports the option @:add_new@ for singular associations, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
 
-h3. :text_editor, aliased as :tinymce
+h3. :text_editor
 
-This requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1
+It can be used as :tinymce too. This requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1
 
 * The default TinyMCE configuration can be modified via the @:tinymce@ option hash. Any "configuration options":http://www.tinymce.com/wiki.php/Configuration that can be passed via the Javascript @tinyMCE.init({ ... })@ may be passed as options
 ```rb
