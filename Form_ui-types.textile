@@ -287,7 +287,7 @@ conf.columns[:due_at].form_ui = :time, {max: 3.hours.since}
 <input type="time" name="record[due_at]" class="due_at-input text-input" id="record_due_at_2" max="11:10:12.317" />
 ```
 
-h3 :url
+h3. :url
 
 It renders input field with type url, in which modern browsers will accept only well-formed URLs (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
 
@@ -299,7 +299,7 @@ It renders select field to choose a USA state. It accepts @:priority@ in the opt
 conf.columns[:state].form_ui = :usa_state, {priority: [%w[Alabama AL], %w[Virginia VA]], title: 'Select a state'}
 ```
 
-![image](https://github.com/activescaffold/active_scaffold/assets/20515/5ad3d937-3281-44ff-88c8-a9933dde34e5)
+!https://github.com/activescaffold/active_scaffold/assets/20515/5ad3d937-3281-44ff-88c8-a9933dde34e5!
 
 h3. :week
 
