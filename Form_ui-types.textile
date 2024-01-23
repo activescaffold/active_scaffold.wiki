@@ -390,9 +390,24 @@ This requires the "paperclip":http://github.com/thoughtbot/paperclip gem, when t
 
 h3. :record_select
 
-For associations only, renders a text box to search.
+This requires the "recordselect":https://github.com/scambra/recordselect gem. It renders a text box to search, calling a record_select helper:
 
-It supports the option @:add_new@ for singular associations, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
+* For singular associations, @record_select_field@.
+* For plural associations, @record_multi_select_field@.
+* For non-association columns, @active_scaffold_record_select_autocomplete@
+
+The next options will be passed to the helper:
+* For every column:
+** :params to send to the controller on record select browse and search requests.
+* For associations:
+** :controller, although it's automatically put to the controller for the associated model, it can be overrided with options.
+** :field_name for the text field, which usually has no name, as RecordSelect submits the id with a hidden field.
+* For singular associations:
+** :add_new, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
+** :html_options hash with key :multiple, to use @record_multi_select_field@ helper instead, other options in the hash are ignored.
+* For non-association columns:
+** :controller, although it's automatically put to the current controller, it can be overrided with options.
+** :label with the current value for the record select, instead of getting using the setting in record_select config of the controller
 
 h3. :text_editor
 
