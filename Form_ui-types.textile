@@ -291,16 +291,6 @@ h3. :url
 
 It renders input field with type url, in which modern browsers will accept only well-formed URLs (old browsers will treat it as simple text input). Options are passed as options argument to email_field.
 
-h3. :usa_state
-
-It renders select field to choose a USA state. It accepts @:priority@ in the options to put at the top some states, and other options accepted by @content_tag@ rails helper method.
-
-```rb
-conf.columns[:state].form_ui = :usa_state, {priority: [%w[Alabama AL], %w[Virginia VA]], title: 'Select a state'}
-```
-
-!https://github.com/activescaffold/active_scaffold/assets/20515/5ad3d937-3281-44ff-88c8-a9933dde34e5!
-
 h3. :week
 
 It renders input field with type week, which modern browsers will render as week picker (old browsers will treat it as simple text input). Options are passed as options argument to week_field.
@@ -419,3 +409,13 @@ active_scaffold :product do |conf|
   }
 end
 ```
+
+h3. :usa_state
+
+It renders select field to choose a USA state. It accepts @:priority@ in the options to put at the top some states, and other options accepted by @content_tag@ rails helper method.
+
+```rb
+conf.columns[:state].form_ui = :usa_state, {priority: [%w[Alabama AL], %w[Virginia VA]], title: 'Select a state'}
+```
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/5ad3d937-3281-44ff-88c8-a9933dde34e5!
