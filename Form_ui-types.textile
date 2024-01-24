@@ -193,7 +193,6 @@ In SkillSubDisciplinesController:
 conf.columns[:skill_discipline].options = {label_method: :short_code}
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/dad96cdb-686e-4d1f-b6e5-5af4df454e77!
-
 ** :add_new to add a hidden subform to create a new record, and a link 'Create New' to hide the select and display the subform. The subform has a link 'Add Existing' to hide the subform and display the select again.
 ```rb
 conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true}
