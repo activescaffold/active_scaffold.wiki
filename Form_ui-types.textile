@@ -308,10 +308,16 @@ h3. :active_storage_has_one
 
 Added by "active_storage" rails gem, and set by default to ActiveStorage has_one associations (has_one_attached). It renders an input with type file, and when the association has value, it show the file as the column in the list, and a link to remove the file, which will show an input file so user can upload another file. It accepts the option @:thumb@ with the variant name or ActiveStorage settings to be used when displaying the content, or false to display the filename.
 
+```rb
+conf.columns[:avatar].form_ui = :active_storage_has_one, {thumb: :thumbnail} # use thumbnail variant
+conf.columns[:avatar].form_ui = :active_storage_has_one, {thumb: {resize: "30x30"}} # display image resized to 30x30
+conf.columns[:avatar].form_ui = :active_storage_has_one, {thumb: false} # display file name
+```
+
 !https://github.com/activescaffold/active_scaffold/assets/20515/6cfe9e18-3006-4066-9feb-58a468823df8!
 !https://github.com/activescaffold/active_scaffold/assets/20515/fce68143-2115-48e3-b0f7-31534a815b9e!
 
-The default variant can be set with @ActiveScaffold::Bridges::ActiveStorage.thumbnail_variant@ in an initializer, which defaults to @{resize_to_limit: [nil, 30]}@.
+The default variant can be set with @ActiveScaffold::Bridges::ActiveStorage.thumbnail_variant@ in an initializer, which defaults to @{resize_to_limit: [nil, 30]}@. If no thumb option is provided, default value is used from @thumbnail_variant@.
 
 h3. :active_storage_has_many
 
@@ -378,15 +384,25 @@ The same as date_picker, but with time controls. When jquery-ui-rails is install
 
 h3. :dragonfly
 
-It requires the "dragonfly":https://github.com/markevans/dragonfly gem, when the gem is installed, it's used for columns using file_column by default.
+It requires the "dragonfly":https://github.com/markevans/dragonfly gem, when the gem is installed, it's used for dragonfly accessors by default. It renders an input with type file, and when the association has value, it show the file as the column in the list, and a link to remove the file, which will show an input file so user can upload another file. It accepts the option @:thumb@ with a param to pass to @thumb@ dragonfly method to be used when displaying the content when the file is an image, if no @:thumb@ option is provided, it will use the value defined in @ActiveScaffold::Bridges::Dragonfly::DragonflyBridgeHelpers.thumbnail_style@ which defaults to 'x30>'. If the file is not an image, it will display the filename.
+
+```rb
+conf.columns[:avatar].form_ui = :dragonfly, {thumb: '30x30>'} # use to display a thumbnail
+```
+
+The UI looks similar to the one for @:active_storage_has_one@.
 
 h3. :file_column
 
-This requires the "file_column":https://github.com/tekin/file_column gem, when the gem is installed, it's used for paperclip columns by default.
+This requires the "file_column":https://github.com/tekin/file_column gem, when the gem is installed, it's used for columns using file_column by default. It renders an input with type file, and when the association has value, it show the file as the column in the list, and a link to remove the file.
+
+The UI looks similar to the one for @:active_storage_has_one@.
 
 h3. :paperclip
 
-This requires the "paperclip":http://github.com/thoughtbot/paperclip gem, when the gem is installed, it's used for paperclip columns by default.
+This requires the "paperclip":http://github.com/thoughtbot/paperclip gem, when the gem is installed, it's used for paperclip columns by default. It renders an input with type file, and when the association has value, it show the file as the column in the list, and a link to remove the file, which will show an input file so user can upload another file. If the paperclip column has a style, it can be used to display an image instead of the filename, it defaults to use :thumbnail style, but can be changed with @ActiveScaffold::Bridges::Paperclip::PaperclipBridgeHelpers.thumbnail_style@ in an initializer.
+
+The UI looks similar to the one for @:active_storage_has_one@.
 
 h3. :record_select
 
