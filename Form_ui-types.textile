@@ -424,7 +424,7 @@ Plural association example:
 conf.columns[:tasks].form_ui = :record_select, {params: {endDate: ''}}
 ```
 
-Add permit_rs_browse_params to Helpers so endDate param is passed to requests issued while typing:
+Add @permit_rs_browse_params@ to Helpers so @endDate@ param is passed to the search requests issued while typing:
 
 ```rb
   def permit_rs_browse_params
