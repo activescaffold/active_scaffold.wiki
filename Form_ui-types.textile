@@ -400,14 +400,48 @@ The next options will be passed to the helper:
 * For every column:
 ** :params to send to the controller on record select browse and search requests.
 * For associations:
-** :controller, although it's automatically put to the controller for the associated model, it can be overrided with options.
+** :controller, must be a string, although it's automatically put to the controller for the associated model, it can be overrided with options.
 ** :field_name for the text field, which usually has no name, as RecordSelect submits the id with a hidden field.
 * For singular associations:
 ** :add_new, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
 ** :html_options hash with key :multiple, to use @record_multi_select_field@ helper instead, other options in the hash are ignored.
 * For non-association columns:
-** :controller, although it's automatically put to the current controller, it can be overrided with options.
+** :controller, must be a string, although it's automatically put to the current controller, may not be useful and it can be set with options.
 ** :label with the current value for the record select, instead of getting using the setting in record_select config of the controller
+
+Singular association example:
+
+```rb
+conf.columns[:task].form_ui = :record_select
+```
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/284dd11c-fad6-4141-95b3-6121ea4bafcc!
+
+
+Plural association example:
+
+```rb
+conf.columns[:tasks].form_ui = :record_select, {params: {endDate: ''}}
+```
+
+Add permit_rs_browse_params to Helpers so endDate param is passed to requests issued while typing:
+
+```rb
+  def permit_rs_browse_params
+    [:endDate]
+  end
+```
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/813fafda-664f-4961-bc99-18a3a830a140!
+
+Autocomplete on column example, will look on the specified controllers, with the record select config, and selecting a record will copy the label into the text field.
+
+```rb
+conf.columns[:task_name].form_ui = :record_select, {controller: 'tasks'}
+```
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/eb3a9942-22e9-4637-9cf0-75e5184cf62f!
+
 
 h3. :text_editor
 
