@@ -184,7 +184,16 @@ class UsersController < ApplicationController
     conf.columns[:skill].form_ui = :select, {label_method: :long_label} # Will call long_label on Skill records for the text of each option.
 ```
 * For singular associations:
-** the :optgroup in options hash will be used to build a grouped options
+** the :optgroup in options hash will be used to build a grouped options. If the column is an association, and it has :label_method in its own controller, in column.options, then it will be used instead of to_label to display the group name.
+```rb
+conf.columns[:skill_sub_discipline].form_ui = :select, {optgroup: :skill_discipline}
+```
+In SkillSubDisciplinesController:
+```rb
+conf.columns[:skill_discipline].options = {label_method: :short_code}
+```
+!https://github.com/activescaffold/active_scaffold/assets/20515/dad96cdb-686e-4d1f-b6e5-5af4df454e77!
+
 ** :add_new to add a hidden subform to create a new record, and a link 'Create New' to hide the select and display the subform. The subform has a link 'Add Existing' to hide the subform and display the select again.
 ```rb
 conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true}
@@ -357,6 +366,14 @@ conf.columns[:level].form_ui =  :chosen, {options: ['Not Set', 'None', 'Low', 'M
 ```
 
 !https://github.com/activescaffold/active_scaffold/assets/20515/d434c211-f736-4e14-8a59-abd6e0e153b6!
+
+@:optgroup@ can be used to group options by another column, as in @:select@:
+```rb
+conf.columns[:skills].form_ui = :chosen, {optgroup: :skill_discipline}
+```
+
+!https://github.com/activescaffold/active_scaffold/assets/20515/0a6719cc-3989-4432-b159-0bb5e8634d98!
+
 
 h3. :country
 
