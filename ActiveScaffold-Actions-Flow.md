@@ -7,4 +7,4 @@ When the action receives ID param, such as edit, update, delete or show, they lo
 
 That's the common flow, but some other methods are called from `do_<action>` in some actions:
 
-* [[Create action flow|create_action_flow]]
+* [[Create action flow|Create-Action-Flow]]
