@@ -15,5 +15,5 @@
 * [[Default values]]: How to set default values for new records in forms or even add logic 
 * [[Adding Custom Actions]]: Bits from ActiveScaffold which you can use to add custom actions
 * [[Javascript Events and Customization]]: How to add some JS behavior to your forms in an unobtrusive way.
-* [[Speed Up Startup Time]]: How to speed up starting an app with many controllers
+* [[ActiveScaffold Actions Flow]]: Explain the methods involved in default AS actions, and how to used them to override the behaviour of AS actions.
 * [[Mongoid]]: How to use ActiveScaffold with Mongoid
