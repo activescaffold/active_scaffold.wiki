@@ -45,7 +45,7 @@ When form is submitted, these methods are called in the following order:
 1. `update_authorized_filter` called as before_action
    1. `update_authorized?` (or the method defined in conf.update.link.security_method if it's changed) is called to check the permission. If this method returns false, `update_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
 2. `update`
-   1. `do_update` which accepts options hash, so it can be overrided and call super with the hash. `:attributes` key can be set in the options hash to use other attributes than params[:record].
+   1. `do_update`.
       1. `do_edit` which uses `find_if_allowed` to load the record to be edited into @record instance variable, checking :update permission.
       2. `update_save`, which accepts named argument `attributes` which defaults to `params[:record]`, and named argument `no_record_param_update` which can be used to prevent assigning values from attributes argument into @record, e.g. if the changes have been set in other way before.
          1. `update_record_from_params` to set the submitted values from `attributes` argument, unless is called with `true` in `no_record_param_update`.
