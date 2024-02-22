@@ -57,7 +57,7 @@ When form is submitted, these methods are called in the following order:
          3. `after_create_save` will be called, an empty method which can be overrided to do something after creating a record. 
    2. `respond_to_action`, which will call the corresponding response method for create action and the requested format
       * For HTML request:
-         * If record is created successfully, it will call `return_to_main` which redirects to `main_path_to_return`, which defaults to list, or redirect to an action for the current record if `active_scaffold_config.create.action_after_create` is defined, or redirect to create form if persistent is used.
+         * If record is created successfully, it will call `return_to_main` which redirects to `main_path_to_return`, which defaults to list, or redirect to an action for the current record if `active_scaffold_config.create.action_after_create` is defined, or render the create form as new action does if persistent is used.
          * If record fails to be created, it will render the create form with `create` view, as new action does.
       * For XHR request will render `on_create` view.
 
