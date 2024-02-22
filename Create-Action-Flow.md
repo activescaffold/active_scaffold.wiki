@@ -2,7 +2,7 @@
 These methods are called in the following order:
 
 1. `create_authorized_filter` called as before_action
-   1. `create_authorized?` (or the method defined in conf.create.link.security_method if it's changed) is called to check the permisison. If this method returns false, `create_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
+   1. `create_authorized?` (or the method defined in conf.create.link.security_method if it's changed) is called to check the permission. If this method returns false, `create_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
 2. `new`
    1. `do_new` which uses `new_model` to setup the record used to render the create form. It will set the values from constraints if controller is embedded, and set the parent association if it's nested.
    2. `respond_to_action`, which will call the corresponding response method for new action and the requested format
