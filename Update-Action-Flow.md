@@ -54,4 +54,8 @@ When form is submitted, these methods are called in the following order:
          4. It will save the record and its associations which have been set.
          5. `after_update_save` will be called, an empty method which can be overrided to do something after updating a record. 
    2. `respond_to_action`, which will call the corresponding response method for update action and the requested format
+      * For HTML request:
+         * If record is saved successfully, it will call `return_to_main` which redirects to `main_path_to_return`, which defaults to list, or render the update form as edit action does if persistent is used.
+         * If record fails to be created, it will render the update form with `update` view, as edit action does.
+      * For XHR request will render `on_update` view.
 
