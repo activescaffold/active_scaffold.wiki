@@ -43,7 +43,7 @@ The `_base_form` partial can be overrided to render :super setting some variable
 When form is submitted, these methods are called in the following order:
 
 1. `create_authorized_filter` called as before_action
-   1. `create_authorized?` (or the method defined in conf.create.link.security_method if it's changed) is called to check the permisison. If this method returns false, `create_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
+   1. `create_authorized?` (or the method defined in conf.create.link.security_method if it's changed) is called to check the permission. If this method returns false, `create_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
 2. `create`
    1. `do_create` which accepts options hash, so it can be overrided and call super with the hash. `:attributes` key can be set in the options hash to use other attributes than params[:record].
       1. `new_model` will be called to create the record which will be saved. It must return an instance of the model, where the submitted values for active_scaffold_config.create.columns will be set.
