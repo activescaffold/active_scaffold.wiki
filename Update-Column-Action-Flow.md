@@ -1,6 +1,13 @@
 # Action 'render_field'
 In-place editing usually displays a form using JS, but if `:ajax` is set in `inplace_edit`, it will use this action to render the form for in-place edit, which will call these methods in the following order:
 
+1. `render_field`
+   1. `render_field_for_inplace_editing`.
+      1. It sets @column with the column being updated
+      2. It loads the record into @record instance variable, which uses find_if_allowed to load it
+         1. `find_if_allowed` is called to load the record, checking permission with :update and column's name
+   2. `render_field_inplace.html.erb` is rendered to return the html field for the column
+
 # Action 'update_column'
 When form is submitted, these methods are called in the following order:
 
