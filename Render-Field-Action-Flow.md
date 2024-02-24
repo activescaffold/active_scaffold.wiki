@@ -35,6 +35,9 @@ The request may include only the changed value, or the whole form if `send_form_
          2. `update_record_from_params` to copy attributes from submitted values if @column.send_form_on_update_column was enabled.
          3. It will set the values from constraints if controller is embedded, and record wasn't saved yet.
       4. `after_render_field` which gets the record which got the column changed, and the changed column. It's an empty method to be overrided, adding custom code needed when a column changes, before rendering the fields to be refreshed.
-   2. `render_field.js.erb`
-      1. `_render_field.js.erb` is rendered for each column to be refreshed, with local variables `scope`, `source_id` and `render_field` (the column to be refreshed). The refreshed columns are saved in `@rendered` instance variable to prevent infinite loop if 2 columns refreshes each other, or avoid refreshing the same column more than once.
+
+Then it will render the following view and partials:
+
+1. `render_field.js.erb`
+   1. `_render_field.js.erb` is rendered for each column to be refreshed, with local variables `scope`, `source_id` and `render_field` (the column to be refreshed). The refreshed columns are saved in `@rendered` instance variable to prevent infinite loop if 2 columns refreshes each other, or avoid refreshing the same column more than once.
 
