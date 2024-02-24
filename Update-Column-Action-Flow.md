@@ -1,4 +1,4 @@
-# Action 'render_field'
+# Action 'render_field' (GET request)
 In-place editing usually displays a form using JS, but if `:ajax` is set in `inplace_edit`, it will use this action with GET request to render the form for in-place edit, which will call these methods in the following order:
 
 1. `render_field`
