@@ -38,6 +38,6 @@ The request may include only the changed value, or the whole form if `send_form_
 
 Then it will render the following view and partials:
 
-1. `render_field.js.erb`
-   1. `_render_field.js.erb` is rendered for each column to be refreshed, with local variables `scope`, `source_id` and `render_field` (the column to be refreshed). The refreshed columns are saved in `@rendered` instance variable to prevent infinite loop if 2 columns refreshes each other, or avoid refreshing the same column more than once.
+* `render_field.js.erb`
+  * `_render_field.js.erb` is rendered for each column to be refreshed, with local variables `scope`, `source_id` and `render_field` (the column to be refreshed). The refreshed columns are saved in `@rendered` instance variable to prevent infinite loop if 2 columns refreshes each other, or avoid refreshing the same column more than once.
 
