@@ -19,7 +19,7 @@ The request may include only the changed value, or the whole form if `send_form_
             1. `new_model` to build a new object, to prevent saving to DB when assigning some association with the form values (e.g. has_and_belongs_to_many associations).
             2. `copy_attributes` to copy values from the saved record into the new object, if :id param was sent.
             3. It will set the values from constraints if controller is embedded, and set the parent association if it's nested.
-            4 `update_record_from_params` to assign the submitted values from the form, so the object has the current state in the form when refreshing the fields.
+            4. `update_record_from_params` to assign the submitted values from the form, so the object has the current state in the form when refreshing the fields.
          * If false, only the value was sent, and calls `updated_record_with_column`.
             1. It initializes record in different ways:
                * If :id param was sent:
