@@ -5,7 +5,7 @@ These methods are called in the following order:
    1. `update_authorized?` (or the method defined in conf.update.link.security_method if it's changed) is called to check the permission. If this method returns false, `update_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
 2. `edit`
    1. `do_edit` which uses `find_if_allowed` to load the record to be edited into @record instance variable, checking :update permission.
-   2. `respond_to_action`, which will call the corresponding response method for new action and the requested format
+   2. `respond_to_action`, which will call the corresponding response method for edit action and the requested format
 
 `do_edit` can be overrided, for example to change some attributes, or set form_ui for some columns depending on values of the edited record, or params of the request.
 
