@@ -2,6 +2,8 @@
 
 By default, ActiveScaffold has the action module `:search`, but it can be changed to `:field_search`, using `conf.actions.swap :search, :field_search`. Both modules use the action `show_search` to open the form.
 
+The search forms submit the data to the `index` action.
+
 ## Using 'search' module
 
 These methods are called in the following order:
@@ -37,3 +39,9 @@ Field_search module can be added without using swap, with `conf.actions << :fiel
 `conf.field_search.link.parameters = {kind: :field_search}`
 
 Then show_search will render the view or partial for search module, and show_search with kind=field_search will render the view or partial for field_search module.
+
+## Accessing to the search params
+
+When index action is called, a before_action `store_search_params_into_session` will read the params in `:search` key, and delete them. If `active_scaffold_config.store_user_settings` is enabled, search params are saved in the session, in `active_scaffold_session_storage['search']`, otherwise search params are saved in `@search_params`. Anyway, search params are accessible with the method `search_params`, which can be used in controller, views and helpers.
+
+The index action will add conditions to the list query from the search params with the `do_search` method, which is called with before_action too.
