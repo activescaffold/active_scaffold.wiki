@@ -13,4 +13,4 @@ That's the common flow, but some other methods are called from `do_<action>` in 
 * [[Render_field action flow|Render-Field-Action-Flow]] (refresh columns in forms)
 * [[Edit_associated action flow|Edit-Associated-Action-Flow]] (add row to subform)
 * [[Show action flow|Show-Action-Flow]]
-* [[Delete action flow|Delete-Action-Flow]]
+* [[Destroy action flow|Destroy-Action-Flow]]
