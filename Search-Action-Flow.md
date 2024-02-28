@@ -52,7 +52,7 @@ There will be different search params for each column, and each column may gener
 3. `column.search_sql` if it's a Proc
 4. `condition_for_search_ui`
 
-If the first method exists, it will be called and the value returned as SQL condition, otherwise, the value of one of the other 3 methods is expected to be a string used as SQL comparison (like the one used in `where` rails method when using an array), and one or more values, and the SQL string is used as a template used to interpolate, replacing `%<search_sql>s` with each item in `column.search_sql`, and joining all the conditions with `OR`.
+If the first method exists, it will be called and the value returned as SQL condition, otherwise, the value of one of the other 3 methods is expected to be a string used as SQL comparison (like the one used in `where` rails method when using an array), and one or more values, and the SQL string is used as a template used to interpolate, replacing `%<search_sql>s` or `%{search_sql}` with each item in `column.search_sql`, and joining all the conditions with `OR`.
 
 ## Using both modules
 
