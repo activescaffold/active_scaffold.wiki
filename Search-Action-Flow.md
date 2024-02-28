@@ -54,6 +54,15 @@ There will be different search params for each column, and each column may gener
 
 If the first method exists, it will be called and the value returned as SQL condition, otherwise, the value of one of the other 3 methods is expected to be a string used as SQL comparison (like the one used in `where` rails method when using an array), and one or more values, and the SQL string is used as a template used to interpolate, replacing `%<search_sql>s` or `%{search_sql}` with each item in `column.search_sql`, and joining all the conditions with `OR`.
 
+For example, an association column :user with these settings:
+
+```rb
+conf.columns[:user].search_ui = :string
+conf.columns[:user].search_sql = ['users.name', 'users.email']
+```
+
+To generate conditions, with a search param `{user: {from: 'John', opt: '?%'}}`, `condition_for_search_ui` would be called, and would return `['%<search_sql>s LIKE ?', 'John%']`. Then, `condition_for_column` would return `['users.name LIKE ? OR users.email LIKE ?', 'John%', 'John%']`.
+
 ## Using both modules
 
 Field_search module can be added without using swap, with `conf.actions << :field_search`. ActiveScaffold don't support having 2 action links for the same action with the same parameters, so the action link for field_search should use the parameter `kind` with the value `:field_search`:
