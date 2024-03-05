@@ -43,7 +43,7 @@ rails g active_scaffold Model attr1:type attr2:type
 rake db:migrate
 ```
 
-*Note*: On ruby 4+ you should use
+*Note*: On rails 4+ you should use
 ```sh
 rails g active_scaffold:resource Model attr1:type attr2:type
 rake db:migrate
@@ -62,6 +62,13 @@ First let's introduce the *global* config block. You probably noticed that the a
 ActiveScaffold.defaults do |config| 
   config.ignore_columns.add [:created_at, :updated_at, :lock_version]
 end
+```
+
+It's recommended to call `clear_helpers` in ApplicationController, as some helpers defined by ActiveScaffold, such as active_scaffold_enum_options, options_for_association_conditions, association_klass_scoped, are usually overrided for different controllers, and it may cause issues when all helper modules are available to every controller, specially when models have associations or columns with the same name but need different code for those overrided helper methods.
+
+```rb
+class ApplicationController < ActionController::Base
+  clear_helpers
 ```
 
 Let's have a look at the *local* config block. This block goes in the model's corresponding controller. The config block for the Company model goes in the CompaniesController. ActiveScaffold restricts one model per controller. Now for an example:
