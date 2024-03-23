@@ -202,7 +202,42 @@ config.columns[:name].search_sql = "first_name||last_name"
 config.columns[:name].search_sql = ["first_name", "last_name"]
 ```
 
-Note: After you define the search_sql you may need to add the column to the [[API: Search]] .
+Note: After you define the search_sql you may need to add the column to the [[API: Search]].
+
+When using field_search, the items in @search_sql@ array can be a hash too, to use a subquery for the condition, with the following structure:
+
+* @subquery@ key, required, with an array:
+** the first element in the array must be the model or ActiveRecord relation used for the subquery. If the relation doesn't select one column for the subquery, the primary key will be used.
+** the next elements are column names or SQL code, like normal items in @search_sql@, used for the conditions in the subquery
+* @field@ key, optional, the column name to match with the subquery result
+* @conditions@ key, optional, an array with extra conditions, like the parameters for @where@ method from ActiveRecord.
+
+For example, for a polymorphic association, in a Resume model:
+
+```ruby
+    conf.columns[:resume_holder].search_sql = [
+      {subquery: [User, 'first_name', 'last_name']},
+      {subquery: [Candidate, 'first_name', 'last_name']}
+    ]
+```
+
+Then it would generate a condition when searching for 'John' like this:
+
+```sql
+resume_holder_id IN (SELECT id FROM users WHERE first_name LIKE '%John%' OR last_name LIKE '%John%') AND resume_holder_type = 'User' OR
+resume_holder_id IN (SELECT id FROM candidates WHERE first_name LIKE '%John%' OR last_name LIKE '%John%') AND resume_holder_type = 'Candidate'
+```
+
+In that example, @field@ key is not needed as the foreign key for the column is used, and @conditions@ key is not needed because it's generated automatically to match the foreign type of the association. However, if using a virtual column, field will be needed, and conditions may be needed too, depending on the case:
+
+```ruby
+    conf.columns[:parent].search_sql = [
+      {subquery: [User, 'first_name', 'last_name'], field: :resume_holder_id, conditions: ['resume_holder_type = ?', 'User']},
+      {subquery: [Candidate, 'first_name', 'last_name'], field: :resume_holder_id, conditions: ['resume_holder_type = ?', 'Candidate']}
+    ]
+```
+
+In the @subquery@ key, scopes or where can be used, e.g. @User.where(disabled: false)@, or @select(:column)@ to use it instead of @:id@.
 
 h2. search_ui <small><em>v1.1</em></small>
 
