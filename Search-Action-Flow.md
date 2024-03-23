@@ -19,7 +19,7 @@ Then it will render these views:
 
 ### Search Conditions Generation
 
-There will be only a search string, and the query looks for it on every column in `config.search.columns`, using `column.search_sql` to build the conditions, joining all the comparisons with `OR`. `Search_sql` may be an array of column names or SQL code, e.g. using functions`. The comparison will be made with `LIKE` for text columns and `=` for other columns, and depending on the value of `config.search.text_search` will use wrap the text:
+There will be only a search string, and the query looks for it on every column in `config.search.columns`, using `column.search_sql` to build the conditions, joining all the comparisons with `OR`. `Search_sql` may be an array of column names or SQL code, e.g. using functions. The comparison will be made with `LIKE` for text columns and `=` for other columns, and depending on the value of `config.search.text_search` will use wrap the text:
 
 * with `%` if it's `:full`, to match the text anywhere in the columns
 * appending `%` if it's `:start`, to match the text at the beginning
@@ -27,6 +27,41 @@ There will be only a search string, and the query looks for it on every column i
 * without adding any `%`, if it's any other value, to match the exact text
 
 And depending on the value of `config.search.split_terms`, it will look for the whole text, or will split the text using the value of `split_terms` into tokens and look for each token, joining everything with `AND`, so it requires to find every token, but each token may be found in different columns.
+
+The items in `search_sql` array can be a hash too, to use a subquery for the condition, with the following structure:
+
+* `subquery` key, required, with an array:
+  * the first element in the array must be the model or ActiveRecord relation used for the subquery. If the relation doesn't select one column for the subquery, the primary key will be used.
+  * the next elements are column names or SQL code, like normal items in `search_sql`, used for the conditions in the subquery
+* `field` key, optional, the column name to match with the subquery result
+* `conditions` key, optional, an array with extra conditions, like the parameters for `where` method from ActiveRecord.
+
+For example, for a polymorphic association, in a Resume model:
+
+```ruby
+    conf.columns[:resume_holder].search_sql = [
+      {subquery: [User, 'first_name', 'last_name']},
+      {subquery: [Candidate, 'first_name', 'last_name']}
+    ]
+```
+
+Then it would generate a condition when searching for 'John' like this:
+
+```sql
+resume_holder_id IN (SELECT id FROM users WHERE first_name LIKE '%John%' OR last_name LIKE '%John%') AND resume_holder_type = 'User' OR
+resume_holder_id IN (SELECT id FROM candidates WHERE first_name LIKE '%John%' OR last_name LIKE '%John%') AND resume_holder_type = 'Candidate'
+```
+
+In that example, `field` key is not needed as the foreign key for the column is used, and `conditions` key is not needed because it's generated automatically to match the foreign type of the association. However, if using a virtual column, field will be needed, and conditions may be needed too, depending on the case:
+
+```ruby
+    conf.columns[:parent].search_sql = [
+      {subquery: [User, 'first_name', 'last_name'], field: :resume_holder_id, conditions: ['resume_holder_type = ?', 'User']},
+      {subquery: [Candidate, 'first_name', 'last_name'], field: :resume_holder_id, conditions: ['resume_holder_type = ?', 'Candidate']}
+    ]
+```
+
+In the `subquery` key, scopes or where can be used, e.g. `User.where(disabled: false)`, or `select(:column)` to use it instead of `:id`.
 
 ## Using 'field_search' module
 
