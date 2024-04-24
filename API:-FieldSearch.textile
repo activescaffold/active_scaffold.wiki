@@ -52,6 +52,10 @@ h2. optional_columns <small><em>local</em></small>
 
 Put some rarely-used columns in a hidden group.
 
+h2. reset_form <small><em>global local v3.7.3+</em></small>
+
+When enabled, reset link will clear input fields in the search form, instead of refreshing the list without search and closing the form.
+
 h2. text_search <small><em>global local v2.3+</em></small>
 
 A flag for how the search should do full-text searching in the database:
