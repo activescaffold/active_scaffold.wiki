@@ -42,6 +42,38 @@ h2. calculate_etag <small><em>global local v3.4</em></small>
 
 Enable ETag calculation (when conditional_get_support is enabled), it requires to load records for page, when is disabled query can be avoided when page is cached in browser.
 
+h2. column_attributes <small><em>helper</em></small>
+
+It returns a hash with attributes for the @<td>@ tag of a column. It can be overrided, with the same name, or prefixed with the model name as column overrides, defining a per-model helper, e.g. @user_column_attributes@ for User model. The @:class@ key will be overrided with the result of column_class helper, so it must be used to define other html attributes than @class@.
+
+```ruby
+def user_column_attributes(column, record)
+  if column == :role && record.role
+    {title: record.role.description}
+  else
+    {}
+  end
+end
+```
+
+h2. column_class <small><em>helper</em></small>
+
+It returns the default classes for @<td>@ tag of a column. It can be overrided to add more classes for a record and a column:
+
+```ruby
+  def column_class(column, column_value, record)
+    classes = super
+    if [:acc_balance, :balance].include? column.name
+      if record.send(column.name) >= 0
+        classes << 'debit '
+      else
+        classes << 'credit '
+      end
+    end
+    classes
+  end
+```
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the List action.  By default, all but :id, foreign keys, updated/created_on/at columns are inherited from @config.columns@.  You can mandate which columns to inherit from @config.columns@, and also tell active scaffold which order to display the columns in:
@@ -153,11 +185,26 @@ h2. label <small><em>local</em></small>
 
 The label of the list. Appears in the table heading.
 
+h2. list_row_attributes <small><em>helper method, v3.6+</em></small>
+
+It can be overrided to change the attributes used in @<tr>@ tag, or add more attributes. It defaults to add id attribute, data-refresh attribute, and class attribute with value "record #{tr_class}".
+
+Example:
+
+```rb
+# the Helper for the LedgerController
+module LedgerHelper
+  def list_row_attributes(tr_class, tr_id, data_refresh)
+    super.merge(...)
+  end
+end
+```
+
 h2. list_row_class <small><em>helper method, v1.1+</em></small>
 
 bq. Since version "3.2.1", this helper is defined per-model using the format "<model_name>_list_row_class", for example "user_list_row_class"
 
-If you need to customize the CSS class of a <tr> or a <td> tag based on some attribute of the record, then you should define a method in your helper file named @list_row_class@. This method should return a CSS class. You can then use the custom CSS class, combined with the built-in classes of the columns, to add styles as desired.
+If you need to customize the CSS class of a @<tr>@ or a @<td>@ tag based on some attribute of the record, then you should define a method in your helper file named @list_row_class@. This method should return a CSS class. You can then use the custom CSS class, combined with the built-in classes of the columns, to add styles as desired.
 
 Example:
 
