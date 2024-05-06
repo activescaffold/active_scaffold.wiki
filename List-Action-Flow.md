@@ -26,6 +26,7 @@ These methods are called in the following order:
             2. `count_query_for_column` to return the query to call `count` on it (or `mongoid_count_for_column` if the model uses Mongoid instead of ActiveRecord, returning the count).
       2. `respond_to_action`, which will call the corresponding response method for list action and the requested format.
 
+These methods can be overrided:
 * `do_list` can be overrided, for example to change some values or params before calling super, to affect the query generation, or load some more data into instance variables which may be used later by helpers.
 * `beginning_of_chain` can be overrided to add conditions loading the record or records, supporting scopes usage.
 * `conditions_for_collection` can be overrided to add conditions loading the records, only when `list` is used (not refreshing a row), but it don't support scopes usage, it must return hash or array to be used with `where` method.
@@ -43,3 +44,32 @@ def count_query_for_column(column, records)
   end
 end
 ```
+
+When `row` is used, the action will render these views:
+* row.js.erb
+  * _list_record.html.erb, with local variable `record`
+  * _update_calculations.js.erb
+    * _list_calculations.html.erb
+
+When `list` is used, the action will render these views:
+* list.html.erb (only on HTML request, or loading embedded scaffold)
+  * _list_with_header.html.erb
+    * _list_header.html.erb, which renders the list title and the collection action links (using `display_action_links` helper)
+    * active_scaffold_config.list.search_partial, which may be _search.html.erb or _field_search.html.erb, if `always_show_search` is enabled in list config. See [[Search action flow|Search-Action-Flow]] to other views used by these partials. 
+    * _create_form_on_list.html.erb if always_show_create is enabled in list config, and create action is authorized. It will render _base_form partial, as _create_form partial does, but defaults to render without cancel button. See [[Create action flow|Create-Action-Flow]] for other partials used to render the form.
+    * _list.html.erb to render the table with header and rows.
+      * _messages.html.erb to render flash messages and internal error message, if `messages_above_header` is enabled in list config.
+      * _list_column_headings.html.erb to render the `th` tags for the list header, with the local variable `columns`.
+      * _list_messages.html.erb to render the tbody with other messages, filtered or empty list messages. It will render internal error and flash messages unless `messages_above_header` is enabled in list config.
+      * _list_record.html.erb with the collection @page.items, if the page is not empty, with the locals `columns` and `action_links` with the member action links. It renders the `tr` rows in the `tbody` tag with class records.
+      * _list_calculations.html.erb if any column has calculation setting, with the local variable `columns`.
+      * _list_pagination.html.erb to render the list footer, with the records count unless pagination is set to `:infinite` in list config,  and the page links.
+        * _list_pagination_links.html.erb, with the local variable `current_page`, if the pagination is enabled in list config and pagination is `:infinite` or has more than one page.
+
+These partials can be overrided to change how list is rendered, and list_record partial supports calling `render :super` with some local variables to change some defaults:
+
+* `columns` to use other columns to render, build the object with `active_scaffold_config.build_action_columns :list, [list of columns]`.
+* `row_id` with the ID attribute for the tr tag, instead of default ID generated with `element_row_id` helper, for action `:list`.
+* `tr_class` with the class attribute for the tr tag, which defaults to `even-record` on even rows, and the result of `list_row_class` helper.
+* `action_links` to change the links rendered in the list, e.g. filtering some links out.
+* `data_refresh` with the value of the `data-refresh` attribute for the tr tag, which defaults to `record.to_param`.
