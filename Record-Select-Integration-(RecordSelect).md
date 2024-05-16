@@ -29,6 +29,13 @@ class WorkAssignmentsController < ApplicationController
     conf.columns[:user].form_ui = :record_select
   end
 ```
+Step 4. Add record_select_routes to routes.rb for the resource
+
+```ruby
+  resources :organizations, concerns: :active_scaffold do
+    record_select_routes
+  end
+```
 
 ## record_select configuration options
 The options you can pass are:
