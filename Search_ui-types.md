@@ -29,3 +29,26 @@ conf.columns[:birthday].search_ui = :null
 ```
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/01514970-024e-46d6-ac97-13f55fb98fa1)
+
+### :string
+
+String columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for string columns, set `search_ui` to `:string`.
+
+It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `contains`, `begins with`, `ends with`, `doesn't contain`, `doesn't begin with`, `doesn't end with`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/43fd8d86-5dd3-4161-bc8b-6611dbd80604)
+
+The helper `active_scaffold_search_range_comparator_options` can be overrided to change the operators available:
+
+```ruby
+  def active_scaffold_search_range_comparator_options(column, ui_options: column.options)
+    if active_scaffold_search_range_string?(column) && false
+      valid = ActiveScaffold::Finder::STRING_COMPARATORS.values + ['=', '!=']
+      super.select { |_, op| op.in? valid }
+    else
+      super
+    end
+  end
+```
+
+When the operator `between` is selected, 2 fields are displayed to find values between 2 strings.
