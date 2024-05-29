@@ -161,3 +161,36 @@ The helper `active_scaffold_search_range_comparator_options` can be overrided to
 ```
 
 When the operator `between` is selected, 2 fields are displayed to find values between 2 strings. When `null` or `not null` operators are selected, no text field is displayed.
+
+### :time
+
+Time columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for time columns, set `search_ui` to `:time`.
+
+It renders a select box with comparator operators, returned by `active_scaffold_search_datetime_comparator_options` helper: `past`, `future`, `range`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/e74d46aa-ef05-49f9-b0f8-e08e5bea08b1)
+
+The helper `active_scaffold_search_datetime_comparator_options` can be overrided to change the operators available, as explained for `:datetime` search ui.
+
+When the operator `between` is selected, 2 time fields are displayed to find values between 2 dates. When `null` or `not null` operators are selected, no time field is displayed.
+
+`Past` and `Future` will display a number field and a date or time unit select box with options `seconds`, `minutes`, `hours`, `days`, `weeks`, `months`, `years`:
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/2d913211-3dc4-4817-824c-ce79f2988751)
+
+The available units can be changed overriding `active_scaffold_search_datetime_trend_units` helper:
+
+```ruby
+def active_scaffold_search_datetime_trend_units(column)
+  if column.column_type == :date
+    super
+  else
+    super.reject { |_, op| op == 'SECONDS' }
+  end
+end
+```
+
+`Range` will display a select box with different options: `today`, `yesterday`, `tomorrow`, `this week`, `last week`, `next week`, `this month`, `last month`, `next month`, `this year`, `last year`, `next year`.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/07ca5168-834a-46d9-b73d-d64b69d7fe00)
+
