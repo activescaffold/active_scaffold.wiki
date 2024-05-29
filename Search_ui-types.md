@@ -20,6 +20,93 @@ conf.columns[:approved].form_ui = :boolean, {include_blank: 'Not Set'}
 
 It renders the same as `:boolean` in the search form, as a checkbox doesn't allow to choose if searching by that column or not.
 
+### :date
+
+Date columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for date columns, set `search_ui` to `:date`.
+
+It renders a select box with comparator operators, returned by `active_scaffold_search_datetime_comparator_options` helper: `past`, `future`, `range`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/e74d46aa-ef05-49f9-b0f8-e08e5bea08b1)
+
+The helper `active_scaffold_search_datetime_comparator_options` can be overrided to change the operators available:
+
+```ruby
+  def active_scaffold_search_datetime_comparator_options(column, ui_options: column.options)
+    if column.name == :birthday
+      valid = ActiveScaffold::Finder::NUMERIC_COMPARATORS
+      super.select { |_, op| op.in? valid }
+    else
+      super
+    end
+  end
+```
+
+When the operator `between` is selected, 2 date fields are displayed to find values between 2 dates. When `null` or `not null` operators are selected, no date field is displayed.
+
+`Past` and `Future` will display a number field and a date unit select box with options `days`, `weeks`, `months`, `years`:
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/2d913211-3dc4-4817-824c-ce79f2988751)
+
+The available units can be changed overriding `active_scaffold_search_datetime_trend_units` helper:
+
+```ruby
+def active_scaffold_search_datetime_trend_units(column)
+  if column.column_type == :date
+    ['DAYS', 'WEEKS', 'MONTHS'].collect { |unit| [as_(unit.downcase.to_sym), unit] }
+  else
+    super
+  end
+end
+```
+
+`Range` will display a select box with different options: `today`, `yesterday`, `tomorrow`, `this week`, `last week`, `next week`, `this month`, `last month`, `next month`, `this year`, `last year`, `next year`.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/07ca5168-834a-46d9-b73d-d64b69d7fe00)
+
+### :datetime
+
+Datetime columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for datetime columns, set `search_ui` to `:datetime`. It's aliased as `:timestamp` so it's used by default by timestamp columns too.
+
+It renders a select box with comparator operators, returned by `active_scaffold_search_datetime_comparator_options` helper: `past`, `future`, `range`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/e74d46aa-ef05-49f9-b0f8-e08e5bea08b1)
+
+The helper `active_scaffold_search_datetime_comparator_options` can be overrided to change the operators available:
+
+```ruby
+  def active_scaffold_search_datetime_comparator_options(column, ui_options: column.options)
+    if column.name == :birthday
+      valid = ActiveScaffold::Finder::NUMERIC_COMPARATORS
+      super.select { |_, op| op.in? valid }
+    else
+      super
+    end
+  end
+```
+
+When the operator `between` is selected, 2 datetime-local fields are displayed to find values between 2 dates. When `null` or `not null` operators are selected, no datetime-local field is displayed.
+
+`Past` and `Future` will display a number field and a date or time unit select box with options `seconds`, `minutes`, `hours`, `days`, `weeks`, `months`, `years`:
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/2d913211-3dc4-4817-824c-ce79f2988751)
+
+The available units can be changed overriding `active_scaffold_search_datetime_trend_units` helper:
+
+```ruby
+def active_scaffold_search_datetime_trend_units(column)
+  if column.column_type == :date
+    super
+  else
+    super.reject { |_, op| op == 'SECONDS' }
+  end
+end
+```
+
+`Range` will display a select box with different options: `today`, `yesterday`, `tomorrow`, `this week`, `last week`, `next week`, `this month`, `last month`, `next month`, `this year`, `last year`, `next year`.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/07ca5168-834a-46d9-b73d-d64b69d7fe00)
+
+
 ### :decimal
 
 It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
@@ -28,7 +115,7 @@ It renders a select box with comparator operators, returned by `active_scaffold_
 
 The helper `active_scaffold_search_range_comparator_options` can be overrided to change the operators available, as explained for `:string` search ui.
 
-When the operator `between` is selected, 2 fields are displayed to find values between 2 strings. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `any`, to accept decimal, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
+When the operator `between` is selected, 2 fields are displayed to find values between 2 numbers. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `any`, to accept decimal, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
 
 It's aliased as `:float` too.
 
@@ -40,7 +127,7 @@ It renders a select box with comparator operators, returned by `active_scaffold_
 
 The helper `active_scaffold_search_range_comparator_options` can be overrided to change the operators available, as explained for `:string` search ui.
 
-When the operator `between` is selected, 2 fields are displayed to find values between 2 strings. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `1`, to accept only integers, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
+When the operator `between` is selected, 2 fields are displayed to find values between 2 numbers. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `1`, to accept only integers, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
 
 ### :null
 
