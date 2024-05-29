@@ -20,6 +20,28 @@ conf.columns[:approved].form_ui = :boolean, {include_blank: 'Not Set'}
 
 It renders the same as `:boolean` in the search form, as a checkbox doesn't allow to choose if searching by that column or not.
 
+### :decimal
+
+It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/a7521666-a035-43e9-9f62-d9c5ff596326)
+
+The helper `active_scaffold_search_range_comparator_options` can be overrided to change the operators available, as explained for `:string` search ui.
+
+When the operator `between` is selected, 2 fields are displayed to find values between 2 strings. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `any`, to accept decimal, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
+
+It's aliased as `:float` too.
+
+### :integer
+
+It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/a7521666-a035-43e9-9f62-d9c5ff596326)
+
+The helper `active_scaffold_search_range_comparator_options` can be overrided to change the operators available, as explained for `:string` search ui.
+
+When the operator `between` is selected, 2 fields are displayed to find values between 2 strings. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `1`, to accept only integers, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
+
 ### :null
 
 It renders a select box with `Null` and `Not Null` options to search if the column is null or not.
@@ -42,7 +64,7 @@ The helper `active_scaffold_search_range_comparator_options` can be overrided to
 
 ```ruby
   def active_scaffold_search_range_comparator_options(column, ui_options: column.options)
-    if active_scaffold_search_range_string?(column) && false
+    if active_scaffold_search_range_string?(column)
       valid = ActiveScaffold::Finder::STRING_COMPARATORS.values + ['=', '!=']
       super.select { |_, op| op.in? valid }
     else
@@ -51,4 +73,4 @@ The helper `active_scaffold_search_range_comparator_options` can be overrided to
   end
 ```
 
-When the operator `between` is selected, 2 fields are displayed to find values between 2 strings.
+When the operator `between` is selected, 2 fields are displayed to find values between 2 strings. When `null` or `not null` operators are selected, no text field is displayed.
