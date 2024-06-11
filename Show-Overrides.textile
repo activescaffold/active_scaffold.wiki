@@ -28,3 +28,15 @@ Example:
    end
  end
 ```
+
+If the association is defined in a STI model, prefixing with the base class is supported too, so subclasses can use a helper override prefixed with own class name, which is specific for the subclass, or share a helper override with the base class name prefix. For example:
+
+```rb
+class Admin < User
+end
+
+class Member < User
+end
+```
+
+Admin will look for @admin_roles_show_column@ and @user_roles_show_column@, and Member will look for @member_roles_show_column@ and @user_roles_show_column@, so @user_roles_show_column@ can be defined to use the same field in both models. This is more useful when @clear_helpers@ is not called in @ApplicationController@, or when the method is defined in @ApplicationHelper@ or any other shared Helper module.
