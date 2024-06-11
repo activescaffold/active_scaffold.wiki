@@ -43,3 +43,34 @@ module PeopleHelper
 end
 ```
 
+It can be defined with model name prefix, so it's called only with columns for that model. In that case, the method should call the original AS helper instead of super in the else clause.
+
+This is useful when @clear_helpers@ is not called in @ApplicationController@, as the same method may be defined in many helper modules, and when some models have associations with the same name, they may need different conditions. Also, it prevents of calling many methods in the different helper modules.
+
+```rb
+module PeopleHelper
+  def person_active_scaffold_enum_options(column, record, ui_options: ui_options)
+    if column == :sex
+      # return array of value, text arrays, or array of symbols
+    else
+      active_scaffold_enum_options(column, record, ui_options: ui_options)
+    end
+  end
+end
+```
+
+If the association is defined in a STI model, prefixing with the base class is supported too, so subclasses can use a helper override prefixed with own class name, which is specific for the subclass, or share a helper override with the base class name prefix. For example:
+
+```rb
+class User < ApplicationRecord
+  belongs_to :role
+end
+
+class Admin < User
+end
+
+class Member < User
+end
+```
+
+Admin will look for @admin_active_scaffold_enum_options@ and @user_active_scaffold_enum_options@, and Member will look for @member_active_scaffold_enum_options@ and @user_active_scaffold_enum_options@, so @user_active_scaffold_enum_options@ can be defined if the same options must be used in both models. This is more useful when @clear_helpers@ is not called in @ApplicationController@, or when the method is defined in @ApplicationHelper@ or any other shared Helper module.
