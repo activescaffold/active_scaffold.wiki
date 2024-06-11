@@ -47,8 +47,8 @@ When form is submitted, these methods are called in the following order:
 2. `create`
    1. `do_create` which accepts options hash, so it can be overrided and call super with the hash. `:attributes` key can be set in the options hash to use other attributes than params[:record].
       1. `new_model` will be called to create the record which will be saved. It must return an instance of the model, where the submitted values for active_scaffold_config.create.columns will be set.
+      2. It will set the values from constraints if controller is embedded, and set the parent association if it's nested. It's called before the next method, because embedded in polymorphic association with multiple ids will set only the foreign type, and the form attributes will have the foreign id, so the foreign type must be set before.
       2. `update_record_from_params` to set the submitted values, from the `:attributes` key in the hash.
-      2. It will set the values from constraints if controller is embedded, and set the parent association if it's nested.
       3. `before_create_save` will be called, an empty method which can be overrided to set other values before creating the record.
       4. It will run validations in the model and its associations which have been set from the submitted params.
       5. `create_save` will be called, unless `:skip_save` is set in the options hash.
