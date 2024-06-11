@@ -23,11 +23,11 @@ module UsersHelper
     check_box :record, :is_admin, options
   end
 
-  def user_date_received_form_column(record, options)
+  def user_birthday_form_column(record, options)
     # with date_select we can use :name
-    date_select :record, :date_received, options
+    date_select :record, :birthday, options
     # but if we used select_date we would have to use :prefix
-    #select_date record[:date_received], options.merge(:prefix => options[:name])
+    #select_date record[:birthday], options.merge(:prefix => options[:name])
   end
 end
 ```
@@ -56,6 +56,21 @@ module UsersHelper
     check_box :record, :is_admin, :name => input_name
   end
 ```
+
+If the association is defined in a STI model, prefixing with the base class is supported too, so subclasses can use a helper override prefixed with own class name, which is specific for the subclass, or share a helper override with the base class name prefix. For example:
+
+```rb
+class User < ApplicationRecord
+end
+
+class Admin < User
+end
+
+class Member < User
+end
+```
+
+Admin will look for @admin_birthday_form_column@ and @user_birthday_form_column@, and Member will look for @member_birthday_form_column@ and @user_birthday_form_column@, so @user_birthday_form_column@ can be defined to use the same field in both models. This is more useful when @clear_helpers@ is not called in @ApplicationController@, or when the method is defined in @ApplicationHelper@ or any other shared Helper module.
 
 h2. Partial Override (overriding the form element and the label)
 
