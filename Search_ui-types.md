@@ -131,7 +131,13 @@ The helper `active_scaffold_search_range_comparator_options` can be overrided to
 
 When the operator `between` is selected, 2 fields are displayed to find values between 2 numbers. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `1`, to accept only integers, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
 
+### :draggable
+
+It's the same as :multi_select with draggable_lists: true.
+
 ### :multi_select
+
+It renders a list of checkboxes to allow searching for multiple values. It can be used with any column, even with singular associations, to allow searching for multiple values, finding records which have any of the selected values. 
 
 ### :null
 
@@ -145,7 +151,7 @@ conf.columns[:birthday].search_ui = :null
 
 ### :select
 
-It renders a select tag, to pick a value to look for records with that value. Plural associations won't use checkboxes as form_ui does. It will look for available options in the same way as form_ui does.
+It renders a select tag, to pick a value to look for records with that value. Plural associations won't use checkboxes as form_ui does. It will look for available options in the same way as form_ui does. Search_sql must be set as @#{table_name}.#{primary_key}@ for associations, which is the default value.
 
 Valid options:
 * For all columns:
@@ -196,7 +202,7 @@ Valid options:
 
 ### :select_multiple
 
-It can be used even with singular associations to allow searching for multiple values, finding records which have any of the selected values. It's the same as using `:select, {html_options: {multiple: true}}`.
+It's the same as `:select, {html_options: {multiple: true}}`, rendering as select with multiple attribute. It can be used with any column, even with singular associations, to allow searching for multiple values, finding records which have any of the selected values. It's the same as using `:select, {html_options: {multiple: true}}`.
 
 ### :string
 
@@ -220,6 +226,10 @@ The helper `active_scaffold_search_range_comparator_options` can be overrided to
 ```
 
 When the operator `between` is selected, 2 fields are displayed to find values between 2 strings. When `null` or `not null` operators are selected, no text field is displayed.
+
+### :text
+
+For simple text field. It’s useful when it has a form_ui but you want a simple text field for search view, without the operator options of `:string`.
 
 ### :time
 
@@ -252,7 +262,6 @@ end
 `Range` will display a select box with different options: `today`, `yesterday`, `tomorrow`, `this week`, `last week`, `next week`, `this month`, `last month`, `next month`, `this year`, `last year`, `next year`.
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/07ca5168-834a-46d9-b73d-d64b69d7fe00)
-
 
 
 ## Bridge types
@@ -309,3 +318,5 @@ conf.columns[:country].form_ui = :country, {priority: ['US'], format: :with_alph
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/0230fdb1-1fe9-4739-9fdb-77b1924e0d2b)
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/ac6e05a6-6dcf-4791-8c30-96600b4a64d1)
+
+### :usa_state
