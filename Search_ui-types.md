@@ -1,5 +1,7 @@
 There are different search_ui types in ActiveScaffold, used in field search form, some may be useful for some column types only. The search ui types may use options from column's options hash (`conf.columns[:xxx].options = {...}`), or an options hash set next to the type (`conf.columns[:xxx].search_ui = :yyy, {...}`). If no search_ui is set, it will use the value from form_ui, using the options set with form_ui assignment, or column's options hash if no options were set with the form_ui.
 
+The same form_ui types are available for search_ui too, only explained here if there are some differences with the usage in form_ui.
+
 ## Basic types
 
 ### :boolean
@@ -194,3 +196,59 @@ end
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/07ca5168-834a-46d9-b73d-d64b69d7fe00)
 
+
+
+## Bridge types
+
+### :calendar_date_select
+
+This requires the [calendar date select](http://code.google.com/p/calendardateselect/) plugin. Plugin specifics can be passed via the Column#options hash. When the plugin is installed is used for date and datetime columns by default. It works as :date or :datetime search_ui, but using calendar date select for date and time pickers.
+
+### :chosen
+
+It renders a select using [chosen](https://github.com/tsechingho/chosen-rails) library. It works for the same columns as `:select`, singular and plural associations, or non-association columns. For plural associations accepts options for `select` rails helper method, and html_options in the `:html_options` key. For other columns, it accepts the same options as `:select` form_ui. You need to add chosen to Gemfile, assets will be added by ActiveScaffold. 
+
+Singular association:
+```rb
+conf.columns[:skill].form_ui = :chosen, {include_blank: 'Select a skill'}
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/663839bc-2a81-46a4-82cc-1dcbebf4de5c)
+ 
+Plural association:
+```rb
+conf.columns[:roles].form_ui = :chosen
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/266b8e58-cb21-4471-9fc7-e70358a865c6)
+
+Column with options:
+```rb
+conf.columns[:level].form_ui =  :chosen, {options: ['Not Set', 'None', 'Low', 'Medium', 'High', 'Very High']}
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/d434c211-f736-4e14-8a59-abd6e0e153b6)
+
+`:optgroup` can be used to group options by another column, as in `:select`:
+```rb
+conf.columns[:skills].form_ui = :chosen, {optgroup: :skill_discipline}
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/0a6719cc-3989-4432-b159-0bb5e8634d98)
+
+
+### :country
+
+It requires [country_select](https://github.com/countries/country_select) gem. It accepts `:priority` in the options to set :priority_countries option of `country_select` helper, and `:format`, other options are passed to html_options of `country_select` helper.
+
+```rb
+    CountrySelect::FORMATS[:with_alpha2] = lambda do |country|
+      "#{country.iso_short_name} (#{country.alpha2})"
+    end
+```
+```rb
+conf.columns[:country].form_ui = :country, {priority: ['US'], format: :with_alpha2, title: 'Select a country'}
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/0230fdb1-1fe9-4739-9fdb-77b1924e0d2b)
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/ac6e05a6-6dcf-4791-8c30-96600b4a64d1)
