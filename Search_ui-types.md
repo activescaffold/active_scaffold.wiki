@@ -131,6 +131,8 @@ The helper `active_scaffold_search_range_comparator_options` can be overrided to
 
 When the operator `between` is selected, 2 fields are displayed to find values between 2 numbers. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `1`, to accept only integers, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
 
+### :multi_select
+
 ### :null
 
 It renders a select box with `Null` and `Not Null` options to search if the column is null or not.
@@ -140,6 +142,61 @@ conf.columns[:birthday].search_ui = :null
 ```
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/01514970-024e-46d6-ac97-13f55fb98fa1)
+
+### :select
+
+It renders a select tag, to pick a value to look for records with that value. Plural associations won't use checkboxes as form_ui does. It will look for available options in the same way as form_ui does.
+
+Valid options:
+* For all columns:
+  * options for the select rails method.
+  ```rb
+  conf.columns[:skill].form_ui = :select, {include_blank: 'Pick one'}
+  ```
+  ```html
+  <select name="search[skill]" class="skill-input" id="record_skill">
+  <option value="">Pick one</option>
+  </select>
+  ```
+  * html options hash under html_options key
+  ```rb
+  config.columns[:category].options = {html_options: {title: 'Select a category to look for'}}
+  ```
+  ```html
+  <select name="search[category]" class="category-input" id="record_category" title="Select a category to look for">
+  ```
+  * :multiple can be set in :html_options, changing to render as select with multiple attribute. It will add `[]` to the select tag name.
+  ```rb
+      conf.columns[:skill].options = :select, {html_options: {html: true}}
+  ```
+  ![image](https://github.com/activescaffold/active_scaffold/assets/20515/9ac3ba32-ed8d-4b26-8a42-b95d06dd8585)
+* For associations:
+  * :label_method with method name (as symbol) of the model to use instead of :to_label
+  ```rb
+  class User < ApplicationRecord
+    belongs_to :skill
+    det long_label
+      [name, description].compact.join ': '
+    end
+  end
+  
+  class UsersController < ApplicationController
+    active_scaffold :user do |conf|
+      conf.columns[:skill].form_ui = :select, {label_method: :long_label} # Will call long_label on Skill records for the text of each option.
+  ```
+  * the :optgroup in options hash will be used to build a grouped options. If the column has :label_method in its own controller, in column.options, then it will be used instead of to_label to display the group name.
+  ```rb
+  conf.columns[:skill_sub_discipline].form_ui = :select, {optgroup: :skill_discipline}
+  ```
+  In SkillSubDisciplinesController:
+  ```rb
+  conf.columns[:skill_discipline].options = {label_method: :short_code}
+  ```
+  ![image](https://github.com/activescaffold/active_scaffold/assets/20515/dad96cdb-686e-4d1f-b6e5-5af4df454e77)
+
+### :select_multiple
+
+It can be used even with singular associations to allow searching for multiple values, finding records which have any of the selected values. It's the same as using `:select, {html_options: {multiple: true}}`.
 
 ### :string
 
