@@ -184,7 +184,7 @@ A boolean for whether the column is required through already-existing validation
 
 h2. search_sql
 
-The SQL string used when searching on this column. Defaults to the field name of the column (for real columns). This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function. Since 3.2.13 you can set an array with multiple left sides, and conditions will be OR'ed.
+The SQL string used when searching on this column. Defaults to the field name of the column for real columns, and @association_table.primary_key@ for association columns. This SQL is the left side of a condition, which means that if you want to do something with multiple fields they have to be in a function. Since 3.2.13 you can set an array with multiple left sides, and conditions will be OR'ed.
 
 ```ruby
 # good. this will get turned into "WHERE name = ?"
@@ -241,9 +241,15 @@ In the @subquery@ key, scopes or where can be used, e.g. @User.where(disabled: f
 
 h2. search_ui <small><em>v1.1</em></small>
 
-If a column has multiple supported form interfaces, you may pick an option here for the field search view. The options depend on the column type. Form_ui is used if search_ui is not specified and it exists such search_ui. 
+There are different [[search_ui types]] which may be used for a column. Form_ui is used if search_ui is not specified and it exists such search_ui. Each type support different options, which may be set in column.options, or can be provided next to the search_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the search_ui from other column's options not related to the search_ui, which may pollute the html tag.
 
-For association columns, you may pick @:select@, @:multi_select@ or @:record_select@. @:select@ renders a select box to search for a specific object. @:multi_select@ renders a collection of checkboxes to search for some specific objects. Search_sql must be set as @#{table_name}.id@. 
+```rb
+config.columns[:roles].search_ui = :select, {label_method: :human_label}
+```
+
+These options can be read with @search_ui_options@ method if needed: @config.columns[:roles].search_ui_options@
+
+For association columns, if search_ui and form_ui is not set, it defaults to @:select@, which works with the default search_sql, then it renders a select box to search for a specific object. Also, @:multi_select@ or @:record_select@ (if recordselect gem is available) may work with the default search_sql, @:multi_select@ renders a collection of checkboxes to search for some specific objects. 
 
 @:select@ Since v2.4+, accepts @:html_options => {:multiple => true}@ in the Column#options and renders a list box to search with multiple options
 
