@@ -287,30 +287,30 @@ This requires the [calendar date select](http://code.google.com/p/calendardatese
 
 It renders a select using [chosen](https://github.com/tsechingho/chosen-rails) library. It works for the same columns as `:select`, singular and plural associations, or non-association columns. For plural associations accepts options for `select` rails helper method, and html_options in the `:html_options` key. For other columns, it accepts the same options as `:select` form_ui. You need to add chosen to Gemfile, assets will be added by ActiveScaffold. 
 
-Singular association:
+Association (singular or plural):
 ```rb
-conf.columns[:skill].form_ui = :chosen, {include_blank: 'Select a skill'}
+conf.columns[:skill].search_ui = :chosen, {include_blank: 'Select a skill'}
 ```
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/663839bc-2a81-46a4-82cc-1dcbebf4de5c)
  
-Plural association:
+With multiple choices:
 ```rb
-conf.columns[:roles].form_ui = :chosen
+conf.columns[:roles].search_ui = :chosen, {html_options: {multiple: true}}
 ```
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/266b8e58-cb21-4471-9fc7-e70358a865c6)
 
 Column with options:
 ```rb
-conf.columns[:level].form_ui =  :chosen, {options: ['Not Set', 'None', 'Low', 'Medium', 'High', 'Very High']}
+conf.columns[:level].search_ui =  :chosen, {options: ['Not Set', 'None', 'Low', 'Medium', 'High', 'Very High']}
 ```
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/d434c211-f736-4e14-8a59-abd6e0e153b6)
 
 `:optgroup` can be used to group options by another column, as in `:select`:
 ```rb
-conf.columns[:skills].form_ui = :chosen, {optgroup: :skill_discipline}
+conf.columns[:skills].search_ui = :chosen, {optgroup: :skill_discipline}
 ```
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/0a6719cc-3989-4432-b159-0bb5e8634d98)
@@ -331,5 +331,9 @@ conf.columns[:country].form_ui = :country, {priority: ['US'], format: :with_alph
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/0230fdb1-1fe9-4739-9fdb-77b1924e0d2b)
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/ac6e05a6-6dcf-4791-8c30-96600b4a64d1)
+
+### :multi_chosen
+
+It's the same as `:chosen, {html_options: {multiple: true}}`, see explanation at [[chosen|search_ui types#chosen]].
 
 ### :usa_state
