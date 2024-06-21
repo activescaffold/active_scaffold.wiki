@@ -148,12 +148,6 @@ h2. list_ui <small><em>v1.1</em></small>
 
 There are different [[list_ui types]] which may be used for a column. Form_ui is used if list_ui is not specified and it exists such list_ui. Each type support different options, which may be set in column.options, or can be provided next to the list_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the list_ui from other column's options not related to the list_ui, which may pollute the html tag.
 
-You may pick:
-
-@:checkbox@ (useful for boolean type columns)
-
-@:text@ (used automatically in text type columns, accepts @:truncate@ in the Column#options hash to set truncate length, default is 50)
-
 Since v3.7, the options for the list_ui can be provided next to the list_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the list_ui from other column's options not related to the list_ui, which may pollute the html tag.
 
 ```rb
