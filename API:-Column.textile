@@ -84,7 +84,7 @@ config.columns[:roles].form_ui = :select, {label_method: :human_label, draggable
 
 These options can be read with @form_ui_options@ method if needed: @config.columns[:roles].form_ui_options@
 
-Association columns, by default renders the whole subform that lets you actually create/update associated records. 
+Association columns render the whole subform by default, that lets you actually create/update associated records. 
 
 h2. includes
 
@@ -146,7 +146,9 @@ If you don't set the label, it will use the key activerecord.attributes.model_na
 
 h2. list_ui <small><em>v1.1</em></small>
 
-If a column has a special presentation you may pick an option here. Form_ui is used if list_ui is not specified and it exists such list_ui. You may pick:
+There are different [[list_ui types]] which may be used for a column. Form_ui is used if list_ui is not specified and it exists such list_ui. Each type support different options, which may be set in column.options, or can be provided next to the list_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the list_ui from other column's options not related to the list_ui, which may pollute the html tag.
+
+You may pick:
 
 @:checkbox@ (useful for boolean type columns)
 
