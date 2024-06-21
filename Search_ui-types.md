@@ -318,22 +318,35 @@ conf.columns[:skills].search_ui = :chosen, {optgroup: :skill_discipline}
 
 ### :country
 
-It requires [country_select](https://github.com/countries/country_select) gem. It accepts `:priority` in the options to set :priority_countries option of `country_select` helper, and `:format`, other options are passed to html_options of `country_select` helper.
+It requires [country_select](https://github.com/countries/country_select) gem. It accepts `:priority` in the options to set `:priority_countries` option of `country_select` helper, and `:format`, other options are passed to html_options of `country_select` helper.
 
+```rb
+conf.columns[:country].search_ui = :country, {priority: ['US']}
+```
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/79f0ff82-f570-45b7-8b89-1bf3a2a97402)
+
+Adding new format, so it can be used with ActiveScaffold, form_ui or search_ui. Put it in initializer:
 ```rb
     CountrySelect::FORMATS[:with_alpha2] = lambda do |country|
       "#{country.iso_short_name} (#{country.alpha2})"
     end
 ```
 ```rb
-conf.columns[:country].form_ui = :country, {priority: ['US'], format: :with_alpha2, title: 'Select a country'}
+conf.columns[:country].search_ui = :country, {priority: ['US'], format: :with_alpha2, title: 'Select a country'}
 ```
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/0230fdb1-1fe9-4739-9fdb-77b1924e0d2b)
-![image](https://github.com/activescaffold/active_scaffold/assets/20515/ac6e05a6-6dcf-4791-8c30-96600b4a64d1)
 
 ### :multi_chosen
 
 It's the same as `:chosen, {html_options: {multiple: true}}`, see explanation at [[chosen|search_ui types#chosen]].
 
 ### :usa_state
+
+It renders select field to choose a USA state. It accepts `:priority` in the options to put at the top some states, and other options accepted by `content_tag` rails helper method.
+
+```rb
+conf.columns[:state].search_ui = :usa_state, {priority: [%w[Alabama AL], %w[Virginia VA]], title: 'Select a state'}
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/76c71165-becc-498d-8dcb-8e25b7c2508f)
