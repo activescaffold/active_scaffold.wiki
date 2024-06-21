@@ -351,6 +351,44 @@ It's the same as `:chosen, {html_options: {multiple: true}}`, see explanation at
 
 ### :record_select
 
+This requires the [recordselect](https://github.com/scambra/recordselect) gem. It renders a text box to search, calling `record_select_field` helper. Only works for association columns. When `multiple: true` is set in options, `record_multi_select_field` helper is used instead.
+
+The next options will be passed to the record_select helper:
+* :params to send to the controller on record select browse and search requests.
+* :controller, must be a string, although it's automatically put to the controller for the associated model, it can be overrided with options.
+* :field_name for the text field, which usually has no name, as RecordSelect submits the id with a hidden field.
+
+Association example:
+
+```rb
+conf.columns[:task].search_ui = :record_select
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/284dd11c-fad6-4141-95b3-6121ea4bafcc)
+
+
+Example with params:
+
+```rb
+conf.columns[:tasks].search_ui = :record_select, {params: {endDate: ''}}
+```
+
+Add `permit_rs_browse_params` to Helpers so `endDate` param is passed to the search requests issued while typing:
+
+```rb
+  def permit_rs_browse_params
+    [:endDate]
+  end
+```
+
+Example with multiple option:
+
+```rb
+conf.columns[:tasks].search_ui = :record_select, {multiple: true}
+```
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/813fafda-664f-4961-bc99-18a3a830a140)
+
 ### :text_editor
 
 It just renders a text field to search, so fields using text_editor form_ui will default to simple text field in the search form.
