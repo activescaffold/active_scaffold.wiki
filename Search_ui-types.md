@@ -281,7 +281,7 @@ end
 
 ### :calendar_date_select
 
-This requires the [calendar date select](http://code.google.com/p/calendardateselect/) plugin. Plugin specifics can be passed via the Column#options hash. When the plugin is installed is used for date and datetime columns by default. It works as :date or :datetime search_ui, but using calendar date select for date and time pickers.
+This requires the [calendar date select](http://code.google.com/p/calendardateselect/) plugin. Plugin specifics can be passed via the Column#options hash. When the plugin is installed is used for date and datetime columns by default. It works as `:date` or `:datetime` search_ui, but using calendar date select for date and time pickers.
 
 ### :chosen
 
@@ -337,9 +337,23 @@ conf.columns[:country].search_ui = :country, {priority: ['US'], format: :with_al
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/0230fdb1-1fe9-4739-9fdb-77b1924e0d2b)
 
+### :date_picker
+
+This requires the jquery-ui datepicker, datepicker specific options can be passed via the Column#options hash. When jquery-ui-rails is installed is used for date columns by default. To format input use locale: date.formats.default. It works as `:date` search_ui, but using jquery-ui datepicker for date picker.
+
+### :datetime_picker
+
+The same as date_picker, but with time controls. When jquery-ui-rails is installed is used for datetime columns by default. Format input with locale time.formats.picker. It works as `:datetime` search_ui, but using jquery-ui datepicker for date and time pickers.
+
 ### :multi_chosen
 
 It's the same as `:chosen, {html_options: {multiple: true}}`, see explanation at [[chosen|search_ui types#chosen]].
+
+### :record_select
+
+### :text_editor
+
+It just renders a text field to search, so fields using text_editor form_ui will default to simple text field in the search form.
 
 ### :usa_state
 
