@@ -121,6 +121,10 @@ When the operator `between` is selected, 2 fields are displayed to find values b
 
 It's aliased as `:float` too.
 
+### :draggable
+
+It's the same as `:multi_select, {draggable_lists: true}`, see explanation at [[multi_select|search_ui types#multi_select]].
+
 ### :integer
 
 It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
@@ -131,13 +135,22 @@ The helper `active_scaffold_search_range_comparator_options` can be overrided to
 
 When the operator `between` is selected, 2 fields are displayed to find values between 2 numbers. When `null` or `not null` operators are selected, no number field is displayed. The number fields will have step attribute set to `1`, to accept only integers, but it can be changed in the options hash when setting search_ui or `column.options`, and `min` and `max` options are supported too.
 
-### :draggable
-
-It's the same as :multi_select with draggable_lists: true.
-
 ### :multi_select
 
-It renders a list of checkboxes to allow searching for multiple values. It can be used with any column, even with singular associations, to allow searching for multiple values, finding records which have any of the selected values. 
+It renders a list of checkboxes to allow searching for multiple values. It can be used with any column, even with singular associations, to allow searching for multiple values, finding records which have any of the selected values.
+
+```rb
+conf.columns[:contract_type].search_ui =:multi_select, {options: ['Not Set','CPAF','COST', 'TM' ,'FFP', 'MS']}
+```
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/0941be7c-98f5-41a3-a973-6eb85b3f0c88)
+
+Valid options:
+* :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
+```rb
+conf.columns[:contract_type].search_ui =:multi_select, {draggable_lists: true, options: ['Not Set','CPAF','COST', 'TM' ,'FFP', 'MS']}
+```
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/745b235d-1a2f-40f2-a786-f6d9f5bc4f21)
+
 
 ### :null
 
