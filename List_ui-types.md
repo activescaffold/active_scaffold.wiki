@@ -31,7 +31,7 @@ It's useful to change the default list_ui of columns with text type, to display 
 
 ### :month
 
-Formats a date using I18n.l with `format: :year_month`, which uses the translation in `date.formats.year_month`, defined in ActiveScaffold locale files.
+Formats a date using I18n.l with `format: :year_month`, which uses the translation in `date.formats.year_month`, defined in ActiveScaffold locale files. It's the same as leaving list_ui empty, and set `format: :year_month` in Column#options hash, but it's useful to have it so using `form_ui = :month` doesn't require to set `:format` in Column#options hash.
 
 ### :percentage
 
@@ -61,4 +61,4 @@ It's used automatically in columns with text type, it displays text truncated to
 
 ### :week
 
-Formats a date using I18n.l with `format: :week`, which uses the translation in `date.formats.week`, defined in ActiveScaffold locale files.
+Formats a date using I18n.l with `format: :week`, which uses the translation in `date.formats.week`, defined in ActiveScaffold locale files. It's the same as leaving list_ui empty, and set `format: :week` in Column#options hash, but it's useful to have it so using `form_ui = :week` doesn't require to set `:format` in Column#options hash.
