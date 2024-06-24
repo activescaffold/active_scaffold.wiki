@@ -31,7 +31,9 @@ en:
         date_month: Date (month)
 ```
 
-Selecting the options `date#function` will group by date column, using a SQL function, depending on the value set after `#`. The next function names are supported:
+If grouping by a belongs_to association column, it will group by the foreign key column.
+
+Selecting the options like `date#function` will group by date column, using a SQL function, depending on the value set after `#`. The next function names are supported:
 
 * year, will use `year` SQL function.
 * month, will use `year` SQL function.
@@ -50,3 +52,9 @@ def calculation_for_group_by(column_name, group_function)
   end
 end
 ```
+
+When doing a group search, the query will load only the group column and the columns defined in `list.columns` which have calculation, no action links. It would look like this:
+
+![image](https://github.com/activescaffold/active_scaffold/assets/20515/988566d5-ee10-4d79-a50d-e67d377eedc9)
+
+The columns to include in the grouped search can be set in `config.field_search.grouped_columns`, but all columns must have calculations.
