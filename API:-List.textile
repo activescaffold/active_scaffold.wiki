@@ -38,6 +38,10 @@ h2. auto_select_columns <small><em>global local v3.3</em></small>
 
 Enable it to automatically select only columns included in list. It uses [API: Column]#select_columns for every included column, so virtual columns or columns with field overrides must set select_columns to work. Defaults to false.
 
+h2. cache_column_counts <small><em>controller method</em></small>
+
+It's called to preload the counts of collection association columns which has empty `includes`, `associated_number` is enabled, and don't use counter cache. It sets `@counts` instance variable with a hash, indexed by column name, with the result of grouped count query, so counts for an association is got with one SQL query for all records. See [[Preload Column Counts]] for an explanation on how it works and how to change the column to count, e.g. adding some conditions to count some records only.
+
 h2. calculate_etag <small><em>global local v3.4</em></small>
 
 Enable ETag calculation (when conditional_get_support is enabled), it requires to load records for page, when is disabled query can be avoided when page is cached in browser.
