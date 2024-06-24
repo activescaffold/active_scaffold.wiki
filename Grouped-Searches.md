@@ -39,11 +39,11 @@ Selecting the options `date#function` will group by date column, using a SQL fun
 * year_month, will use `extract(YEAR_MONTH FROM <column>)` SQL function, to return year and month in the format YYYYMM.
 * yeqr_quarter, will use `YEAR(<column>) * 10 + QUARTER(<column>)` to return year and quarter in the format YYYYQ.
 
-Any other value requires to override `calculation_for_group_by` to return the sql code to use. The method gets an argument with the column name, and can get the used function by calling `search_group_function`, e.g.:
+Any other value requires to override `calculation_for_group_by` to return the sql code to use. The method gets 2 arguments, the column name and the group function, which may be nil, e.g.:
 
 ```rb
-def calculation_for_group_by(column_name)
-  if search_group_function == 'year_week'
+def calculation_for_group_by(column_name, group_function)
+  if group_function == 'year_week'
     sql_operator(sql_operator(sql_function('year', column_name), '*', 100), '+', sql_function('extract', sql_operator(Arel::Nodes::SqlLiteral.new('WEEK'), 'FROM', column_name))) # YEAR(column_name) * 100 + EXTRACT(WEEK FROM column_name)
   else
     super
