@@ -1,6 +1,49 @@
 There are different list_ui types in ActiveScaffold, some may be useful for some column types only. The list ui types may use options from column’s options hash (conf.columns[:xxx].options = {...}), or an options hash set next to the type (conf.columns[:xxx].list_ui = :yyy, {...}).
 
-When no list_ui is set, and no form_ui, or the form_ui is not available as list_ui (active_scaffold_column_<list_ui> helper), then `format_column_value` helper is used to format the value. 
+## Default helper methods
+
+When no list_ui is set, and no form_ui, or the form_ui is not available as list_ui (active_scaffold_column_<list_ui> helper), then `format_column_value` helper is used to format the value.
+
+### format_column_value
+
+It's the default helper used to render columns in the list, when no list UI or [[column override|Column Overrides (List)]] is defined for the column.
+
+If the column is not an association, and it's using `:select` or `:radio` form_ui, it will look for the saved value in the options set in form_ui options (or Column#options hash), and will use the text for the saved value, as it's displayed in the form.
+
+Then it may use different methods to format the value:
+
+* If the list is using grouped search on this column, and using a group function, it will call `format_grouped_search_column` to format the value.
+* If the value is a number, it will call `format_number_value` to format it.
+* Otherwise will use `format_value`.
+
+If the column is an association, it will use `format_association_value`.
+
+### format_association_value
+
+It will use `:to_label` method to get the associated record's label, although it can be changed with `:label_method` in column options hash.
+
+If it's a singular association, and it's polymorphic, it will display as `<model>: <label>`, using `model_name.human` to translate the model's name.
+
+If it's a collection association, the format will depend on the column settings `associated_limit` and `associated_number`:
+
+* If `associated_limit` is `nil`, it will display the labels for all associated records, better to use `includes` to preload the association (as set by default) to reduce the number of SQL queries.
+* If `associated_limit` is 0, then will display the count of associated records if `associated_number` is enabled. If the column is preloaded, or has a counter cache, it will get the count from the association, otherwise a group query is used to get the counts for all listed records with one SQL query (see [[Preload Column Counts]]). If the associated records are not needed for permission methods or other helpers, it's better to avoid preloading them by setting `includes = nil` so a counter cache or count query is used, which is faster.
+* If `associated_limit` has other value (defaults to 3), it will list the label for associated records upto the limit, will add `… (<size>)` if the association has more associated records. The size won't be added unless `associated_number` is enabled. In this case, it's better to preload the associated records, unless the association may be too big.
+
+When associated records' labels are displayed, they are join with the text in `config.list.association_join_text`, but can be changed on each column with `association_join_text` setting in the column.
+
+
+### format_grouped_search_column
+
+If the group search function is `year_month` or `month`, it will use I18n.localize to format the value, if the function is `year_quarter` or `quarter`, then it will use I18n.translate to format the value. In both cases, it will use the group search function as format name under `date.formats` in the locale file, although it can be changed with `:group_format` option in the column's options hash. See [[Grouped Searches]] for the explanation on using them.
+
+### format_number_value
+
+
+
+### format_value
+
+
 
 ## Basic types
 
