@@ -62,3 +62,60 @@ It's used automatically in columns with text type, it displays text truncated to
 ### :week
 
 Formats a date using I18n.l with `format: :week`, which uses the translation in `date.formats.week`, defined in ActiveScaffold locale files. It's the same as leaving list_ui empty, and set `format: :week` in Column#options hash, but it's useful to have it so using `form_ui = :week` doesn't require to set `:format` in Column#options hash.
+
+## Bridge types
+
+### :active_storage_has_many
+
+Added by "active_storage" rails gem, and set by default to ActiveStorage has_many associations (`has_many_attached`).
+
+If has more than 3 attached files, it just list the number of attached files with the column name (e.g. "3 photos" for `has_many_attached :photos`).
+
+If has some file attached, and less than or equal to 3, it displays the image if a variant is defined and attachment can be transformed by ImageMagick (its content type is in `ActiveStorage.variable_content_types`). The variant is defined by `:thumb` option in the UI options (or Column#options hash), with the variant name or ActiveStorage settings to be used when displaying the content, or false to display the filename. If `:thumb` is not set, the default variant is used. The default variant can be set with `ActiveScaffold::Bridges::ActiveStorage.thumbnail_variant` in an initializer, which defaults to `{resize_to_limit: [nil, 30]}`. Each image or filename will be a link to download the file.
+
+
+### :active_storage_has_one
+
+Added by "active_storage" rails gem, and set by default to ActiveStorage has_one associations (`has_one_attached`). If it has an attachment, it displays the image if a variant is defined and attachment can be transformed by ImageMagick (its content type is in `ActiveStorage.variable_content_types`). The variant is defined by `:thumb` option in the UI options (or Column#options hash), with the variant name or ActiveStorage settings to be used when displaying the content, or false to display the filename. If `:thumb` is not set, the default variant is used. The default variant can be set with `ActiveScaffold::Bridges::ActiveStorage.thumbnail_variant` in an initializer, which defaults to `{resize_to_limit: [nil, 30]}`. The image or filename will be a link to download the file.
+
+It's usually set as form_ui, to have form_ui to attach a file, and list_ui will use the same UI and options.
+
+```rb
+conf.columns[:avatar].form_ui = :active_storage_has_one, {thumb: :thumbnail} # use thumbnail variant
+conf.columns[:avatar].form_ui = :active_storage_has_one, {thumb: {resize: "30x30"}} # display image resized to 30x30
+conf.columns[:avatar].form_ui = :active_storage_has_one, {thumb: false} # display file name
+```
+
+### :carrierwave
+
+Added by [carrierwave](https://github.com/carrierwaveuploader/carrierwave) gem, and set by default to uploader fields. If it has an attachment, it displays the image using default thumbnail style, if the mounter has a version with the same name. The default is `:thumbnail` version, but can be changed with `ActiveScaffold::Bridges::Carrierwave::CarrierwaveBridgeHelpers.thumbnail_style` in an initializer. If the thumbnail style version is not defined, it will display the filename. The image or filename will be a link to download the file.
+
+### :country
+
+It requires [country_select](https://github.com/countries/country_select) gem. The column saves the country code, which is used to find the country in `ISO3166::Country` and display the translation from current locale, or `country.name`.
+
+### :download_link
+
+This requires the [file_column](https://github.com/tekin/file_column) gem. It renders a link with `Download` text to download the file.
+
+### :download_link_with_filename
+
+This requires the [file_column](https://github.com/tekin/file_column) gem, when the gem is installed, it's used for columns using file_column by default if they don't have `thumb` image version. It renders a link with the filename to download the file.
+
+### :dragonfly
+
+It requires the [dragonfly](https://github.com/markevans/dragonfly) gem. When the gem is installed, it's used for dragonfly accessors by default. If it has an attachment, and it's an image, it displays the image by calling `thumb` method with the thumbnail style, set in `:thumb` UI option (or Column#options hash), or default thumbnail style if not set. The default is `'x30>'`, but can be changed with `ActiveScaffold::Bridges::Dragonfly::DragonflyBridgeHelpers.thumbnail_style` in an initializer. If the file is not an image, it will display the filename. The image or filename will be a link to download the file, it will use `remote_url` method to get the url, or `url` method if `:private_store` is set in UI options (or Column#options hash).
+
+It's usually set as form_ui, to have form_ui to attach a file, and list_ui will use the same UI and options.
+
+```rb
+conf.columns[:avatar].form_ui = :dragonfly, {thumb: '30x30>'} # use to display a thumbnail
+```
+
+### :paperclip
+
+This requires the [paperclip](http://github.com/thoughtbot/paperclip) gem, when the gem is installed, it's used for paperclip columns by default. If it has an attachment, it displays the image using default thumbnail style, if the paperclip column has a style with the same name. The default is `:thumbnail` style, but can be changed with `ActiveScaffold::Bridges::Paperclip::PaperclipBridgeHelpers.thumbnail_style` in an initializer. If the thumbnail style is not defined, it will display the filename. The image or filename will be a link to download the file.
+
+### :thumbnail
+
+This requires the [file_column](https://github.com/tekin/file_column) gem, when the gem is installed, it's used for columns using file_column by default if they don't have `thumb` image version. It renders a link with the filename to download the file.
