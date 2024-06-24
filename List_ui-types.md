@@ -49,11 +49,21 @@ If the group search function is `year_month` or `month`, it will use I18n.locali
 
 ### format_number_value
 
+The `:format` option in column's options hash can be set to use different rails helpers to format numbers. `:i18n_options` option will be used as options argument when calling the helper:
 
+* `:size` will use `number_to_human_size` to format as data size.
+* `:percentage` will use `number_to_percentage`.
+* `:currency` will use `number_to_currency`, defaults to currency in locale file.
+* `:i18n_number` will use `number_with_delimiter` if value is Integer or `number_with_precision` for Float or Decimal values.
+
+Format option is set to `:i18n_number` by default for columns with type float, decimal or integer (or Numeric type for mongoid models).
 
 ### format_value
 
-
+* When the column is empty, it uses `empty_field_text` helper method, which will return `config.list.empty_field_text`.
+* If the value is a Time or Date, will use I18n.localize method with format from `:format` option in column's options hash, default to `:default`.
+* If the value is `true` or `false`, will use translation.
+* Otherwise will display the value as it's
 
 ## Basic types
 
