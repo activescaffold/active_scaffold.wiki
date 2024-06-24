@@ -29,6 +29,16 @@ If it's a collection association, the format will depend on the column settings 
 * If `associated_limit` is `nil`, it will display the labels for all associated records, better to use `includes` to preload the association (as set by default) to reduce the number of SQL queries.
 * If `associated_limit` is 0, then will display the count of associated records if `associated_number` is enabled. If the column is preloaded, or has a counter cache, it will get the count from the association, otherwise a group query is used to get the counts for all listed records with one SQL query (see [[Preload Column Counts]]). If the associated records are not needed for permission methods or other helpers, it's better to avoid preloading them by setting `includes = nil` so a counter cache or count query is used, which is faster.
 * If `associated_limit` has other value (defaults to 3), it will list the label for associated records upto the limit, will add `… (<size>)` if the association has more associated records. The size won't be added unless `associated_number` is enabled. In this case, it's better to preload the associated records, unless the association may be too big.
+  * If the column has 3 or less records: `Record 1, Record 2, Record 3`
+  * If the column has more than 3 records, associated_number enabled: `Record 1, Record 2, Record 3, … (4)`
+  * If the column has more than 3 records, associated_number disabled: `Record 1, Record 2, Record 3, …`
+
+The recommended settings to get the next goals are:
+
+* Displaying all associated records: `associated_limit = nil`, default includes (`includes = [:association]`), associated_number doesn't matter. Add other associations needed for the label method to the includes. Don't use it for big associations.
+* Displaying few records if association is not too big: set associated_limit to the wanted number (or leave default value of 3), leave includes with default value or add other associations needed for the label method to the includes, disable associated_number if don't want to display the size.
+* Displaying few records on big associations: set associated_limit to the wanted number (or leave default value of 3), set `includes = nil` to avoid loading all associated records, will use a query on each row to get few records to display. Disable associated_number if want to avoid another query to count the records, enable it will use a group query to count associated records for the rendered records.
+* Displaying the size, useful for big associations: `associated_limit = 0`, `includes = nil`, will use counter cache or one group query to count associated records for the rendered records.
 
 When associated records' labels are displayed, they are join with the text in `config.list.association_join_text`, but can be changed on each column with `association_join_text` setting in the column.
 
