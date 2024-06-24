@@ -40,6 +40,14 @@ A flag for whether the search should do full-text searching in the database (LIK
 
 p(warning corner). Since v2.3 is replaced with text_search
 
+h2. group_options <small><em>local</em></small>
+
+An array of column names so user can pick one column to group by it and get aggregated list. The values can be symbols of column names, which will display the column's translated name, or an array of label and column name. Instead of column name, a `<column>#<function>` string can be used, to group by column using SQL function. See [[Grouped Searches]] for a further explanation.
+
+h2. grouped_columns <small><em>local</em></small>
+
+An array of column names to replace `config.list.columns` when using a grouped search. If not defined, it will default to include all columns from `config.list.columns` which have calculation defined. The group column is always added at the beginning.
+
 h2. human_conditions <small><em>global local</em></small>
 
 Enable it to display a message with humanized search conditions instead of default filtered message.
