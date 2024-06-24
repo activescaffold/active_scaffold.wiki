@@ -6,7 +6,7 @@ Define the available columns to group by with `config.field_search.group_options
 config.field_search.group_options = [:customer, [:date_year, 'date#year'], [:date_quarter, 'date#year_quarter'], [:date_month, 'date#year_month'], :payment_method]
 ```
 
-It will add a `group_by` column to field search form, with the next options:
+It will add a column, named active_scaffold_group, to field search form, with the next options:
 
 ```html
 <select name="search[active_scaffold_group]" id="search_active_scaffold_group">
