@@ -308,9 +308,9 @@ It renders input field with type week, which modern browsers will render as week
 
 h2. Bridge types
 
-h3. :ancestry
+h3. :active_storage_has_many
 
-Added by the gem "ancestry":https://github.com/stefankroes/ancestry. Set by default in parent_id column of a model using ancestry. It renders a select tag, supporting @:label_method@ option as @:select@ type.
+Added by "active_storage" rails gem, and set by default to ActiveStorage has_many associations (has_many_attached). It renders an input with type file, with multiple attribute, to upload more than one file. When the association has value it shows as the column in the list (if it has more than 3 files then it shows the number of files, otherwise it shows the files), and a link to remove the files, which will show an input file so user can upload other files. It accepts the option @:thumb@ with the variant name or ActiveStorage settings to be used when displaying the content, or false to display the filename.
 
 h3. :active_storage_has_one
 
@@ -327,9 +327,9 @@ conf.columns[:avatar].form_ui = :active_storage_has_one, {thumb: false} # displa
 
 The default variant can be set with @ActiveScaffold::Bridges::ActiveStorage.thumbnail_variant@ in an initializer, which defaults to @{resize_to_limit: [nil, 30]}@. If no thumb option is provided, default value is used from @thumbnail_variant@.
 
-h3. :active_storage_has_many
+h3. :ancestry
 
-Added by "active_storage" rails gem, and set by default to ActiveStorage has_many associations (has_many_attached). It renders an input with type file, with multiple attribute, to upload more than one file. When the association has value it shows as the column in the list (if it has more than 3 files then it shows the number of files, otherwise it shows the files), and a link to remove the files, which will show an input file so user can upload other files. It accepts the option @:thumb@ with the variant name or ActiveStorage settings to be used when displaying the content, or false to display the filename.
+Added by the gem "ancestry":https://github.com/stefankroes/ancestry. Set by default in parent_id column of a model using ancestry. It renders a select tag, supporting @:label_method@ option as @:select@ type.
 
 h3. :calendar_date_select
 
