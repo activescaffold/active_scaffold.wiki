@@ -41,7 +41,7 @@ Selecting the options like `date#function` will group by date column, using a SQ
 * year_month, will use `extract(YEAR_MONTH FROM <column>)` SQL function, to return year and month in the format YYYYMM.
 * yeqr_quarter, will use `YEAR(<column>) * 10 + QUARTER(<column>)` to return year and quarter in the format YYYYQ.
 
-Any other value requires to override `calculation_for_group_by` to return the sql code to use. The method gets 2 arguments, the column name and the group function, which may be nil, e.g.:
+Any other value requires to override `calculation_for_group_by` to return the sql code to use. The method gets 2 arguments, the column name and the group function, e.g.:
 
 ```rb
 def calculation_for_group_by(column_name, group_function)
