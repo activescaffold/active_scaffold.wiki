@@ -19,7 +19,7 @@ It will add a column, named active_scaffold_group, to field search form, with th
 </select>
 ```
 
-These keys were added to locale file for the labels of `date#function` options:
+These keys were added to locale file for the labels of `date#function` options, but string can be used instead of symbol, to skip translation:
 
 ```yml
 en:
