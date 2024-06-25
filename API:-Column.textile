@@ -237,7 +237,7 @@ In the @subquery@ key, scopes or where can be used, e.g. @User.where(disabled: f
 
 h2. search_ui <small><em>v1.1</em></small>
 
-There are different [[search_ui types]] which may be used for a column. Form_ui is used if search_ui is not specified and it exists such search_ui. Each type support different options, which may be set in column.options, or can be provided next to the search_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the search_ui from other column's options not related to the search_ui, which may pollute the html tag.
+There are different [[search_ui types]] which may be used for a column. Form_ui is used if search_ui is not specified and it exists such search_ui, otherwise the form_ui helper will be used, but using `search[field]` instead of `record[field]` in the name attribute. Each type support different options, which may be set in column.options, or can be provided next to the search_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the search_ui from other column's options not related to the search_ui, which may pollute the html tag.
 
 If no search_ui is defined, and form_ui is defined with options, search_ui_options will return the form_ui_options too, but if search_ui is defined without options, search_ui_options will never return form_ui_options.
 
@@ -281,7 +281,7 @@ Also, you can set to @:row@ and it will send only the row of the associated reco
 
 h2. set_link
 
-Sets the action link for this column. Currently used only in List. See [[API: Action Link]] for options. This link will automatically get the id of the current row, but if you want to put any other dynamic values in the link you're better off just using a [[Field Overrides]] .
+Sets the action link for this column. Currently used only in List. See [[API: Action Link]] for options. This link will automatically get the id of the current row, but if you want to put any other dynamic values in the link you're better off just using a [[Field Overrides|Column-Overrides-(List)]] .
 
 h2. show_blank_record <small><em>global local v2.2</em></small>
 
@@ -296,15 +296,7 @@ config.columns[:role].show_blank_record = true
 
 h2. show_ui
 
-If a column has a special presentation you may pick an option here. List_ui is used if show_ui is not specified and it exists such show_ui. You may pick:
-
-@:horizontal@ (only for associations, to display show columns of the associated records, instead of list values with to_label, columns are displayed horizontally, as a table)
-
-@:text@ (used automatically in text type columns, display the whole value without truncating, using simple_format method from rails, options[:html_options] are passed as html_options argument, and options are passed as options argument too)
-
-@:vertical@ (only for associations, to display show columns of the associated records, instead of list values with to_label, columns are displayed vertically)
-
-Since v3.7, the options for the show_ui can be provided next to the show_ui type, in one assignment, and these options will be used instead of column's options, isolating the options for the show_ui from other column's options not related to the show_ui, which may pollute the html tag.
+There are different [[show_ui types]] which may be used for a column. List_ui is used if show_ui is not specified and it exists such show_ui, then will check if a show UI exists for the column's type, otherwise will use the same method used in list. Each show UI support different options, which may be set in column.options, or can be provided next to the show_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the show_ui from other column's options not related to the search_ui, which may pollute the html tag.
 
 ```rb
 config.columns[:description].show_ui = :text, {html_options: {class: 'description'}, wrapper_tag: :div}
