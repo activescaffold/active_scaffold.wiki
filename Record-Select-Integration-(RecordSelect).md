@@ -37,6 +37,47 @@ Step 4. Add record_select_routes to routes.rb for the resource
   end
 ```
 
+
+Adding parameters to record select being used as a subform for another model is also possible.
+
+To add static params to a record select columns, add the following the the relevant controller:
+
+```ruby
+class ParentsController < ApplicationController
+
+  conf.columns[:user].form_ui = :record_select, params: {admin_param: true}
+
+```
+
+If the param needs to be handled dynamically, the following column override can be added to the helper:
+
+```ruby
+module ParentsHelper
+  def parent_user_form_column(record, options)
+    column = active_scaffold_config.columns[:user]
+    is_admin = current_user.admin? #example dynamic condition
+    ui_options = {params: {admin_param: is_admin}}
+    active_scaffold_input_record_select(column, options, ui_options: ui_options)
+  end
+end
+```
+
+Afterwards, the query can be changed in the controller:
+```ruby
+class UsersController < ApplicationController
+
+
+  def record_select_model
+   if params[:admin_param] == true 
+      query = super.where(condition: true)
+    else
+      query = super
+    end
+    query
+  end
+```
+
+
 ## record_select configuration options
 The options you can pass are:
 
