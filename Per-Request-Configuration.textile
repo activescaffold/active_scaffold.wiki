@@ -16,7 +16,7 @@ end
 
 Probably the most obvious change is to add or remove columns from the table or to change the column’s (or table’s) labels (giving for example Scott’s Tags or Richard’s Tags instead of just Tags). In order to add or remove columns the way to go is to define all the required columns in the initial configuration and then exclude those that are unwanted in the before_filter. Labels can be updated by a simple assignment.
 
-Don’t forget to change the configuration back to the way it was! In the production environment the configuration is cached, and changing it for one special user will change it for all users … unless you change it back.
+Don’t forget to change the configuration back to the way it was if not using threadsafe! In the production environment the configuration is cached in class variables, and changing it for one special user will change it for all users … unless you change it back.
 
 ```rb
 def update_table_config
@@ -29,5 +29,66 @@ def update_table_config
     active_scaffold_config.label = 'Users'
     active_scaffold_config.columns[:tags].label = 'Tags'
   end
+end
+```
+
+Changes to columns are better handled with helpers. For example for the label, there are different helpers, so it supports different labels in list, show, form and subform:
+
+In the list, with @column_heading_label@:
+
+```ruby
+def column_heading_label(column)
+  if column == :tags && current_user
+    "#{current_user.name}'s Tags"
+  else
+    super
+  end
+end
+```
+
+In the form, with @form_column_label@:
+
+```ruby
+def form_column_label(column, record, scope)
+  if column == :tags && current_user
+    record.tags.present? ? "#{current_user.name}'s Tags" : "Add tags for #{current_user.name}"
+  else
+    super
+  end
+end
+```
+
+In the subform, with horizontal layout (table), no record available, with @subform_label@:
+
+```ruby
+def subform_label(column, hidden)
+  if column == :tags && current_user
+    "#{current_user.name}'s Tags"
+  else
+    super
+  end
+end
+```
+
+In the show, with @show_label@:
+
+```ruby
+def show_label(column)
+  if column == :tags && current_user
+    "#{current_user.name}'s Tags"
+  else
+    super
+  end
+end
+```
+
+To change column's options for the form_ui, a [[form override|Form Overrides]] can be used to call the form_ui helper method (@active_scaffold_input_<form_ui>@), with different options based on conditions, passed as named argument @ui_options@. For example, to use different options on create or update form, use @@record.new_record?@ for create when is @true@, and update when is @false@, or condition based on the value of some column:
+
+```ruby
+def parent_user_form_column(record, options)
+  column = active_scaffold_config.columns[:user]
+  is_admin = current_user.admin? #example dynamic condition
+  ui_options = {params: {admin_param: is_admin}}
+  active_scaffold_input_record_select(column, options, ui_options: ui_options)
 end
 ```
