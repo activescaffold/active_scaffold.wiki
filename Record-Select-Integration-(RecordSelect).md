@@ -40,7 +40,7 @@ Step 4. Add record_select_routes to routes.rb for the resource
 
 Adding parameters to record select being used as a subform for another model is also possible.
 
-To add static params to a record select columns, add the following the the relevant controller:
+To add static params to a record select columns, add the following to the relevant controller:
 
 ```ruby
 class ParentsController < ApplicationController
@@ -49,7 +49,17 @@ class ParentsController < ApplicationController
 
 ```
 
-If the param needs to be handled dynamically, the following column override can be added to the helper:
+And add the param to `permit_rs_browse_params` in the helper, so the param is passed to the search requests issued while typing:
+
+```ruby
+module ParentsHelper
+  def permit_rs_browse_params
+    (super || []).concat [:endDate]
+  end
+end
+```
+
+If the param needs to be handled dynamically, the following column override can be added to the helper, which replaces usage of form_ui, and calls the helper method for `:record_select` form_ui:
 
 ```ruby
 module ParentsHelper
@@ -66,7 +76,7 @@ Afterwards, the query can be changed in the controller:
 ```ruby
 class UsersController < ApplicationController
 
-
+  protected
   def record_select_model
    if params[:admin_param] == true 
       query = super.where(condition: true)
