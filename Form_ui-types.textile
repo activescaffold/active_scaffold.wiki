@@ -474,7 +474,7 @@ conf.columns[:task_name].form_ui = :record_select, {controller: 'tasks'}
 
 !https://github.com/activescaffold/active_scaffold/assets/20515/eb3a9942-22e9-4637-9cf0-75e5184cf62f!
 
-There are more explanation about [[integrating RecordSelect|Record-Select-Integration-(RecordSelect)]] in the wiki and the [docs for RecordSelect](https://github.com/scambra/recordselect/wiki) 
+There are more explanation about [[integrating RecordSelect|Record-Select-Integration-(RecordSelect)]] in the wiki and the "docs for RecordSelect":https://github.com/scambra/recordselect/wiki
 
 h3. :text_editor
 
