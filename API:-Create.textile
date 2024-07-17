@@ -29,6 +29,10 @@ A flag for whether the update form should be shown after create a record or not.
 
 p(warning corner). Since v2.3 is replaced with action_after_create
 
+h2. floating_footer <small><em>global local</em></small>
+
+A flag to enable floating footer, so buttons of form footer are floating when the form is too big to fit in the window, and they are always accessible without scrolling down.
+
 h2. formats 
 
 Active scaffold supports html, js, json, yaml, and xml formats by default.  If you need to add another mime type for the create action you can do it here.  The format is then added to the default formats.
