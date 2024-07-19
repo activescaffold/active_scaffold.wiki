@@ -144,6 +144,14 @@ config.columns[:created_at].label = "How Old"
 
 If you don't set the label, it will use the key activerecord.attributes.model_name.column_name to search a label translation.
 
+Label can be set to a proc or lambda to support defining dynamic label in the controller for the form only, although label can be overrided with helpers, different helpers for different situations, see [[Per Request Configuration]] for the different available helpers and examples.
+
+```ruby
+config.columns[:password].label = Proc.new { |record, column, scope| record.requires_api_key? ? 'API Key' : 'Password' }
+```
+
+When using a proc, the label will use the default value instead of proc when the record is not available, e.g. for horizontal subforms and list header.
+
 h2. list_ui <small><em>v1.1</em></small>
 
 There are different [[list_ui types]] which may be used for a column. Form_ui is used if list_ui is not specified and it exists such list_ui. Each type support different options, which may be set in column.options, or can be provided next to the list_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the list_ui from other column's options not related to the list_ui, which may pollute the html tag.
