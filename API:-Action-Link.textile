@@ -67,6 +67,12 @@ h2. label
 
 The visible text for the link.
 
+Label can be set to a proc or lambda to support defining dynamic label.
+
+```ruby
+config.nested.add_link(:accounts, label: Proc.new { |record| "Accounts (%s)" % record.accounts.count })
+```
+
 h2. method
 
 Specifies a method for RESTful links. Default is @:get@.
