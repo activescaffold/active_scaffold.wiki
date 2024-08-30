@@ -40,7 +40,9 @@ end
 
 h2. Controller Method: Restricting an Action
 
-You may restrict an entire action (in the ActiveScaffold plugin sense) by defining a method on your controller in the format @#{action_name}_authorized?@. All of the actions are set up with before_filters that check these controller methods. The default behavior of each controller method is to query the scaffold's ActiveRecord model (see Model Methods below). The model is usually the best place to put a security method, but only methods defined in the controller have access to both session data and the params-hash.
+You may restrict an entire action (in the ActiveScaffold plugin sense) by defining a method on your controller in the format @#{action_name}_authorized?@. All of the actions are set up with before_action filters that check these controller methods, before loading any record, so forbidding the action in these methods is supposed to be based on the current user's permission, independently of the record. To forbid an action for a specific record, security methods in the model must be used, see next section.
+
+The default behaviour of each controller method is to query the scaffold's ActiveRecord model (see Model Methods below). The model is usually the best place to put a security method, but only methods defined in the controller have access to both session data and the params-hash.
 
 Example:
 
@@ -90,7 +92,7 @@ Most methods are defined on the instance level (e.g. @def authorized_for_update?
    * if class method allows, the action link is displayed for all records, but disabled for records which disallow it.
 
 @authorized_for_read?@, @authorized_for_update?@ and @authorized_for_delete?@ are called as class and instance methods for security checks in the controller:
-   * if class method of the model disallows, a before_filter avoids executing the action without a database query.
+   * if class method of the model disallows, a before_action filter avoids executing the action without a database query.
    * after loading the record, its model's instance method is called.
 
 @self.authorized_for_create?@ is used for both the create action and action links with create crud type, so it must be used to disallow creating a record, because it will disallow access to new and create actions.
