@@ -1,6 +1,6 @@
 If you want to deploy ActiveScaffold in production and expose it to possibly untrusted users, you can take advantage of its security layer to protect your data. The security layer works by paying attention to methods that you can define on your models and controllers. With these methods you may restrict access by taking into account any of the following, as appropriate: the ActiveRecord model, the database record, the current/intended action, and the current user. You may also restrict access at various levels of granularity, forbidding access to an entire action, an entire record, or just a column on the record.
 
-p(notification corner). Disclaimer: The security layer in ActiveScaffold is _new_. Please, please, please test your security setup! If your data is critical and you want complete peace of mind, you must test it yourself. Make sure you have been as specific as possible, and that you have tested to make sure your security methods are being used.
+p(notification corner). Disclaimer: It's recommended to test your security setup! If your data is critical and you want complete peace of mind, you must test it yourself. Make sure you have been as specific as possible, and that you have tested to make sure your security methods are being used.
 
 p(notification corner). Note about CanCan: If you install the [[CanCan|https://github.com/ryanb/cancan]] authorization package, ActiveScaffold will use the CanCan bridge and <em>not</em> the native ActiveScaffold security authorization methods described below. See [[CanCan]] in this wiki.
 
@@ -8,7 +8,7 @@ h2. Settings
 
 h3. security.current_user_method <small><em>global</em></small>
 
-Names a method on the controller that should return the current_user object, when available. The default is @:current_user@, which fits nicely with acts_as_authenticated, etc.
+Names a method on the controller that should return the current_user object, when available. The default is @:current_user@, which fits nicely with devise, acts_as_authenticated, etc.
 
 ```rb
 class ApplicationController < ActionController::Base
@@ -38,6 +38,33 @@ class ApplicationController < ActionController::Base
 end
 ```
 
+h2. How security is enforced
+
+ActiveScaffold checks the permissions in 2 situations:
+
+* When rendering the action links.
+* When actions are requested.
+
+h3. Permission checks rendering action links
+
+When an action link is rendered, ActiveScaffold will check permissions in different ways, with controller or model method, depending on security_method setting, or existence of a controller method with a standard name.
+
+If the action link has a value in the attribute security_method, it will be the name of a controller method. This method will be used to check permission. If the action link has no security method, but the controller has a method named "<action>_authorized?", it will be used in the same way. The record is passed to the security method for member action links, so the method must accept one argument. If the action link is authorized it will be rendered as a link, otherwise will be rendered as a disabled link if it's a member action, or not rendered if it's a collection action.
+
+If the action link has no security method, and the controller has no method named "<action>_authorized?", then AS will check permission in the model for member action links, calling record.authorized_for?(crud_type: link.crud_type, action: link.action), crud_type is :read by default if not defined in the action link.
+
+The ActiveScaffold actions have a security_method by default, and the action defines the security method in the controller, these methods check authorized_for? with crud_type, in the model for create action, and in the record instance for other actions when called to render the link.
+
+h3. Permission checks on action request
+
+ActiveScaffold actions add a before_action method which calls the security method of the action link, for the ActiveScaffold own actions. Custom actions will need to setup this before action if wanted. The before_action will call the security method with no argument, as record is not loaded yet although it's a member action, so the security methods for ActiveScaffold member actions must have one argument optional, as it's called with record when rendering the link, and without record from the before_action method.
+
+The security methods of the ActiveScaffold actions checks authorized_for? with crud_type, in the model when called from before_action method, so class method in the model can be used to allow or reject an action based on current user, but not based on the current record.
+
+Then the ActiveScaffold member actions load the record with @find_if_allowed@, with a crud_type, so they will call @authorized_for?@ in the record instance to check permissions again, this time allowing or rejection may depend on the record data.
+
+When adding a custom action, before_action methods should be added if needed, and record should be loaded with @find_if_allowed@ to ensure permissions are checked, or using @process_action_link_action@ which uses @find_if_allowed@ internally (this method is explained in [[Adding-custom-actions]]). When calling @find_if_allowed@, the second argument may be a symbol used as @:crud_type@ for @authorized_for?@, or a Hash of options for @authorized_for?@ method.
+
 h2. Controller Method: Restricting an Action
 
 You may restrict an entire action (in the ActiveScaffold plugin sense) by defining a method on your controller in the format @#{action_name}_authorized?@. All of the actions are set up with before_action filters that check these controller methods, before loading any record, so forbidding the action in these methods is supposed to be based on the current user's permission, independently of the record. To forbid an action for a specific record, security methods in the model must be used, see next section.
@@ -66,7 +93,7 @@ class PostController
 end
 ```
 
-Since version 3, update_authorized? and delete_authorized? has an optional argument, record. Be sure you override them as an optional argument (@record = nil@). If you want to use that argument, remember that record can be nil, because methods will be called with no record too.
+Since version 3, update_authorized? and delete_authorized? has an optional argument, record. Be sure you override them as an optional argument (@record = nil@). If you want to use that argument, remember that record can be nil, because methods will be called with no record too, e.g. use @(record || self).authorized_for?(...)@.
 
 h2. Model Methods: Restricting Anything Else
 
