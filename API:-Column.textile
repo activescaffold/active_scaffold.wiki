@@ -68,6 +68,8 @@ h2. default_value
 
 The default value for a DB column, not virtual or association, can be changed in the ActiveScaffold config, overriding the default value defined in the DB. If no value is set, it will return the default value defined in the DB. This default value is used on the create form, new rows added to subforms, but not used for field search, as it doesn't make sense.
 
+Also, when saving a form with empty value for the column, the DB default will be used, ignoring the default setting in the column. When @default_value@ is not used, and DB has a default, ActiveScaffold won't allow to save empty string, it will set the default value. For example, a model with a column @action@ and default value @New@, if the form submits an empty value for it, such as @{"record" => {"action" => ""}}@, ActiveScaffold will save @New@. If you want to default to @New@ in the create form, or new rows in a subform, but allow user to save empty (or null), just don't set default in the DB, and set @conf.columns[:action].default_value = 'New'@ in the ActiveScaffold config.
+
 h2. default_value?
 
 Returns true if the default value has been set in the ActiveScaffold config. If the column has a default value set in the DB, and no default value is set in the ActiveScaffold config, then it will return false although the column has default value.
