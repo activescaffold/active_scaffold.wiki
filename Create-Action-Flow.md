@@ -1,6 +1,8 @@
 # Action 'new'
 These methods are called in the following order:
 
+![New action flow](https://github.com/activescaffold/active_scaffold/blob/master/diagrams/new.drawio.svg)
+
 1. `create_authorized_filter` called as before_action
    1. `create_authorized?` (or the method defined in conf.create.link.security_method if it's changed) is called to check the permission. If this method returns false, `create_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
 2. `new`
@@ -41,6 +43,9 @@ The `_base_form` partial can be overrided to render :super setting some variable
 
 # Action 'create'
 When form is submitted, these methods are called in the following order:
+
+
+![Create action flow](https://github.com/activescaffold/active_scaffold/blob/master/diagrams/create.drawio.svg)
 
 1. `create_authorized_filter` called as before_action
    1. `create_authorized?` (or the method defined in conf.create.link.security_method if it's changed) is called to check the permission. If this method returns false, `create_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
