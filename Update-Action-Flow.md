@@ -1,6 +1,8 @@
 # Action 'edit'
 These methods are called in the following order:
 
+![Edit action flow](https://github.com/activescaffold/active_scaffold/blob/master/diagrams/edit.drawio.svg)
+
 1. `update_authorized_filter` called as before_action
    1. `update_authorized?` (or the method defined in conf.update.link.security_method if it's changed) is called to check the permission. If this method returns false, `update_authorized_filter` will raise ActiveScaffold::ActionNotAllowed.
 2. `edit`
@@ -11,6 +13,7 @@ These methods are called in the following order:
 
 Then it will render these views:
 * update.html.erb (only for HTML request)
+  * _update_actions.html.erb (only for HTML request, if config.update.nested_links)
   * _update_form.html.erb
     * _base_form.html.erb
       * _form_messages.html.erb
