@@ -26,7 +26,7 @@ It renders the same as `:boolean` in the search form, as a checkbox doesn't allo
 
 Date columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for date columns, set `search_ui` to `:date`.
 
-It renders a select box with comparator operators, returned by `active_scaffold_search_datetime_comparator_options` helper: `past`, `future`, `range`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+It renders a select box with comparator operators, returned by `active_scaffold_search_datetime_comparator_options` helper: `past`, `future`, `range`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null, the behaviour can be changed using `null_comparators: false` in UI options or column options, to never include these operators.
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/e74d46aa-ef05-49f9-b0f8-e08e5bea08b1)
 
@@ -69,7 +69,7 @@ end
 
 Datetime columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for datetime columns, set `search_ui` to `:datetime`. It's aliased as `:timestamp` so it's used by default by timestamp columns too.
 
-It renders a select box with comparator operators, returned by `active_scaffold_search_datetime_comparator_options` helper: `past`, `future`, `range`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+It renders a select box with comparator operators, returned by `active_scaffold_search_datetime_comparator_options` helper: `past`, `future`, `range`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null, the behaviour can be changed using `null_comparators: false` in UI options or column options, to never include these operators.
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/e74d46aa-ef05-49f9-b0f8-e08e5bea08b1)
 
@@ -111,7 +111,7 @@ end
 
 ### :decimal
 
-It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null, the behaviour can be changed using `null_comparators: false` in UI options or column options, to never include these operators.
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/a7521666-a035-43e9-9f62-d9c5ff596326)
 
@@ -127,7 +127,7 @@ It's the same as `:multi_select, {draggable_lists: true}`, see explanation at [[
 
 ### :integer
 
-It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null, the behaviour can be changed using `null_comparators: false` in UI options or column options, to never include these operators.
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/a7521666-a035-43e9-9f62-d9c5ff596326)
 
@@ -165,6 +165,12 @@ conf.columns[:birthday].search_ui = :null
 ### :select
 
 It renders a select tag, to pick a value to look for records with that value. Plural associations won't use checkboxes as form_ui does. It will look for available options in the same way as form_ui does. Search_sql must be set as `#{table_name}.#{primary_key}` for associations, which is the default value.
+
+If the column, or foreign key for `belongs_to` associations, can be null, then a select box with comparator operators `=`, `Null` and `Not Null` will be displayed before the select tag with values:
+
+![image](https://github.com/user-attachments/assets/36bd9d7d-74bf-4c47-82a4-2743f1de5d64)
+
+Using `null_comparators: false` in UI options or column options, will skip the select box with comparator operators.
 
 Valid options:
 * For all columns:
@@ -221,7 +227,7 @@ It's the same as `:select, {html_options: {multiple: true}}`, rendering as selec
 
 String columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for string columns, set `search_ui` to `:string`.
 
-It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `contains`, `begins with`, `ends with`, `doesn't contain`, `doesn't begin with`, `doesn't end with`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null.
+It renders a select box with comparator operators, returned by `active_scaffold_search_range_comparator_options` helper: `contains`, `begins with`, `ends with`, `doesn't contain`, `doesn't begin with`, `doesn't end with`, `=`, `>=`, `<=`, `>`, `<`, `!=`, `between`. It will include `Null` and `Not Null` if the column can be null, the behaviour can be changed using `null_comparators: false` in UI options or column options, to never include these operators.
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/43fd8d86-5dd3-4161-bc8b-6611dbd80604)
 
