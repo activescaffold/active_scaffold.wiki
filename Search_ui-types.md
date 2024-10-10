@@ -164,7 +164,7 @@ conf.columns[:birthday].search_ui = :null
 
 ### :select
 
-It renders a select tag, to pick a value to look for records with that value. Plural associations won't use checkboxes as form_ui does. It will look for available options in the same way as form_ui does. Search_sql must be set as @#{table_name}.#{primary_key}@ for associations, which is the default value.
+It renders a select tag, to pick a value to look for records with that value. Plural associations won't use checkboxes as form_ui does. It will look for available options in the same way as form_ui does. Search_sql must be set as `#{table_name}.#{primary_key}` for associations, which is the default value.
 
 Valid options:
 * For all columns:
