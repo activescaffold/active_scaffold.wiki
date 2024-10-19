@@ -193,11 +193,13 @@ h2. options
 
 Html options for text input fields, and options for some form interfaces (see Column#form_ui and Column#list_ui methods).
 
-options[:format] can be set for:
-* date and time columns, and it will be used as the format argument of I18n.localize to format them.
-* number columns, it can be i18n_number (set by default), currency, percentage or size. i18n_number will use number_with_delimiter, other options will use number_to_currency, number_to_percentage or number_to_human_size. Options for these helpers can be set in options[:i18n_options].
+@options[:format]@ can be set for:
+* date and time columns, and it will be used as the format argument of @I18n.localize@ to format them.
+* number columns, it can be @:i18n_number@ (set by default), @:currency@, @:percentage@ or @:size@. @:i18n_number@ will use @number_with_delimiter@, other options will use @number_to_currency@, @number_to_percentage@ or @number_to_human_size@. Options for these helpers can be set in @options[:i18n_options]@.
 
-options[:collapsible] can be set to true to allow collapsing the column in Create/Update form, column is never collapsed initially.
+@options[:collapsible]@ can be set to true to allow collapsing the column in Create/Update form, column is never collapsed initially.
+
+@options[:tabbed_by]@ can be set in columns, used when the column is in any subgroup of form action (create or update), and the subgroup is using @tabbed_by@, so it's only useful for collection associations.
 
 h2. placeholder <small><em>v3.3</em></small>
 
