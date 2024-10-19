@@ -2,6 +2,7 @@
 * [[Select Polymorphic Association]]: how to select records for a polymorphic association
 * [[Chaining Form Fields]]: updating a form field when another field changes
 * [[Enum Columns]]: DRY way to store a value in DB and show a text in list and drop down fields.
+* [[Subgroup Columns]]: Add subgroups of columns in forms and show view.
 * [[Localization Reference]]: how to localize or change ActiveScaffold's headers and links.
 * [[Action Links Order]]: changing order of action links in list
 * [[Action Links Groups]]: grouping action links
