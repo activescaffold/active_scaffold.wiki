@@ -58,6 +58,10 @@ module VtpsHelper
 end
 ```
 
-Other helpers which can be overrided, with the same name or prefixed with model name, are:
-* active_scaffold_current_tabs, if the default code to find used tabs doesn't work.
-* active_scaffold_input_for_tabbed, if the default UI to add new tab doesn't work.
+There are other helpers which can be overrided, although the default code may work for most of cases. They can be overrided with the same name or prefixed with model name:
+* active_scaffold_current_tabs, if the default code to find used tabs doesn't work.  
+`def active_scaffold_current_tabs(column, record, tab_options)`  
+The `column` argument is the subgroup column with the tabs, `record` is the current record in the form, and `tab_options` are the available tab_options as returned by `active_scaffold_tab_options`. It must return an array, each element of the array must be a 2-items array, with the value of the `tabbed_by` column (the associated record if it's an association, the same as the last item on the arrays returned by `active_scaffold_tab_options`) and the value or id which will be used to generate html id attributes.
+* active_scaffold_input_for_tabbed, if the default UI to add new tab doesn't work.  
+`def active_scaffold_input_for_tabbed(column, record, subsection_id, tab_options, used_tabs)`  
+The `column` argument is the subgroup column with the tabs, `record` is the current record in the form, `subsection_id` is the id attribute of the current subsection (which can be used to generate an id attribute for this tag), `tab_options` are the available tab_options as returned by `active_scaffold_tab_options`, and `used_tabs` are values corresponding for the used tabs (the first item of each array returned by `active_scaffold_current_tabs`.
