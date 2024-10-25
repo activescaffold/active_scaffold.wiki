@@ -2,6 +2,10 @@ h2. action_group <small><em>global local</em></small>
 
 Set this property so link is included in a group of links.
 
+h2. add_locking_column <small><em>global local</em></small>
+
+It's enabled by default. When enabled, if the model uses optimistic locking (checked with `locking_enabled?`), then a hidden field for the locking column will be added automatically, no need to add it to `update.columns`.
+
 h2. columns <small><em>local</em></small>
 
 The set of columns used for the Update action. The columns themselves are not editable here - only their presence in the Update form. Note that the form automatically excludes @:created_on@, @:created_at@, @:updated_on@, and @:updated_at@.
