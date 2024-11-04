@@ -221,7 +221,7 @@ Valid options:
 
 ### :select_multiple
 
-It's the same as `:select, {html_options: {multiple: true}}`, rendering as select with multiple attribute. It can be used with any column, even with singular associations, to allow searching for multiple values, finding records which have any of the selected values. It's the same as using `:select, {html_options: {multiple: true}}`.
+It's the same as `:select, {html_options: {multiple: true}}`, rendering as select with multiple attribute. It can be used with any column, even with singular associations, to allow searching for multiple values, finding records which have any of the selected values.
 
 ### :string
 
