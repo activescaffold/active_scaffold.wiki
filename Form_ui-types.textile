@@ -331,10 +331,6 @@ h3. :ancestry
 
 Added by the gem "ancestry":https://github.com/stefankroes/ancestry. Set by default in parent_id column of a model using ancestry. It renders a select tag, supporting @:label_method@ option as @:select@ type.
 
-h3. :calendar_date_select
-
-This requires the "calendar date select":http://code.google.com/p/calendardateselect/ plugin. Plugin specifics can be passed via the Column#options hash. When the plugin is installed is used for date and datetime columns by default.
-
 h3. :carrierwave
 
 Added by "carrierwave":https://github.com/carrierwaveuploader/carrierwave gem, and set by default to uploader fields. It renders an input with type file, and when the association has value, it show the file as the column in the list, and a link to remove the file, which will show an input file so user can upload another file. If the mounter has a version it can be used to display an image instead of the filename, it defaults to use :thumbnail version, but can be changed with @ActiveScaffold::Bridges::Carrierwave::CarrierwaveBridgeHelpers.thumbnail_style@ in an initializer.
