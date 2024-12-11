@@ -39,13 +39,13 @@ h2. Your First ActiveScaffold
 Use @active_scaffold@ or @active_scaffold_controller@ generators instead of resource or controller generators in rails 3. They will create controllers with active_scaffold enabled, as well as active_scaffold routes:
 
 ```sh
-rails g active_scaffold Model attr1:type attr2:type
+rails g active_scaffold:resource Model attr1:type attr2:type
 rake db:migrate
 ```
 
-*Note*: On rails 4+ you should use
+*Note*: On rails < 4 you should use
 ```sh
-rails g active_scaffold:resource Model attr1:type attr2:type
+rails g active_scaffold Model attr1:type attr2:type
 rake db:migrate
 ```
 
