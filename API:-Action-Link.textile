@@ -101,7 +101,7 @@ For inline links, determines where the result goes. When set to false, then Acti
 
 Values:
 * for @:type => :collection@: :top, false.
-* for @:type => :member@: :replace, :after, :before, and false.
+* for @:type => :member@: :replace, :after, :before, :table, and false.
 
 h2. refresh_on_close
 
