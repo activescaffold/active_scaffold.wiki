@@ -100,8 +100,10 @@ h2. position
 For inline links, determines where the result goes. When set to false, then ActiveScaffold will not try to automatically place the result (good for RJS responses, or e.g. in cases, where the action involved is not expected to return a view).
 
 Values:
-* for @:type => :collection@: :top, false.
-* for @:type => :member@: :replace, :after, :before, :table, and false.
+* for @:type => :collection@: :top, :popup, false.
+* for @:type => :member@: :replace, :after, :before, :table, :popup, and false.
+
+When using :popup, it will open a popup in the same page, with Dialog widget from jQuery UI, so jQuery UI is needed to use :popup position. Also, it's possible to use a different library, replacing ActiveScaffold.open_popup and ActiveScaffold.close_popup functions.
 
 h2. refresh_on_close
 
