@@ -5,9 +5,9 @@ Add the gem to your Gemfile:
 gem 'active_scaffold'
 ```
 
-And install with `bundle install`.
+And install with @bundle install@.
 
-Then run `active_scaffold:install` generator to add active_scaffold to your assets pipeline, and the concerns to the routes.rb file:
+Then run @rails g active_scaffold:install@ generator to add active_scaffold to your assets pipeline, and the concerns to the routes.rb file:
 
 Use @rails g active_scaffold:resource Model ...@ to generate model, migration, controller and routes, as rails g resource, or @rails g active_scaffold:controller Controller@ to generate the controller and routes only.
 
@@ -18,7 +18,7 @@ Add the gem to your Gemfile:
 gem 'active_scaffold'
 ```
 
-And install with `bundle install`.
+And install with @bundle install@.
 
 Then you need to add active_scaffold to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files:
 
