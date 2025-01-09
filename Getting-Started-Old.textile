@@ -9,7 +9,7 @@ And install with `bundle install`.
 
 Then run `active_scaffold:install` generator to add active_scaffold to your assets pipeline, and the concerns to the routes.rb file:
 
-Use `rails g active_scaffold:resource Model ...` to generate model, migration, controller and routes, as rails g resource, or `rails g active_scaffold:controller Controller` to generate the controller and routes only.
+Use @rails g active_scaffold:resource Model ...@ to generate model, migration, controller and routes, as rails g resource, or @rails g active_scaffold:controller Controller@ to generate the controller and routes only.
 
 h2. Rails 3.1 and 3.2 (AS 3.2.x - 3.4.x)
 
@@ -32,7 +32,7 @@ In @Rails.root/app/assets/javascripts/application.js@
 //= require active_scaffold
 ```
 
-Use `rails g active_scaffold Model ...` to generate model, migration, controller and routes, as rails g resource, or `rails g active_scaffold_controller Controller` to generate the controller and routes only.
+Use @rails g active_scaffold Model ...@ to generate model, migration, controller and routes, as rails g resource, or @rails g active_scaffold_controller Controller@ to generate the controller and routes only.
 
 h2. Rails 3.0 and 2.3
 
