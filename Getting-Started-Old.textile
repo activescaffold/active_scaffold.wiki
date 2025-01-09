@@ -1,4 +1,40 @@
-h2. Old versions
+h2. Rails >= 4.0 (AS 3.5.x - 3.7.x)
+
+Add the gem to your Gemfile:
+```ruby
+gem 'active_scaffold'
+```
+
+And install with `bundle install`.
+
+Then run `active_scaffold:install` generator to add active_scaffold to your assets pipeline, and the concerns to the routes.rb file:
+
+Use `rails g active_scaffold:resource Model ...` to generate model, migration, controller and routes, as rails g resource, or `rails g active_scaffold:controller Controller` to generate the controller and routes only.
+
+h2. Rails 3.1 and 3.2 (AS 3.2.x - 3.4.x)
+
+Add the gem to your Gemfile:
+```ruby
+gem 'active_scaffold'
+```
+
+And install with `bundle install`.
+
+Then you need to add active_scaffold to your assets pipeline, by adding it as a comment at the bottom of the following two 'manifests' files:
+
+In @Rails.root/app/assets/stylesheets/application.css (or application.scss)@
+```css
+*= require active_scaffold
+```
+
+In @Rails.root/app/assets/javascripts/application.js@
+```js
+//= require active_scaffold
+```
+
+Use `rails g active_scaffold Model ...` to generate model, migration, controller and routes, as rails g resource, or `rails g active_scaffold_controller Controller` to generate the controller and routes only.
+
+h2. Rails 3.0 and 2.3
 
 For rails 3.0 use the gems version 3.0.23 and for rails 2.3.x rails use the second command (or third one if you need backwards compatibility)
 ```sh
@@ -29,12 +65,12 @@ Add this inside the controller you want to run the scaffold:
 active_scaffold :<your_model_name>
 ```
 
-Add :active_scaffold => true to your routes.rb file:
+In rails 2.3, add :active_scaffold => true to your routes.rb file:
 ```rb
 map.resources :<your_model_name>, :active_scaffold => true
 ```
 
-In rails 3.0 you use as_routes in your routes.rb file instead:
+In rails 3.0, you use as_routes in your routes.rb file instead:
 ```rb
 resources :users do
   as_routes
