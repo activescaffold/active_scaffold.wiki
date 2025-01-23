@@ -476,6 +476,13 @@ h3. :text_editor
 
 It can be used as :tinymce too. This requires the tinymce-rails gem for rails >= 3.1 or tiny_mce for rails < 3.1
 
+* TinyMCE supports multiple configuration sets in the config file. The configuration set to use can be set with @:tinymce_config@ option, using @:default@ if none is set.
+```rb
+active_scaffold :product do |conf|
+  conf.columns[:description_html].form_ui = :text_editor, {tinymce_config: :alternate}
+end
+```
+
 * The default TinyMCE configuration can be modified via the @:tinymce@ option hash. Any "configuration options":http://www.tinymce.com/wiki.php/Configuration that can be passed via the Javascript @tinyMCE.init({ ... })@ may be passed as options
 ```rb
 active_scaffold :product do |conf|
@@ -487,6 +494,8 @@ active_scaffold :product do |conf|
   }
 end
 ```
+
+* Both options @:tinymce_config@ and @:tinymce@ can be used, selecting the configuration set, and overriding some options.
 
 h3. :usa_state
 
