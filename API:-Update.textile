@@ -77,7 +77,7 @@ Enable this property to refresh list after successful update when form is sent w
 
 h2. show_unauthorized_columns <small><em>global local</em></small>
 
-ActiveScaffold doesn't display unauthorized columns in forms. Enabling this property they will be displayed.
+ActiveScaffold doesn't display unauthorized columns in forms. Enabling this property they will be displayed, showing the current value without a field.
 
 h1. Controller Methods
 
