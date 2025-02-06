@@ -44,8 +44,11 @@ These methods are called in the following order:
 Then it will render these views:
 * field_search.html.erb (only for HTML request)
   * _field_search.html.erb
+    * _field_search_columns.html.erb
 
 Some of the columns defined in `config.field_search.columns` may be rendered in a subgroup which is collapsible and hidden by default, adding them to `config.field_search.optional_columns` too. When the form is open with a search active, they will be in the default group instead of the optional subgroup. The method `visibles_and_hiddens` can be overrided in a helper module to change the columns which are hidden, e.g. depending on params used to load the list.
+
+If subgroups of columns are added, a subsection will be added, and rendered calling `render_subsection` helper method, which will add the subsection header and render the columns with `_field_search_columns` partial again.
 
 ### Search Conditions Generation
 
