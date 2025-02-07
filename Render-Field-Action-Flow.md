@@ -11,8 +11,9 @@ The request may include only the changed value, or the whole form if `send_form_
    1. `render_field_for_update_columns`.
       1. It sets different instance variables:
          * @column with the column which triggered the refreshing, the one which was changed
-         * @source_id with the HTML's id of the changed field
          * @columns with the columns to fresh (from @column.update_columns)
+      1. `process_render_field_params`, which sets other instance variables:
+         * @source_id with the HTML's id of the changed field
          * @scope with the param :scope, sent when the field triggering the request is in a subform
          * @form_action, which will be :subform if @scope was sent, the param :form_action if was sent, :update if :id param was sent, or :create
          * @main_columns, with the columns for the @form_action (active_scaffold_config.<@form_action>.columns)
