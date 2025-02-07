@@ -18,7 +18,8 @@ The request may include only the changed value, or the whole form if `send_form_
          * @form_action, which will be :subform if @scope was sent, the param :form_action if was sent, :update if :id param was sent, or :create
          * @main_columns, with the columns for the @form_action (active_scaffold_config.<@form_action>.columns)
       2. Depending on @column.send_form_on_update_column, it will call one of the following methods, and set the returned value in @record:
-         * If true, the form was sent, and calls `updated_record_with_form`. The method will load the record being updated in the form with `find_if_allowed` if id is present, checking :read permisison.
+         * If true, the form was sent, and calls `updated_record_with_form`.
+            1. It will load the record being updated in the form with `find_if_allowed` if id is present, checking :read permission.
             1. `new_model` to build a new object, to prevent saving to DB when assigning some association with the form values (e.g. has_and_belongs_to_many associations).
             2. `copy_attributes` to copy values from the saved record into the new object, if :id param was sent.
             3. It will set the values from constraints if controller is embedded, and set the parent association if it's nested.
