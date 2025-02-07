@@ -22,6 +22,8 @@ In both cases, these methods are called in the following order:
 
 In both cases, @record will have @parent_record added to the reverse association, if reverse association is defined.
 
+`build_associated` can be overrided, for example to change some attributes on the new record added to the subform, if attributes shouldn't be set when using 'add existing' button, although it can be done overriding `do_edit_associated` and checking if `@record` is a new record.
+
 Then it will render the following view and partials:
 
 * edit_associated.js.erb, with JS to add the new row to the subform.
