@@ -80,6 +80,14 @@ When a drop down (select) is used, the "false" option will use LIKE with no wild
 config.field_search.text_search = false
 ```
 
+h2. update_columns <small><em>global local v3.7.12+</em></small>
+
+A flag to enable refreshing columns when a column is changed with update_columns defined, as create and update forms do.
+
+```rb
+config.field_search.update_columns = true
+```
+
 h1. [[API: Column]] related methods
 
 h2. search_ui <small><em>local</em></small>
