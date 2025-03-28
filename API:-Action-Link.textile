@@ -18,14 +18,6 @@ Specifies that the (eventual) CRUD action initiated by this link will be one of 
 
 Values: :create, :read, :update, :destroy
 
-h2. dhtml_confirm
-
-Set to a class instance implementing the dhtml confirmation. It must be a subclass of DHTMLConfirm class, overriding onclick_handler method with javascript code which triggers the DHTML confirmation logic.
-
-```ruby
-config.delete.link.dhtml_confirm = ModalboxConfirm.new
-```
-
 h2. dynamic_parameters
 
 A block to return miscellaneous parameters for the URL. In member action links the block must accept one argument and it will get the record. It must return a hash which will be used as url parameters.
