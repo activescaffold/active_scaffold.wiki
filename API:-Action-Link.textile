@@ -8,6 +8,8 @@ h2. confirm
 
 The confirmation message for the link, if any.
 
+If the message is a symbol, it will be translated under @active_scaffold@ scope, with @as_@ method. The translation may use @%{label}@ variable for interpolation.
+
 h2. controller <small><em>v1.1</em></small>
 
 Lets you specify a different controller for the action link. In version 1.0 you had to sneak this in through the @:parameters@ option.
@@ -96,6 +98,18 @@ Values:
 * for @:type => :member@: :replace, :after, :before, :table, :popup, and false.
 
 When using :popup, it will open a popup in the same page, with Dialog widget from jQuery UI, so jQuery UI is needed to use :popup position. Also, it's possible to use a different library, replacing ActiveScaffold.open_popup and ActiveScaffold.close_popup functions.
+
+h2. prompt
+
+A prompt message for the link, so it will be used to prompt for input before submitting the action. It works only on inline links, and the value will be submitted as @value@ parameter. The action link may use GET, POST, PUT or PATCH method to send the request.
+
+If no value is entered, the request will be sent without @value@ parameter, unless @prompt_required@ is enabled in the action link, which will prevent sending the action if prompt is cancelled or accepted with no value.
+
+If the message is a symbol, it will be translated under @active_scaffold@ scope, with @as_@ method. The translation may use @%{label}@ variable for interpolation.
+
+h2. prompt_required
+
+Disabled by default, when it's enabled, it will prevent sending the request if prompt is cancelled or accepted with no value.
 
 h2. refresh_on_close
 
