@@ -127,7 +127,7 @@ conf.columns[:skill_sub_discipline].form_ui = :radio, {add_new: true}
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/2d1bf4c6-227b-4711-8c24-5b67047dddc8!
 
-@:layout@ and @:hide_subgroups@ are supported in the same way as in @:select@.
+@:add_new@ may be a hash with [[different options|options for add_new]], as in @:select@, supporting the options for `:subform` mode.
 
 h3. :range
 
@@ -193,21 +193,12 @@ In SkillSubDisciplinesController:
 conf.columns[:skill_discipline].options = {label_method: :short_code}
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/dad96cdb-686e-4d1f-b6e5-5af4df454e77!
-** :add_new to add a hidden subform to create a new record, and a link 'Create New' to hide the select and display the subform. The subform has a link 'Add Existing' to hide the subform and display the select again.
+** :add_new to support creating a new record. The value for @:add_new@ may be @true@ or a hash with [[different options|options for add_new]].
 ```rb
 conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true}
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/5444bd8b-9ed2-4643-b3f6-14f214658a15!
 !https://github.com/activescaffold/active_scaffold/assets/20515/56a1e7f2-a7a8-4fbc-a230-04fa3d02bc89!
-For polymorphic belongs_to, :add_new may be an array with model names which will get the 'Create New' link when is selected in the foreign_type column.
-** :layout, when using add_new, the layout for the subform can be set with this option, instead of using the layout set in subform.layout of the associated controller.
-```rb
-conf.columns[:skill_sub_discipline].form_ui = :select, {add_new: true, layout: :vertical}
-```
-!https://github.com/activescaffold/active_scaffold/assets/20515/014de5de-6862-4dac-97d3-d11ba462fe16!
-** :hide_subgroups, when using add_new, the column subgroups of the subform can be hidden. By default, subgroups are visible, with no link to hide, but with this option the subgroups will be hidden and there will be a link to show them.
-!https://github.com/activescaffold/active_scaffold/assets/20515/0c7794de-e983-40bf-8f35-fac67426c570!
-!https://github.com/activescaffold/active_scaffold/assets/20515/d1f01772-24ea-4f6f-8928-dfb6c66db7bf!
 * For plural associations:
 ** :draggable_lists to show two lists, one with available options and the other with selected options; users select them with drag and drop instead of checkboxes.
 ```rb
@@ -431,7 +422,7 @@ The next options will be passed to the helper:
 ** :controller, must be a string, although it's automatically put to the controller for the associated model, it can be overrided with options.
 ** :field_name for the text field, which usually has no name, as RecordSelect submits the id with a hidden field.
 * For singular associations:
-** :add_new, to add a hidden subform to create a new record, with a link to hide the record select and display the subform.
+** :add_new, to support creating a new record. As in @:select@, the value for @:add_new@ may be @true@ or a hash with [[different options|options for add_new]].
 ** :html_options hash with key :multiple, to use @record_multi_select_field@ helper instead, other options in the hash are ignored.
 * For non-association columns:
 ** :controller, must be a string, although it's automatically put to the current controller, may not be useful and it can be set with options.
