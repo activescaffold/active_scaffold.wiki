@@ -127,7 +127,7 @@ conf.columns[:skill_sub_discipline].form_ui = :radio, {add_new: true}
 ```
 !https://github.com/activescaffold/active_scaffold/assets/20515/2d1bf4c6-227b-4711-8c24-5b67047dddc8!
 
-@:add_new@ may be a hash with [[different options|options for add_new]], as in @:select@, supporting the options for `:subform` mode.
+@:add_new@ may be a hash with [[different options|options for add_new]], as in @:select@.
 
 h3. :range
 
