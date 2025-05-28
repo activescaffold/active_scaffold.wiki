@@ -86,7 +86,7 @@ end
 
 h2. Helpers Prefixed with Model Name
 
-Both @options_for_association_conditions@ and @association_klass_scoped@ can be defined with model name prefix, so they are called only with associations for that model. In that case, the method should call the original AS helper instead of super in the else clause.
+The following methods, @options_for_association_conditions@, @association_klass_scoped@ and @sorted_association_options_find@, can be defined with model name prefix, so they are called only with associations for that model. In that case, the method should call the original AS helper instead of super in the else clause.
 
 This is useful when @clear_helpers@ is not called in @ApplicationController@, as the same method may be defined in many helper modules, and when some models have associations with the same name, they may need different conditions. Also, it prevents of calling many methods in the different helper modules.
 
