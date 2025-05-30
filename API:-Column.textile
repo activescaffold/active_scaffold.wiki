@@ -109,6 +109,24 @@ These options can be read with @form_ui_options@ method if needed: @config.colum
 
 Association columns render the whole subform by default, that lets you actually create/update associated records. 
 
+h2. group_by
+
+A string, symbol or array of strings or symbols with the SQL to group by. If it's a symbol, it should be a column name, if it's a string it can be a column name or SQL code, even using functions. It can be used to group by a column in an associated table, if defined in an association or a column with @search_joins@, or using SQL functions in the group clause.
+
+```ruby
+config.columns[:samAccountName].group_by = ["left(samAccountName, 3)", :company]
+config.columns[:tags].group_by = 'tag_memberships.created_at'
+```
+
+h2. grouped_select
+
+It's the SQL used in the select clause of a query for grouped search. It can be used to change the column used for the calculation in a grouped search. Also, it allows to use a virtual column in a grouped search.
+
+```ruby
+config.columns[:count].grouped_select = 'table.id'
+config.columns[:count].calculate = :count
+```
+
 h2. includes
 
 An array of associations for eager loading that are relevant for this column. For association columns, defaults to the association itself.  This is especially useful with virtual columns.  Consider the following example:
