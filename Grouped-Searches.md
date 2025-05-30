@@ -53,6 +53,47 @@ def calculation_for_group_by(column_name, group_function)
 end
 ```
 
+## Changing the group clause
+
+It's possible to change the group clause defining group_by in a column that is in `grouped_columns`, and will be used instead of the default group clause (column name, or association foreign key) when that column is selected to group by. It's also possible to use a virtual column in `grouped_columns` in this way. The query will select each value in the `group_by` setting as `<column_name>_<index>`.
+
+For example, to group by a column in an associated table, `group_by` can be defined in an association column:
+
+```ruby
+class Skill < ApplicationRecord
+  has_many :tag_memberships, as: :taggable, dependent: :destroy
+  has_many :tags, through: :tag_memberships
+```
+
+```ruby
+class SkillsController < ApplicationController
+  active_scaffold do |conf|
+    conf.grouped_columns = ['tags#year_month']
+    conf.columns[:tags].group_by = 'tag_memberships.created_at'
+```
+
+Then the query will include `JOIN tag_memberships` and `JOIN tags`, and will use `GROUP BY tag_memberships.created_at`.
+
+Also, it's possible to include SQL functions, and more than one column in the group clause:
+
+```ruby
+conf.columns[:sam_account_name].group_by = ["left(sam_account_name, 3)", :company]
+```
+
+In this case, the SQL will be like `SELECT left(sam_account_name, 3) AS sam_account_name_0, table.company AS sam_account_name_1`, and both values will be joined with ` - `. To change how the values are joined, `read_value_from_record` can be overrided in a helper module.
+
+```ruby
+def read_value_from_record(record, column, join_text = ' - ')
+  if column == :sam_account_name
+    super record, column, ', '
+  else
+    super
+  end
+end
+```
+
+## Columns in the list
+
 When doing a group search, the query will load only the group column and the columns defined in `list.columns` which have calculation, no action links. It would look like this:
 
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/988566d5-ee10-4d79-a50d-e67d377eedc9)
