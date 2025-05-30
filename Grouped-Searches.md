@@ -99,3 +99,41 @@ When doing a group search, the query will load only the group column and the col
 ![image](https://github.com/activescaffold/active_scaffold/assets/20515/988566d5-ee10-4d79-a50d-e67d377eedc9)
 
 The columns to include in the grouped search can be set in `config.field_search.grouped_columns`, but all columns must have calculations.
+
+When the columns in `list.columns` have calculations, the normal list without grouped search will include the footer line with the calculations. To have the footer only in the grouped search, the calculations can be defined in other column not included in `list.columns` and define the columns for grouped search with `config.field_search.grouped_columns`, even using virtual columns and defining `grouped_select` with the column to use in the calculation.
+
+For example, an `Invoice` model which has columns `number`, `customer` (a belongs_to association) and `amount`, can use `grouped_amount` virtual column in the grouped search:
+
+```ruby
+class InvoicesController < ApplicationController
+  active_scaffold :invoice do |conf|
+    conf.list.columns = [:number, :customer, :amount]
+    conf.field_search.group_options = [:customer]
+    conf.field_search.grouped_columns = [:grouped_amount]
+
+    conf.columns << :grouped_amount
+    conf.columns[:grouped_amount].grouped_select = 'invoices.amount'
+    conf.columns[:grouped_amount].calculate = :sum
+    conf.columns[:grouped_amount].label = 'Amount'
+```
+
+Then the list without grouped search will display number, customer and amount, without a footer with calculations. And a grouped search by customer will select `invoices.customer_id, SUM(invoices.amount)`, and will have a footer with the total sum of amount.
+
+It can be used for count too:
+
+```ruby
+class InvoicesController < ApplicationController
+  active_scaffold :invoice do |conf|
+    conf.list.columns = [:number, :customer, :amount]
+    conf.field_search.group_options = [:customer]
+    conf.field_search.grouped_columns = [:grouped_amount, :count]
+
+    conf.columns << :grouped_amount
+    conf.columns[:grouped_amount].grouped_select = 'invoices.amount'
+    conf.columns[:grouped_amount].calculate = :sum
+    conf.columns[:grouped_amount].label = 'Amount'
+    conf.columns[:count].grouped_select = 'invoices.id'
+    conf.columns[:count].calculate = :count
+```
+
+The grouped search by customer will select `invoices.customer_id, SUM(invoices.amount), COUNT(invoices.id)`, and will have a footer with the total sum of amount and the total counted invoices.
