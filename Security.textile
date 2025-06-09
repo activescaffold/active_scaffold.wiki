@@ -40,10 +40,11 @@ end
 
 h2. How security is enforced
 
-ActiveScaffold checks the permissions in 2 situations:
+ActiveScaffold checks the permissions in 3 situations:
 
 * When rendering the action links.
 * When actions are requested.
+* When rendering columns, in list and forms.
 
 h3. Permission checks rendering action links
 
@@ -64,6 +65,33 @@ The security methods of the ActiveScaffold actions checks authorized_for? with c
 Then the ActiveScaffold member actions load the record with @find_if_allowed@, with a crud_type, so they will call @authorized_for?@ in the record instance to check permissions again, this time allowing or rejection may depend on the record data.
 
 When adding a custom action, before_action methods should be added if needed, and record should be loaded with @find_if_allowed@ to ensure permissions are checked, or using @process_action_link_action@ which uses @find_if_allowed@ internally (this method is explained in [[Adding-custom-actions]]). When calling @find_if_allowed@, the second argument may be a symbol used as @:crud_type@ for @authorized_for?@, or a Hash of options for @authorized_for?@ method.
+
+h3. Permission checks on columns
+
+When ActiveScaffold loops on the action columns, it calls @authorized_for?@ with @:crud_type@ and @:column@ options. The value of @:crud_type@ depends on the used action, e.g. on index or show action, it's @:read@, on create action it's @:create@, and it's @:update@ for update action. However, if @show_unauthorized_columns@ is enabled on create or update, then will use @:read@ for @:crud_type@. If the method returns false, then the column is not rendered.
+
+On index action, to render the list, the visible columns are checked by calling @authorized_for?@ on the model, as a class method, because it's rendered as a table, and all rows must have the same columns, so it can't use the record data to check if the column is allowed or not. Then, when rendering every record's row, it calls @authorized_for?@ on the record, as an instance method, and the cell is left blank if the column is not allowed for the record, so it's possible to have some columns allowed for an user, but disallow them in some records, and user won't see the data for those columns on those records.
+
+On member actions, as show action or the form actions, create or update, @authorized_for?@ is called on the record, as an instance method. However, when the form has subforms, or association columns using @:horizontal@ show UI in the show action, it calls @authorized_for?@ in the model, as a class method, to render the table's header and the cells, using @:read@ for @:crud_type@ even in the forms. Also, it calls @authorized_for?@ in the record as an instance method too, with the right @:crud_type@ for the record (@:create@ if new record in the subform, @:update@ if the record is persisted), and will display the value instead of the field if the column is not allowed for the @:crud_type@. In the subform, for persisted records, it will check @authorized_for?@ on the record with just @crud_type: :update@, and no field will be render if it isn't authorized for update.
+
+This table summarizes how @authorized_for?@ is used in each action:
+
+|_.Action      |_.Part|_.Class Method          |_.CRUD type for class|_.Instance Method     |._CRUD type for instance|
+|Index |N/A |Render or skip the column |:read |Render the data or leave it blank |:read |
+|Show |Main |Not used |N/A |Render or skip the column |:read |
+|Show |Horizontal show_ui |Render or skip the column (header) |:read |Render the data or leave it blank (row) |:read |
+|Show |Vertical show_ui |Not used |N/A |Render or skip the column |:read |
+|Create without show_unauthorized_columns |Main |Not used |N/A |Render or skip the column|:create |
+|Create with show_unauthorized_columns |Main |Not used |N/A |Render or skip the column |:read |
+|Create with show_unauthorized_columns |Main |Not used |N/A |Render the field or data |:create |
+|Update without show_unauthorized_columns |Main |Not used |N/A |Render or skip the column|:update |
+|Update with show_unauthorized_columns |Main |Not used |N/A |Render or skip the column |:read |
+|Update with show_unauthorized_columns |Main |Not used |N/A |Render the field or data |:update |
+|Create, update |Subform |Render or skip the column (header and row) |:read |Render the field or data (row) |:create for new record
+:update for persisted records|
+
+
+What method is called in the model depends on the defined methods, it's explained later, in [[Security#model-methods-restricting-anything-else]].
 
 h2. Controller Method: Restricting an Action
 
