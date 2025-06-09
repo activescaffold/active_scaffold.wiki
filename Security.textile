@@ -76,18 +76,18 @@ On member actions, as show action or the form actions, create or update, @author
 
 This table summarizes how @authorized_for?@ is used in each action:
 
-|_.Action      |_.Part|_.Class Method          |_.CRUD type for class|_.Instance Method     |._CRUD type for instance|
-|Index |N/A |Render or skip the column |:read |Render the data or leave it blank |:read |
-|Show |Main |Not used |N/A |Render or skip the column |:read |
-|Show |Horizontal show_ui |Render or skip the column (header) |:read |Render the data or leave it blank (row) |:read |
-|Show |Vertical show_ui |Not used |N/A |Render or skip the column |:read |
-|Create without show_unauthorized_columns |Main |Not used |N/A |Render or skip the column|:create |
-|Create with show_unauthorized_columns |Main |Not used |N/A |Render or skip the column |:read |
-|Create with show_unauthorized_columns |Main |Not used |N/A |Render the field or data |:create |
-|Update without show_unauthorized_columns |Main |Not used |N/A |Render or skip the column|:update |
-|Update with show_unauthorized_columns |Main |Not used |N/A |Render or skip the column |:read |
-|Update with show_unauthorized_columns |Main |Not used |N/A |Render the field or data |:update |
-|Create, update |Subform |Render or skip the column (header and row) |:read |Render the field or data (row) |:create for new record
+|_.Action  |_.Show_unauthorized_column    |_.Part|_.Class Method          |_.CRUD type for class|_.Instance Method     |_.CRUD type for instance|
+|Index |N/A |N/A |Render or skip the column |:read |Render the data or leave it blank |:read |
+|Show |N/A |Main |Not used |N/A |Render or skip the column |:read |
+|Show |N/A |Horizontal show_ui |Render or skip the column (header) |:read |Render the data or leave it blank (row) |:read |
+|Show |N/A |Vertical show_ui |Not used |N/A |Render or skip the column |:read |
+|Create |False |Main |Not used |N/A |Render or skip the column|:create |
+|Create |True |Main |Not used |N/A |Render or skip the column |:read |
+|Create |True |Main |Not used |N/A |Render the field or data |:create |
+|Update |False |Main |Not used |N/A |Render or skip the column|:update |
+|Update |True |Main |Not used |N/A |Render or skip the column |:read |
+|Update |True |Main |Not used |N/A |Render the field or data |:update |
+|Create, update |N/A |Subform |Render or skip the column (header and row) |:read |Render the field or data (row) |:create for new record
 :update for persisted records|
 
 
