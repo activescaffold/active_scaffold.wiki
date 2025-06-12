@@ -6,6 +6,10 @@ A filter will have a default option, which is the first added option but it can 
 
 Returns an option from the filter by its name.
 
+```ruby
+active_scaffold_config.list.filters[:filter][:latest]
+```
+
 ## add, aliased as <<
 
 Adds a filter option, requires the filter option's name and optionally a hash with options for the filter option.
@@ -17,6 +21,11 @@ filter.add :latest, label: 'List Latest Revs', conditions: {is_latest: 1}
 ## css_class
 
 A string to add to the html of the filter, in the action link group if rendered as `:links` or in the select tag if rendered as `:select`.
+
+```ruby
+conf.list.filters.add :filter do |filter|
+  filter.css_class = 'user-filter'
+```
 
 ## default_option
 
@@ -44,6 +53,10 @@ The visible text for the filter, when is rendered as `:links`. It can be a strin
 
 ## security_method
 
+Specifies a method on the controller that determines whether to disable this filter or not. Although a URL with the filter name in the parameters is sent, if this method disallows the filter, the parameter will be ignored. The method must return false (or nil) to disable the filter.
+
+Values: a symbol naming the method (e.g. :logged_in?)
+
 ## type
 
 Defines if the filter is rendered as a group of action links, with `:links` value, or as a select tag, with `:select` value. It defaults to `:links`, and default can be changed with `conf.list.filters.default_type`, per controller if used in the `active_scaffold` block of a controller, or globally if used in `ActiveScaffold.defaults`.
@@ -51,3 +64,8 @@ Defines if the filter is rendered as a group of action links, with `:links` valu
 ## weight
 
 Used to alter the order in which filters are rendered. By default all filters have weight 0, and they are rendered as they are defined. The filter with lower weight value is rendered first.
+
+```ruby
+conf.list.filters.add :filter do |filter|
+  filter.weight = 1
+```
