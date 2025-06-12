@@ -16,6 +16,8 @@ filter.add :latest, label: 'List Latest Revs', conditions: {is_latest: 1}
 
 ## css_class
 
+A string to add to the html of the filter, in the action link group if rendered as `:links` or in the select tag if rendered as `:select`.
+
 ## default_option
 
 The default option for the filter, which is the first option if none is specified. It can be changed providing the option's name.
@@ -34,10 +36,18 @@ Deletes an option from the filter by its name.
 
 ## description
 
+The tooltip of the filter, added as title attribute to the group of action links, with `:links` type, or as a select tag, with `:select` type. It can be a string, or a symbol to be translated with `as_` (under `active_scaffold` scope).
+
 ## label
+
+The visible text for the filter, when is rendered as `:links`. It can be a string, or a symbol to be translated with `as_` (under `active_scaffold` scope). When the filter is rendered as `:select`, is used as the title attribute if the filter has no description.
 
 ## security_method
 
 ## type
 
+Defines if the filter is rendered as a group of action links, with `:links` value, or as a select tag, with `:select` value. It defaults to `:links`, and default can be changed with `conf.list.filters.default_type`, per controller if used in the `active_scaffold` block of a controller, or globally if used in `ActiveScaffold.defaults`.
+
 ## weight
+
+Used to alter the order in which filters are rendered. By default all filters have weight 0, and they are rendered as they are defined. The filter with lower weight value is rendered first.
