@@ -155,6 +155,39 @@ h2. empty_field_text <small><em>global local</em></small>
 
 Defines what appears when a field is empty. This can be important for columns with links - without some empty field text the link would have no clickable area. Defaults to a single hyphen.
 
+h2. filters <small><em>local</em></small>
+
+Filters work like special action links to index action, adding conditions to the list. A filter support different options, and there is always one active option on each filter. Each filter has a unique name, and it's used as the parameter to send when selecting a filter option, using the filter option's name as the value.
+
+Filter can be added with @conf.list.filters.add@ or @conf.list.filters <<@ which accepts a name, and a block to add the options.
+
+```ruby
+conf.list.filters.add :filter do |filter|
+  filter.add :all, label: 'List All Revs'
+  filter.add :latest, label: 'List Latest Revs', conditions: {is_latest: 1}
+end
+```
+
+An existing filter can be get with @conf.list.filters[name]@, or deleted with @conf.list.filters.delete name@.
+
+Filters can be rendered in different ways, and the default can be set with `default_type`:
+
+```ruby
+  conf.list.filters.default_type = :select
+```
+
+The default can be changed globally in @ActiveScaffold.defaults@ too:
+
+```ruby
+ActiveScaffold.defaults do |conf|
+  conf.list.filters.default_type = :select
+end
+```
+
+h2. filter_human_message <small><em>global local</em></small>
+
+Enable it to display a message with the selected filters.
+
 h2. filtered_message <small><em>local</em></small>
 
 You can set the message displayed when you do a search. Default value is @:filtered@. You can set a different message symbol to get translated with I18n, or set a text with won't be translated. Also, you can change text in your locale file.
@@ -274,9 +307,17 @@ h2. reset_link <small><em>global local</em></small>
 
 You can modify the link displayed to reset a search. It's a readonly property, but you can change link properties as explained in [[API: Action Link]]
 
+h2. reset_filter_link <small><em>global local</em></small>
+
+You can modify the link displayed to reset the filters. It's a readonly property, but you can change link properties as explained in [[API: Action Link]]
+
 h2. show_search_reset <small><em>global local</em></small>
 
-If you don't want ActiveScaffold displays a link to reset search, you can remove disabling this property.
+If you don't want ActiveScaffold displays a link to reset search, you can remove it disabling this property.
+
+h2. show_filter_reset <small><em>global local</em></small>
+
+If you don't want ActiveScaffold displays a link to reset the filters to the defaults, you can remove it disabling this property.
 
 h2. sorting <small><em>local</em></small>
 
