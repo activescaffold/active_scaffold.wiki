@@ -49,7 +49,11 @@ The tooltip of the filter, added as title attribute to the group of action links
 
 ## label
 
-The visible text for the filter, when is rendered as `:links`. It can be a string, or a symbol to be translated with `as_` (under `active_scaffold` scope). When the filter is rendered as `:select`, is used as the title attribute if the filter has no description.
+The visible text for the filter, when is rendered as `:links`. It can be a string, or a symbol to be translated with `as_` (under `active_scaffold` scope). When the filter is rendered as `:select`, is used as the title attribute if the filter has no description. It defaults to use the filter's name.
+
+## name
+
+The filter's name is set when added to filters list, and can't be changed. It's used as the parameter name.
 
 ## security_method
 
