@@ -97,6 +97,12 @@ config.columns[:name].description = "Enter the users first and last name"
 
 If you don't set a text, it will use the key activerecord.description.model_name.column_name to search a description translation.
 
+h2. disable_on_update_column
+
+When the column has @:update_columns@ set, it sends a request to refresh some fields, and the form is disabled while the request is running, if this option is enabled (by default), to avoid the user to change other fields such as the ones being refreshed or the changes would be lost when the fields are refreshed.
+
+When this option is disabled, the form won't be disabled, which allows the user to change other fields without waiting, but it may be dangerous, unless the refreshed fields are read only, so use it at your own risk, preferably only when you know @:update_columns@ will include readonly fields only.
+
 h2. form_ui <small><em>v1.1</em></small>
 
 There are different [[form_ui types]] which may be used for a column. Depending on the column type, it may default to nil, rendering text field, or may default to one of these types. Each type support different options, which may be set in column.options, or can be provided next to the form_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the form_ui from other column's options not related to the form_ui, which may pollute the html tag.
