@@ -65,3 +65,18 @@ The `column` argument is the subgroup column with the tabs, `record` is the curr
 * active_scaffold_input_for_tabbed, if the default UI to add new tab doesn't work.  
 `def active_scaffold_input_for_tabbed(column, record, subsection_id, tab_options, used_tabs)`  
 The `column` argument is the subgroup column with the tabs, `record` is the current record in the form, `subsection_id` is the id attribute of the current subsection (which can be used to generate an id attribute for this tag), `tab_options` are the available tab_options as returned by `active_scaffold_tab_options`, and `used_tabs` are values corresponding for the used tabs (the first item of each array returned by `active_scaffold_current_tabs`.
+
+`Tabbed_by` can be used in the show action, in a group of columns which must be collection associations too:
+
+```
+class UsersController < ApplicationController
+  active_scaffold do |conf|
+    conf.show.columns.add_subgroup 'Skills' do |group|
+      group.tabbed_by = :level
+      group << [:skill_memberships]
+    end
+  end
+end
+```
+
+It doesn't matter how the columns in the group are rendered, they can be set to display as subform, with `:horizontal` or `:vertical` in the show UI, or just display the label or use any other UI or helper override, the tabbed_by feature just splits the associated records in tabs.
