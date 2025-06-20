@@ -103,6 +103,10 @@ When the column has @:update_columns@ set, it sends a request to refresh some fi
 
 When this option is disabled, the form won't be disabled, which allows the user to change other fields without waiting, but it may be dangerous, unless the refreshed fields are read only, so use it at your own risk, preferably only when you know @:update_columns@ will include readonly fields only.
 
+h2. empty_field_text
+
+Text to display when the column is empty, defaults nil, so @list.empty_field_text@ is used
+
 h2. form_ui <small><em>v1.1</em></small>
 
 There are different [[form_ui types]] which may be used for a column. Depending on the column type, it may default to nil, rendering text field, or may default to one of these types. Each type support different options, which may be set in column.options, or can be provided next to the form_ui type since v3.7, in one assignment, and these options will be used instead of column's options, isolating the options for the form_ui from other column's options not related to the form_ui, which may pollute the html tag.
