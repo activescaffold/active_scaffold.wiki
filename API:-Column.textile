@@ -393,6 +393,19 @@ Association columns default to using method-based sorting.
 
 p(error_box corner). Method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
 
+h2. subform_includes
+
+An array of associations for pre-loading that are relevant for this column when used in a form. It isn't used unless the column is an association.
+
+When the value is @true@ (default value), if the column has a @form_ui@ it will preload itself only, otherwise the column is rendered as a subform (unless there is a helper or partial override, but it isn't check at this step), it will get the associations to pre-load from subform columns in the associated controller.
+
+It can be set to any other value (symbol, hash, array with symbols and hashes), then it will use that value with @preload@ and won't check the associated controller. If it's set to false or nil, nothing will be pre-loaded.
+
+```ruby
+config.columns[:monthly_task_costs].subform_includes = [:financial_month, rateable: {master_rate: :period}]
+config.columns[:vendor].subform_includes = false
+```
+
 h2. update_column <small><em>v2.3+</em></small>
 
 p(error_box corner). In newer versions replaced with update_columns
