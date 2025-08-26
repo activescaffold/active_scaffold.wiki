@@ -338,7 +338,13 @@ conf.columns[:skill].form_ui = :chosen, {include_blank: 'Select a skill'}
 ```
 
 !https://github.com/activescaffold/active_scaffold/assets/20515/663839bc-2a81-46a4-82cc-1dcbebf4de5c!
- 
+
+@:add_new@ is supported to create a new record. As in @:select@, the value for @:add_new@ may be @true@ or a hash with [[different options|options for add_new]].
+
+```rb
+conf.columns[:skill].form_ui = :chosen, {add_new: true}
+```
+
 Plural association:
 ```rb
 conf.columns[:roles].form_ui = :chosen
@@ -359,7 +365,6 @@ conf.columns[:skills].form_ui = :chosen, {optgroup: :skill_discipline}
 ```
 
 !https://github.com/activescaffold/active_scaffold/assets/20515/0a6719cc-3989-4432-b159-0bb5e8634d98!
-
 
 h3. :country
 
