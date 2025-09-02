@@ -25,7 +25,7 @@ Changing a column on a request must use @active_scaffold_config.columns.override
 ```rb
 def update_table_config
   if current_user
-    active_scaffold_config.columns[:tags].label = current_user.name+"'s Tags"
+    active_scaffold_config.columns.override(:tags).label = current_user.name+"'s Tags"
   end
 end
 ```
