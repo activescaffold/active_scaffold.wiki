@@ -49,10 +49,48 @@ end
 [[/images/nested_example_1.jpg]]
 <small>Figure 1.0: A nested scaffold for the above example</small>
 
-You can also set options for link as last parameter. Type, security_method, position and parameters are fixed and can't be overriden.
+You can also set options for link as last parameter. Some options have a default value, such as type, controller, security_method, position, refresh_on_close and label, but they can be overrided. Nested parameters (parent_scaffold, association, and parent model's id) are added to the provided parameters.
 
 ```rb
 config.nested.add_link(:contacts, :label => "Company's contacts", :page => true)
+```
+
+Action defaults to @index@ but it can be changed to something else, for example using @new@, @show@ or @edit@ on singular associations, or nil to set the action automatically as it happens in singular association columns in the list. It can be set to @new@ for plural associations too, but it's better to use @add_new_link@ as it adds @parent_controller@ param so the parent row is refreshed on the create response. 
+
+h2. add_new_link <small><em>local</em></small>
+
+Lets you add an Action Link configured to open a nested create form for the given association. You should specify association name as they are found in the config.columns collection, not model names or table names. As in @add_link@, you can also set options for link as last parameter, for example, it's good to set the security_method, as checking create permission on the associated model may be needed. Nested parameters (parent_scaffold, association, and parent model's id) and @parent_controller@ are added to the provided parameters, so the parent row is refreshed on the create response.
+
+
+```rb
+# app/models/company.rb
+class Company < ActiveRecord::Base
+   has_many :contacts
+end
+
+# app/models/contact.rb
+class Contact < ActiveRecord::Base
+  belongs_to :company
+end
+
+# app/controllers/contacts_controller.rb
+class ContactsController < ApplicationController
+  active_scaffold :contact do | config |
+  end
+end
+
+# app/controllers/companies_controller.rb
+class CompaniesController < ApplicationController
+  active_scaffold :company do |config|
+    config.nested.add_new_link(:contacts, security_method: :add_contact_authorized?)
+  end
+
+  protected
+
+  def add_contact_authorized?(record)
+    Contact.authorized_for?(crud_type: :create)
+  end
+end
 ```
 
 h2. add_scoped_link <small><em>local</em></small>
