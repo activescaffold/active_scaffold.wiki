@@ -181,7 +181,7 @@ active_scaffold :users do | config |
   config.columns[:status].inplace_edit_update = :row # refreshes the whole row
   config.columns[:favorite].inplace_edit_update = :table # refreshes the whole table
   config.columns[:approve_reason].inplace_edit_update = :columns # refreshes the columns defined in next line
-  config.columns[:approve_reason].update_columns = [:approved_at] # refreshes the columns defined in next line
+  config.columns[:approve_reason].update_columns = [:approved_at] # columns refreshed when inpace_edit_update is :columns
 end
 ```
 
@@ -339,6 +339,7 @@ h2. send_form_on_update_column <small><em>global local v2.4+</em></small>
 Send all the form instead of single value when this column changes.
 You can set @options[:send_form_selector]@ to filter which fields are sent.
 Also, you can set to @:row@ and it will send only the row of the associated record instead of whole form, when column is in a subform.
+When @:update_columns@ contains a @Hash@, it will default to true, sending the whole form, as refreshing columns in other subforms won't work right it if the other subforms are not sent. 
 
 h2. set_link
 
@@ -414,7 +415,11 @@ The column to be updated in a form when this column changes.
 
 h2. update_columns <small><em>v2.4+</em></small>
 
-The columns to be updated in a form when this column changes. If some column has update_columns, they will be updated too, avoiding circular dependencies.
+An array with the name of the columns to be updated in a form when this column changes. If some of these columns have update_columns, they will be updated too, avoiding circular dependencies.
+
+Also, the array may include hashes. The keys in the hash must be associations, and the values will be column names of the associated model, so it's possible to refresh columns in other subforms, without refreshing the whole subform. Nested hashes are supported, but they keys of a nested hash must be associations in the associated model.
+
+An special value is supported in the keys, @:__root__@, to go up to the top of the form, so it's possible to have a column in a subform refreshing columns in the main form, or in other subforms that are not nested under the current subform.
 
 h2. weight <small><em>v1.2</em></small>
 
