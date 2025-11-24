@@ -417,9 +417,27 @@ h2. update_columns <small><em>v2.4+</em></small>
 
 An array with the name of the columns to be updated in a form when this column changes. If some of these columns have update_columns, they will be updated too, avoiding circular dependencies.
 
+```ruby
+conf.columns[:units].update_column = [:subtotal]
+conf.columns[:unit_price].update_column = [:subtotal]
+conf.columns[:subtotal].update_column = [:total] # when units or unit_price is changed, will change total too
+conf.columns[:tax].update_column = :total # will be set as [:total]
+```
+
 Also, the array may include hashes. The keys in the hash must be associations, and the values will be column names of the associated model, so it's possible to refresh columns in other subforms, without refreshing the whole subform. Nested hashes are supported, but they keys of a nested hash must be associations in the associated model.
 
+```ruby
+conf.columns[:tax_exempt].update_column = [items: :tax] # update tax column in all items, as options will change
+```
+
 An special value is supported in the keys, @:__root__@, to go up to the top of the form, so it's possible to have a column in a subform refreshing columns in the main form, or in other subforms that are not nested under the current subform.
+
+```ruby
+# ItemsController
+conf.columns[:total].update_column = [__root__: :total] # When the total of any item changes, update the total of the invoice
+```
+
+Look at [[Chaining Form Fields]] for more detailed examples.
 
 h2. weight <small><em>v1.2</em></small>
 
