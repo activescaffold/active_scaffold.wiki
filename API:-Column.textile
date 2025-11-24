@@ -407,12 +407,6 @@ config.columns[:monthly_task_costs].subform_includes = [:financial_month, rateab
 config.columns[:vendor].subform_includes = false
 ```
 
-h2. update_column <small><em>v2.3+</em></small>
-
-p(error_box corner). In newer versions replaced with update_columns
-
-The column to be updated in a form when this column changes.
-
 h2. update_columns <small><em>v2.4+</em></small>
 
 An array with the name of the columns to be updated in a form when this column changes. If some of these columns have update_columns, they will be updated too, avoiding circular dependencies.
