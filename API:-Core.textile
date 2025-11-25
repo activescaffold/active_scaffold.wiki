@@ -30,6 +30,37 @@ config.action_links << 'print_pdf'
 config.show.link.label = 'Display Record'
 ```
 
+h2. after_config_callbacks <small><em>global local v3.6+</em></small>
+
+Define methods or procs to be called after active_scaffold config block runs. It can be used to run code on every controller, defining the proc in the initializer, a class method in @ApplicationController@ or a method in @ActiveScaffold::Config::Core@ (useful for ActiveScaffold gems or bridges, as @BitfieldsBridge@ does):
+
+```rb
+ActiveScaffold.defaults do |conf|
+  conf.after_config_callbacks << proc do
+    if active_scaffold_config.actions.include?(:field_search) && active_scaffold_config.actions.include?(:search)
+      active_scaffold_config.field_search.link.parameters = {:kind => :field_search}
+    end
+  end
+end
+```
+
+Or using a class method in ApplicationController with common configuration:
+
+```rb
+class ApplicationController < ActionController::Base
+  protected
+
+  def self.two_search_config
+    active_scaffold_config.field_search.link.parameters = {:kind => :field_search}
+    active_scaffold_config.list.always_show_search = true
+  end
+end
+
+ActiveScaffold.defaults do |conf|
+  conf.after_config_callbacks << :two_search_config
+end
+```
+
 h2. cache_action_link_urls <small><em>global local v3.3+</em></small>
 
 ActiveScaffold caches action link urls since v3.3. If you use nested resources routes to get pretty routes without query string, you will need to disable caching, or you will get longer urls because parameters will be added to query string anyway.
@@ -143,18 +174,40 @@ class UserController < ApplicationController
 end
 ```
 
-h2. dhtml_history <small><em>global</em></small> <small><em>v1.1</em></small>
+h2. custom_modules <small><em>global local v4.2+</em></small>
 
-The DHTML History is javascript designed to save the state of the page in the URL, so that if someone refreshes or bookmarks the page, the page can return to the way it was. If this is causing problems for you, or you just don't like the overhead, you can disable the dhtml history altogether.
+Custom modules are included in the controllers using ActiveScaffold, after all other ActiveScaffold modules are included (@Finder@, @AttributeParams@, action modules, ...). It can be used to override ActiveScaffold methods in every controller, using the global config in @defaults@, as concerns do but without requiring to include the module in every controller manually. It works to override methods added to controllers with ActiveScaffold modules, after the active_scaffold block runs, because overriding them in ApplicationController doesn't work.
 
 ```rb
-class ApplicationController < ActionController::Base
-  ActiveScaffold.set_defaults do |config|
-    # disables dhtml history globally
-    config.dhtml_history = false
+module CustomActiveScaffoldMethods
+  def export_authorized?(*)
+    super && current_user.admin?
   end
 end
+
+ActiveScaffold.defaults do |config|
+  config.custom_modules << CustomActiveScaffoldMethods
+end
 ```
+
+It can be used per controller too, which is almost the same as calling @include@ after @active_scaffold@ block, but it runs before ActiveScaffold config is frozen, so it allows to make changes calling @active_scaffold_config@ in @included@:
+
+```rb
+module TwoSearchConfig
+  extend ActiveSupport::Concern
+
+  included do
+    active_scaffold_config.field_search.link.parameters = {:kind => :field_search}
+    active_scaffold_config.list.always_show_search = true
+  end
+end
+
+active_scaffold do |conf|
+  ...
+  conf.custom_modules << TwoSearchConfig
+end
+```
+    
 
 h2. formats 
 
