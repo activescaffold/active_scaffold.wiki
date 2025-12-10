@@ -192,7 +192,7 @@ Valid options:
   ```
   * :multiple can be set in :html_options, changing to render as select with multiple attribute. It will add `[]` to the select tag name.
   ```rb
-      conf.columns[:skill].options = :select, {html_options: {html: true}}
+      conf.columns[:skill].options = :select, {html_options: {multiple: true}}
   ```
   ![image](https://github.com/activescaffold/active_scaffold/assets/20515/9ac3ba32-ed8d-4b26-8a42-b95d06dd8585)
 * For associations:
