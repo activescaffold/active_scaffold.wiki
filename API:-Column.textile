@@ -384,13 +384,12 @@ columns[:name].sort_by :sql => 'concat(first_name, last_name)'
 columns[:name].sort_by :sql => ['first_name', 'last_name']
 
 # to sort by a Ruby method (notice this is a method on the model you are scaffolding against):
-columns[:name].sort_by :method => 'full_name'
-
-# If your method sorting can return nil, then you may need to typecast:
-columns[:name].sort_by :method => 'full_name or String.new'
+columns[:name].sort_by :method => :full_name
 ```
 
-Association columns default to using method-based sorting.
+Sort by method supports a symbol or String, but it must be a method name, and mustn't return nil or sort will fail. It used to accept a string with code to run with @eval@, but not anymore, it's unsafe and not needed.
+
+Association columns don't support sorting by default, it must be defined on each column.
 
 p(error_box corner). Method-based sorting is slow and resource-intensive. The entire table must be loaded and sorted, which will not scale for large data sets. Try to use *sort_by :sql* as much as possible.
 
