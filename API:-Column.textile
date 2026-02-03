@@ -385,6 +385,9 @@ columns[:name].sort_by :sql => ['first_name', 'last_name']
 
 # to sort by a Ruby method (notice this is a method on the model you are scaffolding against):
 columns[:name].sort_by :method => :full_name
+
+# to sort by a proc, it gets no argument and execute in the model instance (with instance_exec)
+columns[:name].sort_by :method => proc { full_name }
 ```
 
 Sort by method supports a symbol or String, but it must be a method name, and mustn't return nil or sort will fail. It used to accept a string with code to run with @eval@, but not anymore, it's unsafe and not needed.
