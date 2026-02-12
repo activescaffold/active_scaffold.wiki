@@ -137,6 +137,19 @@ config.columns[:count].grouped_select = 'table.id'
 config.columns[:count].calculate = :count
 ```
 
+h2. hide_form_column_if
+
+It accepts a proc that will be called when the column renders, such that we can dynamically hide or show the column. The column must be rendered when changing other column, using this column name in the update_columns setting of other column. The proc will be called with 3 arguments: record, column and scope.
+
+The value can be a symbol too, then it will be treat as a method name of the model, called without arguments.
+
+Finally, the value can be a boolean, in that case it should be changed per request, for example in @after_render_field@, to be useful.
+
+```ruby
+config.columns[:my_column].hide_form_column_if = proc { |record, column, scope| record.vehicle_type == 'tractor' }
+config.columns[:my_column].hide_form_column_if = :hide_tractor_fields? # or using a model method
+```
+
 h2. includes
 
 An array of associations for eager loading that are relevant for this column. For association columns, defaults to the association itself.  This is especially useful with virtual columns.  Consider the following example:
