@@ -1,4 +1,27 @@
-You can use columns like enum with ActiveScaffold.
+If you use rails enums, you just have to set form_ui to @:select@, and will use the enum options automatically. They will be translated using a nested structure in @activerecord.attributes.<model>@, like the one used by @human_enum_name@ gem, for example for status enum with values active and archived:
+
+```yaml
+en:
+  activerecord:
+    attributes:
+      conversation:
+        statuses:
+          active: Active conversation
+          archived: Archived conversation
+```
+
+Previously, they were translated as a column name, although it didn't allow to have different translation for the same enum value in multiple enum columns. The old way will be supported too, but nested in pluralized colum name takes precedence. So this way will work too:
+
+```yaml
+en:
+  activerecord:
+    attributes:
+      conversation:
+        active: Active conversation
+        archived: Archived conversation
+```
+
+Also, any other column can be used as an enum with ActiveScaffold.
 
 In create and update actions this will generate a select tag and into list, this will show the translated value. You can set different strings for value and label, for example storing @m@ or @f@ and showing @male@ and @female@ in the form and list. ActiveScaffold will translate only symbols, so text to show must be a symbol if you want ActiveScaffold to translate it.
 
