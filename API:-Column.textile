@@ -117,7 +117,13 @@ config.columns[:roles].form_ui = :select, {label_method: :human_label, draggable
 
 These options can be read with @form_ui_options@ method if needed: @config.columns[:roles].form_ui_options@
 
-Association columns render the whole subform by default, that lets you actually create/update associated records. 
+Association columns render the whole subform when it's set to @nil@ (default value), that lets you actually create/update associated records. The subform supports the option @:subform_columns@, which may be set in the column's options, or along the form_ui:
+
+```
+conf.columns[:risk_items].form_ui = nil, {subform_columns: [:line_item_number, :title,  :applicable_risk, :consequence]}
+# or set in column's options, leaving default form_ui (so it can be shared with show_ui :horizontal or :vertical)
+conf.columns[:risk_items].options[:subform_columns] = [:line_item_number, :title,  :applicable_risk, :consequence]
+```
 
 h2. group_by
 
