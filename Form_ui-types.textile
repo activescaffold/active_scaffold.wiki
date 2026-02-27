@@ -69,9 +69,13 @@ conf.columns[:due_at].form_ui = :datetime, {max: 1.week.since.end_of_week}
 <input type="datetime-local" name="record[due_at]" class="due_at-input text-input" id="record_due_at_2" max="2024-01-28T23:59:59" />
 ```
 
+h3. :checkboxes
+
+Renders the same UI as @:select@ in collection associations, a list of checkboxes supporting to select multiple. The column must support setting an array (for example, using @serialize@, or with custom methods). See explanation for using multiple with non-association columns at [[select|form_ui types#select]].
+
 h3. :draggable
 
-It's the same as @:select, {draggable_lists: true}@, for plural associations, see explanation at [[select|form_ui types#select]].
+It's the same as @:select, {draggable_lists: true}@, for collection associations, see explanation at [[select|form_ui types#select]]. For non-association columns, works like @:checkboxes, {draggable_lists: true}@.
 
 h3. :email
 
