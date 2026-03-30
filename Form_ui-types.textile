@@ -36,6 +36,10 @@ conf.columns[:is_approved].form_ui = :checkbox, {title: 'Help on hover'}
 <input type="checkbox" name="record[is_approved]" class="is_approved-input" id="record_is_approved_2" title="Help on hover" value="1" />
 ```
 
+h3. :checkboxes
+
+It renders a collection of checkboxes, and can be used with plural associations or database columns, using serialize or defining getter and setter to support saving an array of values. It supports @:draggable_lists@ option, as in @:select@ UI for plural associations.
+
 h3. :color
 
 It renders an input with type color, to pick a color. If the column can be null, it renders a checkbox for 'No color' before the input with type color, the text can be changed with :no_color option. Other options are passed to the @color_field@ rails helper method.
