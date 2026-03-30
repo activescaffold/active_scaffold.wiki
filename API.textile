@@ -21,6 +21,7 @@ h2. Configuration (Settings)
 * [[API: Mark]]
 * [[API: Action Link]]
 * [[API: Column]]
+* [[API: Action Columns]]
 * [[Describing Records: to_label]]
 * [[RESTful Scaffolding]]
 * [[JS Config]]
