@@ -48,6 +48,21 @@ config.columns[:price].calculate = :sum
 config.columns[:price].calculate = :average
 ```
 
+h2. clear_form_column_if
+
+It accepts a proc that will be called when the column renders, such that we can dynamically hide or show the column. When the column is hidden, a hidden input will be rendered with empty value, to clear the value when saving. It's very similar to [[hide_form_column_if|API: Column#hide_form_column_if]], but it clears the column when the form is submitted and the column is hidden.
+
+The column must be rendered when changing other column, using this column name in the @update_columns@ setting of other column. The proc will be called with 3 arguments: record, column and scope.
+
+The value can be a symbol too, then it will be treat as a method name of the model, called without arguments.
+
+Finally, the value can be a boolean, in that case it should be changed per request, for example in @after_render_field@, to be useful.
+
+```ruby
+config.columns[:my_column].hide_form_column_if = proc { |record, column, scope| record.vehicle_type == 'tractor' }
+config.columns[:my_column].hide_form_column_if = :hide_tractor_fields? # or using a model method
+```
+
 h2. clear_link <small><em>v1.1</em></small>
 
 Clears out any existing link, and prevents ActiveScaffold from automatically adding a nesting link.
