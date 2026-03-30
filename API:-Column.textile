@@ -263,6 +263,12 @@ Html options for text input fields, and options for some form interfaces (see [[
 
 @options[:tabbed_by]@ can be set in columns, used when the column is in any subgroup of form action (create or update), and the subgroup is using @tabbed_by@, so it's only useful for collection associations.
 
+@options[:subform_columns]@ can be set to an array on association columns, and will be used when they are rendered as subform (@form_ui@ is @nil@) instead of @subform.columns@, and in show action with show_ui @:horizontal@ or @:vertical@, instead of @show.columns@.
+
+```
+conf.columns[:risk_items].options[:subform_columns] = [:line_item_number, :title,  :applicable_risk, :consequence]
+```
+
 h2. placeholder <small><em>v3.3</em></small>
 
 Specifies a placeholder for HTML @input@ tag in create/update actions. Could replace or be used together with description.
