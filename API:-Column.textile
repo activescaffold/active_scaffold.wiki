@@ -238,7 +238,7 @@ If no list_ui is defined, and form_ui is defined with options, list_ui_options w
 
 h2. options
 
-Html options for text input fields, and options for some form interfaces (see Column#form_ui and Column#list_ui methods).
+Html options for text input fields, and options for some form interfaces (see [[form_ui|API: Column#form_ui]] and [[list_ui|API: Column#list_ui]] methods).
 
 @options[:format]@ can be set for:
 * date and time columns, and it will be used as the format argument of @I18n.localize@ to format them.
