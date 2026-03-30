@@ -2,13 +2,11 @@ There are different list_ui types in ActiveScaffold, some may be useful for some
 
 ## Default helper methods
 
-When no list_ui is set, and no form_ui, or the form_ui is not available as list_ui (active_scaffold_column_<list_ui> helper), then `format_column_value` helper is used to format the value.
+When no list_ui is set, and no form_ui, or the form_ui is not available as list_ui (@active_scaffold_column_<list_ui>@ helper), then `format_column_value` helper is used to format the value.
 
 ### format_column_value
 
 It's the default helper used to render columns in the list, when no list UI or [[column override|Column Overrides (List)]] is defined for the column.
-
-If the column is not an association, and it's using `:select` or `:radio` form_ui, it will look for the saved value in the options set in form_ui options (or Column#options hash), and will use the text for the saved value, as it's displayed in the form.
 
 Then it may use different methods to format the value:
 
@@ -88,6 +86,14 @@ conf.columns[:approved].inplace_edit = true
 
 It's the default list_ui (because inherits from form_ui) for boolean type columns which can't be null since v2.4+.
 
+### :checkboxes
+
+For association columns just calls `format_column_value`. If the column is not an association, then it will render an unordered list of values, and for each value it will look for the saved value in the options set in form_ui options (or Column#options hash), and will use the text for the saved value, as it's displayed in the form.
+
+### :draggable
+
+For association columns just calls `format_column_value`. If the column is not an association, then it will render an unordered list of values, and for each value it will look for the saved value in the options set in form_ui options (or Column#options hash), and will use the text for the saved value, as it's displayed in the form.
+
 ### :fulltext
 
 It's useful to change the default list_ui of columns with text type, to display the whole content.
@@ -109,6 +115,18 @@ These options can be used, under `:slider` key:
 ```rb
 conf.columns[:score].list_ui = :slider, {slider: {disabled: true, min: 0, max: 10}}
 ```
+
+### :radio
+
+For association columns just calls `format_column_value`. If the column is not an association, then it will look for the saved value in the options set in form_ui options (or Column#options hash), and will use the text for the saved value, as it's displayed in the form.
+
+### :select
+
+For association columns just calls `format_column_value`. If the column is not an association, then it will look for the saved value in the options set in form_ui options (or Column#options hash), and will use the text for the saved value, as it's displayed in the form.
+
+### :select_multiple
+
+For association columns just calls `format_column_value`. If the column is not an association, then it will render an unordered list of values, and for each value it will look for the saved value in the options set in form_ui options (or Column#options hash), and will use the text for the saved value, as it's displayed in the form.
 
 ### :telephone
 
