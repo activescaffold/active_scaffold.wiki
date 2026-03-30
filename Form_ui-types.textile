@@ -79,7 +79,7 @@ Renders the same UI as @:select@ in collection associations, a list of checkboxe
 
 h3. :draggable
 
-It's the same as @:select, {draggable_lists: true}@, for collection associations, see explanation at [[select|form_ui types#select]]. For non-association columns, works like @:checkboxes, {draggable_lists: true}@.
+It's the same as @:select, {draggable_lists: true}@, for collection associations, see explanation at [[select|form_ui types#select]]. For non-association columns, works like @:checkboxes, {draggable_lists: true}@, but requires serialize or getter and setter.
 
 h3. :email
 
