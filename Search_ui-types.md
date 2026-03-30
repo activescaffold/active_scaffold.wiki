@@ -22,6 +22,10 @@ conf.columns[:approved].form_ui = :boolean, {include_blank: 'Not Set'}
 
 It renders the same as `:boolean` in the search form, as a checkbox doesn't allow to choose if searching by that column or not.
 
+### :checkboxes
+
+It renders a collection of checkboxes, it's the same as `:multi_select`. It supports @:draggable_lists@ option, as in @:multi_select@ UI.
+
 ### :date
 
 Date columns will use this search_ui by default, if form_ui and search_ui is nil. If the form_ui is changed, and want to use the default search_ui for date columns, set `search_ui` to `:date`.
