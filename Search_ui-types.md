@@ -24,7 +24,7 @@ It renders the same as `:boolean` in the search form, as a checkbox doesn't allo
 
 ### :checkboxes
 
-It renders a collection of checkboxes, it's the same as `:multi_select`. It supports @:draggable_lists@ option, as in @:multi_select@ UI.
+It renders a collection of checkboxes, it's the same as `:multi_select`, see explanation at [[multi_select|search_ui types#multi_select]]. It supports @:draggable_lists@ option, as in @:multi_select@ UI. 
 
 ### :date
 
