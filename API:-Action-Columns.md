@@ -14,7 +14,7 @@ If the group defaults to be displayed in collapsed status (only the group's labe
 
 ### constraint_columns
 
-It's not actually an attribute, uses RequestStore and it's reset on every request. Holds the list of constrained columns, e.g. when loading an embedded scaffold.
+It's not actually an attribute because it uses RequestStore so it's reset on every request. Holds the list of constrained columns, e.g. when loading an embedded scaffold.
 
 ### css_class (read only)
 
@@ -34,9 +34,11 @@ It's used to build a group of columns with tabs. The columns in the group must b
 
 ### unauthorized_columns
 
-It's not actually an attribute, uses RequestStore and it's reset on every request. Holds the list of skipped columns when `skip_column?` method is called.
+It's not actually an attribute because it uses RequestStore, so it's reset on every request. Holds the list of skipped columns when `skip_column?` method is called.
 
 ## Methods
+
+It includes the `Enumerable` module, so methods from `Enumerable` are available too.
 
 ### []
 
@@ -79,14 +81,53 @@ conf.create.columns[2] # => [:first_name, :last_name]
 
 ### add_subgroup
 
+Adds a subgroup, receives the label of the subgroup and a block with an argument, the subgroup object, to set the columns and other attributes such as collapsed.
+
+```ruby
+config.create.columns.add_subgroup 'Info' do |group|
+  group << [:first_name, :last_name]
+  group.collapsed = true
+end
+
 ### each_column
+
+It can be used to iterate over the columns, so the block receives the column or subgroup of columns instead of the column name or subgroup of columns, as it would happen with `each` method. It will check the permissions for the column calling `skip_column?` with the column name and the options hash.
+
+Also, accepts a hash of options:
+
+* flatten: so the block is called only with columns, when a subgroup is found, `each_column` is called on the subgroup with the same options.
+* skip_groups: subgroup of columns are skipped and the block is not called for them
+* skip_authorization: skip checking permission with `skip_column?`
+* for: passed to `skip_column?`, it can be used to check the permissions in a model instance instead of the class. If not set, defaults to the current model.
+* core_columns: used to get the column object which is passed into the block, defaults to the `active_scaffold_config.columns`.
 
 ### include?
 
+It returns true if the column is included, checking the subgroups too.
+
 ### skip_column?
+
+It receives the column name, and a hash of options, `for` key is mandatory, it should be a model class or model instance.
+
+It checks if the column is authorized for the action's crud type, it calls `authorized_for?` method in `options[:for]`, passing the `:action` from the options hash, `crud_type` from the options hash (defaults to the action's crud type), and `column` to the passed column name.
+
+Returns true for columns included in `constraint_columns`, so they are always skipped.
+
+When a column is not authorized, returns true and adds the column to `unauthorized_columns`.
 
 ### to_a
 
+Returns the column names and subgroups.
+
 ### visible_columns
 
+Returns an array of columns which are authorized, accepts an options hash as `each_column`, it may have different behaviours depending on the options:
+
+* By default will include the subgroups too, but authorization is not checked for the columns in the subgroups.
+* When `flatten` is set, it will be an array of columns only, including the columns in the subgroups which are authorized.
+* When `skip_groups` is set, won't return the subgroups.
+* When `skip_authorization` is set, will return all columns, without checking authorization.
+
 ### visible_columns_names
+
+Returns an array of column names which are authorized, accepts an options hash as `each_column`. Defaults to `flatten`.
