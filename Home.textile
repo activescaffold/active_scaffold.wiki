@@ -1,20 +1,7 @@
-This is the official ActiveScaffold documentation. This is intended for new users to advanced developers, so if you're new, you might want to look the first two sections plus FAQ. Once you have your basic app running nice and want to make use of the special features of Active Scaffold, you can dig deeper through the [[API]] and [[Advanced Topics]]. 
-
-* [[Getting Started with ActiveScaffold|Getting Started]]
-* [[How to Approach Active Scaffold (Use Cases and Benefits)]] 
-* **[[API Documentation with Introduction|API]]**
-* [[Frequently asked questions|FAQ]]
-* [[Advanced Topics]]
 * [[Contributing code to ActiveScaffold with Pull Requests|Pull Requests]]
-* [[Integrating with other gems or plugins|Integration]]
+* [[Look and Feel Customization]]
+* [[Rails and ActiveScaffold Setup on Mac with Brew|https://github.com/activescaffold/active_scaffold/wiki/Rails-6-setup-on-Mac-Catalina-or-BigSur,-with-Brew]]
+* [[Getting Started for Old Rails Versions|Getting-Started-Old]]
+* [[Using Active Scaffold On A Data Structure – No Database Table|Using-Active-Scaffold-On-A-Data-Structure-–-No-Database-Table]]
 
-h2. Pending pages
-
-This pages needs to be written:
-
-* [[has_many :through limitations]]
-
-
-h2. On other langauges
-
-* [[ Russian(русский) | http://github.com/Funfun/active-scaffold-russian-wiki/wiki ]]
+The official ActiveScaffold documentation has been moved to [https://activescaffold.eu/doc/](https://activescaffold.eu/doc/).
