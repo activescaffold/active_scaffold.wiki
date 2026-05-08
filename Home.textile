@@ -4,4 +4,4 @@
 * [[Getting Started for Old Rails Versions|Getting-Started-Old]]
 * [[Using Active Scaffold On A Data Structure – No Database Table|Using-Active-Scaffold-On-A-Data-Structure-–-No-Database-Table]]
 
-The official ActiveScaffold documentation has been moved to [https://activescaffold.eu/doc/](https://activescaffold.eu/doc/).
+The official ActiveScaffold documentation has been moved to [[https://activescaffold.eu/doc/]]
