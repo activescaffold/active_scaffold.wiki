@@ -1,3 +1,5 @@
+This topics have been moved to [https://activescaffold.eu/doc/](https://activescaffold.eu/doc/)
+
 * [[Custom Association Options]]: customizing drop downs to select associated records
 * [[Select Polymorphic Association]]: how to select records for a polymorphic association
 * [[Chaining Form Fields]]: updating a form field when another field changes
@@ -13,7 +15,6 @@
 * [[Custom respond_to]]: overriding controller responses
 * [[Embedded Scaffolds]]
 * [[Tabbed Group of Columns]]: Add tabs to a group of columns, using a column in the subform as tab and partitioning the records in the subforms.
-* [[Look and Feel Customization]]
 * [[Default values]]: How to set default values for new records in forms or even add logic 
 * [[Adding Custom Actions]]: Bits from ActiveScaffold which you can use to add custom actions
 * [[Javascript Events and Customization]]: How to add some JS behavior to your forms in an unobtrusive way.
